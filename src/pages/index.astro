@@ -1,0 +1,1578 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+
+	<body>
+		<Header />
+
+		<main>
+			<!-- =========================
+			     HERO
+			========================= -->
+			<section class="hero">
+				<div class="hero-glow hero-glow-one"></div>
+				<div class="hero-glow hero-glow-two"></div>
+
+				<div class="hero-content">
+					<p class="eyebrow">
+						<span class="eyebrow-dot"></span>
+						STRUCTURAL ENGINEERING • RESEARCH • INNOVATION
+					</p>
+
+					<h1>
+						Hi, I'm <span class="gradient-name">Manish Deo.</span>
+					</h1>
+
+					<h2>
+						Structural Engineer &
+						<span class="gradient-text">Researcher</span>
+					</h2>
+
+					<p class="hero-description">
+						M.Tech Structural Engineering student at NIT Rourkela focused on
+						earthquake engineering, finite element modelling, FRP bridge
+						structures, structural resilience and AI-driven applications in
+						civil engineering.
+					</p>
+
+					<div class="hero-actions">
+						<a href="#projects" class="button button-primary">
+							Explore My Research
+							<span aria-hidden="true">→</span>
+						</a>
+
+						<a href="/about/" class="button button-secondary">
+							About Me
+						</a>
+					</div>
+
+					<div class="hero-meta">
+						<div class="meta-item">
+							<strong>NIT Rourkela</strong>
+							<span>M.Tech Structural Engineering</span>
+						</div>
+
+						<div class="meta-divider"></div>
+
+						<div class="meta-item">
+							<strong>Research Focus</strong>
+							<span>Structures • Seismic • FRP • AI</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="hero-visual">
+					<div class="visual-orbit orbit-one"></div>
+					<div class="visual-orbit orbit-two"></div>
+
+					<div class="research-card main-research-card">
+						<div class="card-top">
+							<span class="card-label">CURRENT RESEARCH</span>
+							<span class="status-dot"></span>
+						</div>
+
+						<div class="bridge-graphic" aria-hidden="true">
+							<div class="bridge-deck"></div>
+							<div class="bridge-line line-one"></div>
+							<div class="bridge-line line-two"></div>
+							<div class="bridge-line line-three"></div>
+							<div class="bridge-node node-one"></div>
+							<div class="bridge-node node-two"></div>
+							<div class="bridge-node node-three"></div>
+						</div>
+
+						<h3>FRP Bridge Deck Behaviour</h3>
+
+						<p>
+							Finite element modelling, eccentric wheel loading and
+							progressive damage assessment of composite bridge structures.
+						</p>
+
+						<div class="research-tags">
+							<span>ABAQUS</span>
+							<span>FRP</span>
+							<span>FEA</span>
+						</div>
+					</div>
+
+					<div class="floating-card seismic-card">
+						<span class="floating-icon">⌁</span>
+						<div>
+							<strong>Seismic Engineering</strong>
+							<small>Structural response & resilience</small>
+						</div>
+					</div>
+
+					<div class="floating-card ai-card">
+						<span class="floating-icon">AI</span>
+						<div>
+							<strong>AI + Structures</strong>
+							<small>Emerging research applications</small>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- =========================
+			     RESEARCH INTERESTS
+			========================= -->
+			<section class="section interests-section">
+				<div class="section-heading">
+					<div>
+						<p class="section-kicker">AREAS OF INTEREST</p>
+						<h2>Engineering complex problems through research.</h2>
+					</div>
+
+					<p class="section-intro">
+						My academic interests combine computational structural engineering,
+						resilient infrastructure and emerging technologies.
+					</p>
+				</div>
+
+				<div class="interest-grid">
+					<article class="interest-card blue-card">
+						<div class="card-number">01</div>
+						<div class="interest-icon">⌂</div>
+						<h3>Structural Engineering</h3>
+						<p>
+							Analysis, behaviour and performance assessment of structural
+							systems under complex loading conditions.
+						</p>
+					</article>
+
+					<article class="interest-card violet-card">
+						<div class="card-number">02</div>
+						<div class="interest-icon">≈</div>
+						<h3>Earthquake Engineering</h3>
+						<p>
+							Seismic response, structural control systems, bracing,
+							supplemental damping and resilient infrastructure.
+						</p>
+					</article>
+
+					<article class="interest-card cyan-card">
+						<div class="card-number">03</div>
+						<div class="interest-icon">◇</div>
+						<h3>Finite Element Modelling</h3>
+						<p>
+							Numerical simulation of advanced structural systems, composite
+							materials and progressive structural damage.
+						</p>
+					</article>
+
+					<article class="interest-card amber-card">
+						<div class="card-number">04</div>
+						<div class="interest-icon">✦</div>
+						<h3>AI in Civil Engineering</h3>
+						<p>
+							Exploring machine learning and data-driven techniques for
+							structural engineering research and decision-making.
+						</p>
+					</article>
+				</div>
+			</section>
+
+			<!-- =========================
+			     FEATURED PROJECTS
+			========================= -->
+			<section class="section projects-section" id="projects">
+				<div class="section-heading">
+					<div>
+						<p class="section-kicker">SELECTED WORK</p>
+						<h2>Featured research & engineering projects.</h2>
+					</div>
+
+					<a href="/projects/" class="text-link">
+						View all projects <span>→</span>
+					</a>
+				</div>
+
+				<div class="projects-grid">
+					<article class="project-card project-featured">
+						<div class="project-accent"></div>
+
+						<div class="project-content">
+							<div class="project-header">
+								<span class="project-category">COMPOSITE STRUCTURES</span>
+								<span class="project-year">2026</span>
+							</div>
+
+							<h3>
+								Performance Evaluation of FRP Bridge Decks under Eccentric
+								Wheel Loading
+							</h3>
+
+							<p>
+								Finite element investigation of laminate configuration,
+								eccentric loading positions and progressive damage behaviour
+								in FRP bridge deck panels.
+							</p>
+
+							<div class="project-tags">
+								<span>ABAQUS</span>
+								<span>Progressive Damage</span>
+								<span>Composite Structures</span>
+							</div>
+						</div>
+
+						<div class="project-visual">
+							<div class="mesh-grid"></div>
+							<div class="load-point load-one"></div>
+							<div class="load-point load-two"></div>
+							<div class="load-point load-three"></div>
+						</div>
+					</article>
+
+					<article class="project-card compact-project seismic-project">
+						<span class="project-category">EARTHQUAKE ENGINEERING</span>
+
+						<h3>
+							Seismic Performance of Braced Buildings with Supplemental
+							Damping
+						</h3>
+
+						<p>
+							Assessment of structural response using bracing systems,
+							damping devices and probabilistic seismic hazard concepts.
+						</p>
+
+						<div class="project-tags">
+							<span>ETABS</span>
+							<span>PSHA</span>
+							<span>Structural Dynamics</span>
+						</div>
+					</article>
+
+					<article class="project-card compact-project ai-project">
+						<span class="project-category">EMERGING TECHNOLOGY</span>
+
+						<h3>Artificial Intelligence for Structural Engineering</h3>
+
+						<p>
+							Exploring machine learning approaches for structural response
+							prediction, engineering analysis and intelligent infrastructure.
+						</p>
+
+						<div class="project-tags">
+							<span>Machine Learning</span>
+							<span>Python</span>
+							<span>Research</span>
+						</div>
+					</article>
+				</div>
+			</section>
+
+			<!-- =========================
+			     KNOWLEDGE PLATFORM
+			========================= -->
+			<section class="knowledge-section">
+				<div class="knowledge-inner">
+					<div class="knowledge-copy">
+						<p class="section-kicker light-kicker">LEARN • BUILD • SHARE</p>
+
+						<h2>
+							Engineering knowledge should be
+							<span>accessible.</span>
+						</h2>
+
+						<p>
+							Beyond research, I use this platform to share technical articles,
+							structural engineering concepts, practical learning resources and
+							MCQs for students and engineers.
+						</p>
+					</div>
+
+					<div class="knowledge-links">
+						<a href="/blog/" class="knowledge-card">
+							<span class="knowledge-number">01</span>
+							<div>
+								<strong>Technical Articles</strong>
+								<small>Research, engineering concepts and workflows</small>
+							</div>
+							<span class="knowledge-arrow">→</span>
+						</a>
+
+						<a href="/mcqs/" class="knowledge-card">
+							<span class="knowledge-number">02</span>
+							<div>
+								<strong>Civil Engineering MCQs</strong>
+								<small>Practice, revision and technical preparation</small>
+							</div>
+							<span class="knowledge-arrow">→</span>
+						</a>
+
+						<a href="/projects/" class="knowledge-card">
+							<span class="knowledge-number">03</span>
+							<div>
+								<strong>Research Projects</strong>
+								<small>Numerical studies and engineering investigations</small>
+							</div>
+							<span class="knowledge-arrow">→</span>
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<!-- =========================
+			     FINAL CTA
+			========================= -->
+			<section class="cta-section">
+				<div class="cta-card">
+					<div class="cta-glow"></div>
+
+					<p class="section-kicker">RESEARCH • COLLABORATION • OPPORTUNITIES</p>
+
+					<h2>Interested in structural engineering research?</h2>
+
+					<p>
+						Explore my work, read my technical articles, or connect with me
+						for research discussions and engineering opportunities.
+					</p>
+
+					<div class="cta-actions">
+						<a href="/projects/" class="button button-primary">
+							Explore Projects <span>→</span>
+						</a>
+
+						<a href="/about/" class="button button-dark">
+							Learn More About Me
+						</a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<Footer />
+	</body>
+</html>
+
+<style>
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(html) {
+		scroll-behavior: smooth;
+	}
+
+	:global(body) {
+		margin: 0;
+		background:
+			radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.08), transparent 25rem),
+			radial-gradient(circle at 90% 35%, rgba(124, 58, 237, 0.07), transparent 30rem),
+			#f8fafc;
+		color: #0f172a;
+	}
+
+	main {
+		width: 100%;
+		max-width: none;
+		margin: 0;
+		padding: 0;
+		overflow: hidden;
+	}
+
+	/* =========================
+	   HERO
+	========================= */
+
+	.hero {
+		position: relative;
+
+		width: min(1380px, calc(100% - 64px));
+		min-height: calc(100vh - 88px);
+
+		margin: 0 auto;
+		padding: 84px 0 96px;
+
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr);
+		align-items: center;
+		gap: 72px;
+	}
+
+	.hero-content {
+		position: relative;
+		z-index: 3;
+
+		width: 100%;
+		max-width: 780px;
+	}
+
+	.eyebrow,
+	.section-kicker {
+		margin: 0 0 24px;
+
+		font-size: 0.78rem;
+		font-weight: 800;
+		letter-spacing: 0.17em;
+		line-height: 1.6;
+
+		color: #2563eb;
+	}
+
+	.eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.eyebrow-dot {
+		width: 9px;
+		height: 9px;
+
+		border-radius: 999px;
+
+		background: linear-gradient(135deg, #2563eb, #7c3aed);
+
+		box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.1);
+	}
+
+	.hero h1 {
+		margin: 0;
+
+		font-size: clamp(4rem, 6.5vw, 7rem);
+		line-height: 0.92;
+		letter-spacing: -0.07em;
+
+		color: #0f172a;
+	}
+
+	.gradient-name {
+		display: inline-block;
+
+		background: linear-gradient(120deg, #2563eb, #7c3aed 52%, #0891b2);
+
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.hero h2 {
+		margin: 30px 0 0;
+
+		max-width: 720px;
+
+		font-size: clamp(2rem, 3.5vw, 3.8rem);
+		line-height: 1.03;
+		letter-spacing: -0.045em;
+
+		color: #1e293b;
+	}
+
+	.gradient-text {
+		background: linear-gradient(90deg, #2563eb, #06b6d4);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.hero-description {
+		max-width: 720px;
+
+		margin: 32px 0 0;
+
+		font-size: 1.14rem;
+		line-height: 1.9;
+
+		color: #475569;
+	}
+
+	.hero-actions {
+		margin-top: 38px;
+
+		display: flex;
+		flex-wrap: wrap;
+		gap: 14px;
+	}
+
+	.button {
+		min-height: 54px;
+
+		padding: 0 24px;
+
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
+
+		border-radius: 14px;
+
+		font-weight: 750;
+		text-decoration: none;
+
+		transition:
+			transform 180ms ease,
+			box-shadow 180ms ease,
+			border-color 180ms ease;
+	}
+
+	.button:hover {
+		transform: translateY(-3px);
+	}
+
+	.button-primary {
+		color: white;
+
+		background: linear-gradient(135deg, #2563eb, #4f46e5 55%, #7c3aed);
+
+		box-shadow:
+			0 16px 35px rgba(37, 99, 235, 0.22),
+			inset 0 1px rgba(255, 255, 255, 0.25);
+	}
+
+	.button-primary:hover {
+		box-shadow:
+			0 20px 42px rgba(37, 99, 235, 0.3),
+			inset 0 1px rgba(255, 255, 255, 0.25);
+	}
+
+	.button-secondary {
+		color: #1e293b;
+
+		border: 1px solid #cbd5e1;
+		background: rgba(255, 255, 255, 0.72);
+
+		backdrop-filter: blur(10px);
+	}
+
+	.button-dark {
+		color: white;
+		background: #172033;
+	}
+
+	.hero-meta {
+		margin-top: 48px;
+		padding-top: 26px;
+
+		display: flex;
+		align-items: center;
+		gap: 26px;
+
+		border-top: 1px solid rgba(148, 163, 184, 0.35);
+	}
+
+	.meta-item {
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+	}
+
+	.meta-item strong {
+		font-size: 0.92rem;
+		color: #172033;
+	}
+
+	.meta-item span {
+		font-size: 0.79rem;
+		color: #64748b;
+	}
+
+	.meta-divider {
+		width: 1px;
+		height: 42px;
+		background: #cbd5e1;
+	}
+
+	/* =========================
+	   HERO VISUAL
+	========================= */
+
+	.hero-visual {
+		position: relative;
+		z-index: 2;
+
+		min-height: 610px;
+
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.hero-glow {
+		position: absolute;
+
+		border-radius: 999px;
+
+		filter: blur(20px);
+		pointer-events: none;
+	}
+
+	.hero-glow-one {
+		width: 320px;
+		height: 320px;
+
+		top: 7%;
+		right: 8%;
+
+		background: rgba(37, 99, 235, 0.13);
+	}
+
+	.hero-glow-two {
+		width: 260px;
+		height: 260px;
+
+		right: 32%;
+		bottom: 8%;
+
+		background: rgba(124, 58, 237, 0.12);
+	}
+
+	.visual-orbit {
+		position: absolute;
+
+		border: 1px solid rgba(37, 99, 235, 0.12);
+		border-radius: 50%;
+	}
+
+	.orbit-one {
+		width: 520px;
+		height: 520px;
+	}
+
+	.orbit-two {
+		width: 390px;
+		height: 390px;
+
+		border-style: dashed;
+		border-color: rgba(124, 58, 237, 0.17);
+	}
+
+	.research-card {
+		position: relative;
+		z-index: 2;
+
+		border: 1px solid rgba(148, 163, 184, 0.26);
+		border-radius: 28px;
+
+		background:
+			linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(239, 246, 255, 0.9));
+
+		box-shadow:
+			0 35px 80px rgba(15, 23, 42, 0.13),
+			inset 0 1px rgba(255, 255, 255, 0.8);
+
+		backdrop-filter: blur(16px);
+	}
+
+	.main-research-card {
+		width: min(100%, 470px);
+
+		padding: 30px;
+	}
+
+	.card-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.card-label,
+	.project-category {
+		font-size: 0.7rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+
+		color: #2563eb;
+	}
+
+	.status-dot {
+		width: 10px;
+		height: 10px;
+
+		border-radius: 50%;
+
+		background: #22c55e;
+
+		box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.12);
+	}
+
+	.bridge-graphic {
+		position: relative;
+
+		height: 190px;
+
+		margin: 30px 0;
+
+		overflow: hidden;
+
+		border-radius: 20px;
+
+		background:
+			linear-gradient(rgba(37, 99, 235, 0.09) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(37, 99, 235, 0.09) 1px, transparent 1px),
+			linear-gradient(135deg, #eff6ff, #eef2ff);
+
+		background-size: 24px 24px;
+	}
+
+	.bridge-deck {
+		position: absolute;
+
+		width: 78%;
+		height: 48px;
+
+		left: 11%;
+		top: 72px;
+
+		border: 2px solid #2563eb;
+		border-radius: 7px;
+
+		background: linear-gradient(
+			90deg,
+			rgba(37, 99, 235, 0.14),
+			rgba(124, 58, 237, 0.16)
+		);
+
+		transform: perspective(400px) rotateX(58deg) rotateZ(-8deg);
+
+		box-shadow: 0 18px 35px rgba(37, 99, 235, 0.2);
+	}
+
+	.bridge-line {
+		position: absolute;
+
+		height: 2px;
+
+		background: linear-gradient(90deg, transparent, #2563eb, transparent);
+
+		transform: rotate(-8deg);
+	}
+
+	.line-one {
+		width: 68%;
+		top: 70px;
+		left: 17%;
+	}
+
+	.line-two {
+		width: 73%;
+		top: 96px;
+		left: 13%;
+	}
+
+	.line-three {
+		width: 58%;
+		top: 122px;
+		left: 21%;
+	}
+
+	.bridge-node,
+	.load-point {
+		position: absolute;
+
+		border-radius: 50%;
+
+		background: #7c3aed;
+
+		box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.12);
+	}
+
+	.bridge-node {
+		width: 9px;
+		height: 9px;
+	}
+
+	.node-one {
+		top: 62px;
+		left: 27%;
+	}
+
+	.node-two {
+		top: 95px;
+		left: 55%;
+	}
+
+	.node-three {
+		top: 119px;
+		right: 21%;
+	}
+
+	.main-research-card h3 {
+		margin: 0;
+
+		font-size: 1.55rem;
+		letter-spacing: -0.025em;
+
+		color: #0f172a;
+	}
+
+	.main-research-card p {
+		margin: 13px 0 0;
+
+		font-size: 0.94rem;
+		line-height: 1.7;
+
+		color: #64748b;
+	}
+
+	.research-tags,
+	.project-tags {
+		margin-top: 22px;
+
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.research-tags span,
+	.project-tags span {
+		padding: 7px 10px;
+
+		border: 1px solid #dbeafe;
+		border-radius: 999px;
+
+		font-size: 0.7rem;
+		font-weight: 750;
+
+		color: #1d4ed8;
+		background: #eff6ff;
+	}
+
+	.floating-card {
+		position: absolute;
+		z-index: 4;
+
+		padding: 14px 17px;
+
+		display: flex;
+		align-items: center;
+		gap: 12px;
+
+		border: 1px solid rgba(148, 163, 184, 0.24);
+		border-radius: 17px;
+
+		background: rgba(255, 255, 255, 0.9);
+
+		box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+
+		backdrop-filter: blur(14px);
+	}
+
+	.floating-card strong,
+	.floating-card small {
+		display: block;
+	}
+
+	.floating-card strong {
+		font-size: 0.79rem;
+		color: #172033;
+	}
+
+	.floating-card small {
+		margin-top: 3px;
+
+		font-size: 0.67rem;
+		color: #64748b;
+	}
+
+	.floating-icon {
+		width: 38px;
+		height: 38px;
+
+		display: grid;
+		place-items: center;
+
+		border-radius: 11px;
+
+		font-weight: 850;
+
+		color: white;
+		background: linear-gradient(135deg, #2563eb, #7c3aed);
+	}
+
+	.seismic-card {
+		left: -15px;
+		bottom: 100px;
+	}
+
+	.ai-card {
+		right: -10px;
+		top: 95px;
+	}
+
+	/* =========================
+	   SHARED SECTIONS
+	========================= */
+
+	.section {
+		width: min(1280px, calc(100% - 64px));
+
+		margin: 0 auto;
+		padding: 120px 0;
+	}
+
+	.section-heading {
+		margin-bottom: 54px;
+
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 60px;
+	}
+
+	.section-heading h2,
+	.knowledge-copy h2,
+	.cta-card h2 {
+		margin: 0;
+
+		font-size: clamp(2.5rem, 4.5vw, 4.8rem);
+		line-height: 1;
+		letter-spacing: -0.055em;
+
+		color: #0f172a;
+	}
+
+	.section-heading h2 {
+		max-width: 780px;
+	}
+
+	.section-intro {
+		max-width: 390px;
+
+		margin: 0;
+
+		font-size: 1rem;
+		line-height: 1.8;
+
+		color: #64748b;
+	}
+
+	/* =========================
+	   INTEREST CARDS
+	========================= */
+
+	.interest-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 18px;
+	}
+
+	.interest-card {
+		position: relative;
+
+		min-height: 350px;
+
+		padding: 28px;
+
+		overflow: hidden;
+
+		border: 1px solid rgba(148, 163, 184, 0.2);
+		border-radius: 24px;
+
+		background: rgba(255, 255, 255, 0.82);
+
+		box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+
+		transition:
+			transform 180ms ease,
+			box-shadow 180ms ease;
+	}
+
+	.interest-card::after {
+		content: "";
+
+		position: absolute;
+
+		width: 180px;
+		height: 180px;
+
+		right: -70px;
+		bottom: -90px;
+
+		border-radius: 50%;
+
+		opacity: 0.15;
+	}
+
+	.interest-card:hover {
+		transform: translateY(-7px);
+
+		box-shadow: 0 25px 55px rgba(15, 23, 42, 0.1);
+	}
+
+	.blue-card::after {
+		background: #2563eb;
+	}
+
+	.violet-card::after {
+		background: #7c3aed;
+	}
+
+	.cyan-card::after {
+		background: #06b6d4;
+	}
+
+	.amber-card::after {
+		background: #f59e0b;
+	}
+
+	.card-number {
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.13em;
+
+		color: #94a3b8;
+	}
+
+	.interest-icon {
+		width: 56px;
+		height: 56px;
+
+		margin-top: 58px;
+
+		display: grid;
+		place-items: center;
+
+		border-radius: 17px;
+
+		font-size: 1.45rem;
+		font-weight: 800;
+
+		color: #2563eb;
+		background: #eff6ff;
+	}
+
+	.violet-card .interest-icon {
+		color: #7c3aed;
+		background: #f5f3ff;
+	}
+
+	.cyan-card .interest-icon {
+		color: #0891b2;
+		background: #ecfeff;
+	}
+
+	.amber-card .interest-icon {
+		color: #d97706;
+		background: #fffbeb;
+	}
+
+	.interest-card h3 {
+		margin: 25px 0 12px;
+
+		font-size: 1.35rem;
+		letter-spacing: -0.025em;
+
+		color: #172033;
+	}
+
+	.interest-card p {
+		margin: 0;
+
+		font-size: 0.92rem;
+		line-height: 1.75;
+
+		color: #64748b;
+	}
+
+	/* =========================
+	   PROJECTS
+	========================= */
+
+	.projects-section {
+		padding-top: 80px;
+	}
+
+	.text-link {
+		flex-shrink: 0;
+
+		padding-bottom: 5px;
+
+		border-bottom: 1px solid #93c5fd;
+
+		font-weight: 750;
+		text-decoration: none;
+
+		color: #2563eb;
+	}
+
+	.projects-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	.project-card {
+		position: relative;
+
+		overflow: hidden;
+
+		border: 1px solid rgba(148, 163, 184, 0.22);
+		border-radius: 26px;
+
+		background: rgba(255, 255, 255, 0.88);
+
+		box-shadow: 0 18px 50px rgba(15, 23, 42, 0.07);
+	}
+
+	.project-featured {
+		min-height: 500px;
+
+		grid-column: 1 / -1;
+
+		display: grid;
+		grid-template-columns: 1.1fr 0.9fr;
+	}
+
+	.project-accent {
+		position: absolute;
+
+		width: 220px;
+		height: 220px;
+
+		top: -120px;
+		left: -100px;
+
+		border-radius: 50%;
+
+		background: rgba(37, 99, 235, 0.12);
+	}
+
+	.project-content {
+		position: relative;
+		z-index: 2;
+
+		padding: 48px;
+	}
+
+	.project-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.project-year {
+		font-size: 0.78rem;
+		font-weight: 750;
+
+		color: #94a3b8;
+	}
+
+	.project-card h3 {
+		margin: 32px 0 18px;
+
+		max-width: 720px;
+
+		font-size: clamp(1.7rem, 3vw, 3.25rem);
+		line-height: 1.08;
+		letter-spacing: -0.045em;
+
+		color: #0f172a;
+	}
+
+	.project-card p {
+		max-width: 670px;
+
+		margin: 0;
+
+		font-size: 0.96rem;
+		line-height: 1.8;
+
+		color: #64748b;
+	}
+
+	.project-visual {
+		position: relative;
+
+		min-height: 100%;
+
+		overflow: hidden;
+
+		background:
+			radial-gradient(circle at 70% 20%, rgba(124, 58, 237, 0.18), transparent 18rem),
+			linear-gradient(135deg, #eff6ff, #eef2ff);
+	}
+
+	.mesh-grid {
+		position: absolute;
+
+		width: 520px;
+		height: 320px;
+
+		left: 50%;
+		top: 50%;
+
+		border: 2px solid rgba(37, 99, 235, 0.4);
+
+		background:
+			linear-gradient(rgba(37, 99, 235, 0.2) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(37, 99, 235, 0.2) 1px, transparent 1px);
+
+		background-size: 32px 32px;
+
+		transform:
+			translate(-50%, -50%)
+			perspective(700px)
+			rotateX(58deg)
+			rotateZ(-12deg);
+
+		box-shadow: 0 35px 70px rgba(37, 99, 235, 0.22);
+	}
+
+	.load-point {
+		width: 13px;
+		height: 13px;
+	}
+
+	.load-one {
+		top: 35%;
+		left: 35%;
+	}
+
+	.load-two {
+		top: 51%;
+		left: 58%;
+	}
+
+	.load-three {
+		top: 65%;
+		right: 20%;
+	}
+
+	.compact-project {
+		min-height: 370px;
+
+		padding: 38px;
+	}
+
+	.compact-project h3 {
+		margin-top: 60px;
+
+		font-size: clamp(1.7rem, 2.5vw, 2.5rem);
+	}
+
+	.seismic-project {
+		background:
+			radial-gradient(circle at 100% 0, rgba(124, 58, 237, 0.13), transparent 16rem),
+			white;
+	}
+
+	.ai-project {
+		background:
+			radial-gradient(circle at 100% 0, rgba(6, 182, 212, 0.15), transparent 16rem),
+			white;
+	}
+
+	/* =========================
+	   KNOWLEDGE SECTION
+	========================= */
+
+	.knowledge-section {
+		margin-top: 80px;
+
+		background:
+			radial-gradient(circle at 10% 10%, rgba(37, 99, 235, 0.35), transparent 28rem),
+			radial-gradient(circle at 90% 90%, rgba(124, 58, 237, 0.25), transparent 30rem),
+			#0f172a;
+	}
+
+	.knowledge-inner {
+		width: min(1280px, calc(100% - 64px));
+
+		margin: 0 auto;
+		padding: 120px 0;
+
+		display: grid;
+		grid-template-columns: 0.85fr 1.15fr;
+		gap: 90px;
+		align-items: center;
+	}
+
+	.light-kicker {
+		color: #60a5fa;
+	}
+
+	.knowledge-copy h2 {
+		color: white;
+	}
+
+	.knowledge-copy h2 span {
+		color: #60a5fa;
+	}
+
+	.knowledge-copy > p:last-child {
+		margin: 30px 0 0;
+
+		max-width: 540px;
+
+		font-size: 1rem;
+		line-height: 1.85;
+
+		color: #94a3b8;
+	}
+
+	.knowledge-links {
+		display: grid;
+		gap: 12px;
+	}
+
+	.knowledge-card {
+		padding: 24px;
+
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		align-items: center;
+		gap: 22px;
+
+		border: 1px solid rgba(148, 163, 184, 0.2);
+		border-radius: 19px;
+
+		text-decoration: none;
+
+		background: rgba(255, 255, 255, 0.055);
+
+		transition:
+			transform 180ms ease,
+			background 180ms ease;
+	}
+
+	.knowledge-card:hover {
+		transform: translateX(8px);
+		background: rgba(255, 255, 255, 0.09);
+	}
+
+	.knowledge-number {
+		font-size: 0.72rem;
+		font-weight: 800;
+
+		color: #60a5fa;
+	}
+
+	.knowledge-card strong,
+	.knowledge-card small {
+		display: block;
+	}
+
+	.knowledge-card strong {
+		font-size: 1rem;
+		color: white;
+	}
+
+	.knowledge-card small {
+		margin-top: 5px;
+		color: #94a3b8;
+	}
+
+	.knowledge-arrow {
+		font-size: 1.4rem;
+		color: #60a5fa;
+	}
+
+	/* =========================
+	   CTA
+	========================= */
+
+	.cta-section {
+		width: min(1280px, calc(100% - 64px));
+
+		margin: 0 auto;
+		padding: 120px 0;
+	}
+
+	.cta-card {
+		position: relative;
+
+		padding: 82px;
+
+		overflow: hidden;
+
+		border: 1px solid rgba(148, 163, 184, 0.25);
+		border-radius: 32px;
+
+		background:
+			linear-gradient(135deg, rgba(239, 246, 255, 0.92), rgba(245, 243, 255, 0.95));
+
+		box-shadow: 0 30px 80px rgba(15, 23, 42, 0.08);
+	}
+
+	.cta-glow {
+		position: absolute;
+
+		width: 380px;
+		height: 380px;
+
+		right: -160px;
+		top: -200px;
+
+		border-radius: 50%;
+
+		background: rgba(124, 58, 237, 0.16);
+	}
+
+	.cta-card h2 {
+		position: relative;
+
+		max-width: 850px;
+	}
+
+	.cta-card > p:not(.section-kicker) {
+		position: relative;
+
+		max-width: 680px;
+
+		margin: 28px 0 0;
+
+		font-size: 1.03rem;
+		line-height: 1.8;
+
+		color: #64748b;
+	}
+
+	.cta-actions {
+		position: relative;
+
+		margin-top: 35px;
+
+		display: flex;
+		flex-wrap: wrap;
+		gap: 14px;
+	}
+
+	/* =========================
+	   RESPONSIVE
+	========================= */
+
+	@media (max-width: 1100px) {
+		.hero {
+			grid-template-columns: 1fr;
+			gap: 30px;
+		}
+
+		.hero-content {
+			max-width: 900px;
+		}
+
+		.hero-visual {
+			min-height: 570px;
+		}
+
+		.interest-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.knowledge-inner {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 760px) {
+		.hero,
+		.section,
+		.knowledge-inner,
+		.cta-section {
+			width: min(100% - 34px, 1280px);
+		}
+
+		.hero {
+			padding-top: 64px;
+		}
+
+		.hero h1 {
+			font-size: clamp(3.6rem, 17vw, 5.5rem);
+		}
+
+		.hero h2 {
+			font-size: clamp(2rem, 9vw, 3.3rem);
+		}
+
+		.hero-meta,
+		.section-heading {
+			align-items: flex-start;
+			flex-direction: column;
+		}
+
+		.meta-divider {
+			display: none;
+		}
+
+		.hero-visual {
+			min-height: 500px;
+		}
+
+		.main-research-card {
+			padding: 22px;
+		}
+
+		.ai-card {
+			right: 0;
+			top: 30px;
+		}
+
+		.seismic-card {
+			left: 0;
+			bottom: 30px;
+		}
+
+		.interest-grid,
+		.projects-grid,
+		.project-featured {
+			grid-template-columns: 1fr;
+		}
+
+		.project-visual {
+			min-height: 340px;
+		}
+
+		.project-content,
+		.compact-project {
+			padding: 28px;
+		}
+
+		.knowledge-inner,
+		.section {
+			padding-top: 90px;
+			padding-bottom: 90px;
+		}
+
+		.cta-card {
+			padding: 48px 28px;
+		}
+	}
+
+	@media (max-width: 520px) {
+		.eyebrow {
+			font-size: 0.67rem;
+		}
+
+		.hero-description {
+			font-size: 1rem;
+		}
+
+		.hero-actions,
+		.cta-actions {
+			flex-direction: column;
+		}
+
+		.button {
+			width: 100%;
+		}
+
+		.hero-visual {
+			min-height: 460px;
+		}
+
+		.floating-card {
+			display: none;
+		}
+
+		.interest-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.section-heading h2,
+		.knowledge-copy h2,
+		.cta-card h2 {
+			font-size: 2.6rem;
+		}
+	}
+</style>
