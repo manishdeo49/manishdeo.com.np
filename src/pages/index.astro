@@ -15,12 +15,13 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		<Header />
 
 		<main>
-			<!-- =========================
+			<!-- =====================================================
 			     HERO
-			========================= -->
+			===================================================== -->
+
 			<section class="hero">
-				<div class="hero-glow hero-glow-one"></div>
-				<div class="hero-glow hero-glow-two"></div>
+				<div class="hero-glow glow-one"></div>
+				<div class="hero-glow glow-two"></div>
 
 				<div class="hero-content">
 					<p class="eyebrow">
@@ -29,7 +30,8 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 					</p>
 
 					<h1>
-						Hi, I'm <span class="gradient-name">Manish Deo.</span>
+						Hi, I'm
+						<span class="gradient-name">Manish Deo.</span>
 					</h1>
 
 					<h2>
@@ -38,16 +40,17 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 					</h2>
 
 					<p class="hero-description">
-						M.Tech Structural Engineering student at NIT Rourkela focused on
-						earthquake engineering, finite element modelling, FRP bridge
-						structures, structural resilience and AI-driven applications in
-						civil engineering.
+						M.Tech Structural Engineering student at NIT Rourkela with
+						research interests in earthquake engineering, structural
+						strengthening, FRP-reinforced concrete structures, finite element
+						modelling, structural resilience and emerging AI applications
+						in civil engineering.
 					</p>
 
 					<div class="hero-actions">
-						<a href="#projects" class="button button-primary">
+						<a href="#research" class="button button-primary">
 							Explore My Research
-							<span aria-hidden="true">→</span>
+							<span>→</span>
 						</a>
 
 						<a href="/about/" class="button button-secondary">
@@ -64,56 +67,62 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 						<div class="meta-divider"></div>
 
 						<div class="meta-item">
-							<strong>Research Focus</strong>
-							<span>Structures • Seismic • FRP • AI</span>
+							<strong>Research Interests</strong>
+							<span>Seismic • FRP • FEA • Structural Resilience</span>
 						</div>
 					</div>
 				</div>
 
-				<div class="hero-visual">
-					<div class="visual-orbit orbit-one"></div>
-					<div class="visual-orbit orbit-two"></div>
+				<!-- =================================================
+				     RESEARCH VISUAL
+				================================================= -->
 
-					<div class="research-card main-research-card">
+				<div class="hero-visual">
+					<div class="orbit orbit-large"></div>
+					<div class="orbit orbit-small"></div>
+
+					<div class="research-card">
 						<div class="card-top">
 							<span class="card-label">CURRENT RESEARCH</span>
 							<span class="status-dot"></span>
 						</div>
 
-						<div class="bridge-graphic" aria-hidden="true">
+						<div class="bridge-graphic">
 							<div class="bridge-deck"></div>
 							<div class="bridge-line line-one"></div>
 							<div class="bridge-line line-two"></div>
 							<div class="bridge-line line-three"></div>
+
 							<div class="bridge-node node-one"></div>
 							<div class="bridge-node node-two"></div>
 							<div class="bridge-node node-three"></div>
 						</div>
 
-						<h3>FRP Bridge Deck Behaviour</h3>
+						<h3>FRP-Strengthened RC Members</h3>
 
 						<p>
-							Finite element modelling, eccentric wheel loading and
-							progressive damage assessment of composite bridge structures.
+							Experimental investigation of reinforced concrete members
+							strengthened using FRP systems, with emphasis on structural
+							response, strengthening effectiveness and failure behaviour.
 						</p>
 
-						<div class="research-tags">
-							<span>ABAQUS</span>
+						<div class="tags">
+							<span>RC</span>
 							<span>FRP</span>
-							<span>FEA</span>
+							<span>EXPERIMENTAL</span>
 						</div>
 					</div>
 
 					<div class="floating-card seismic-card">
-						<span class="floating-icon">⌁</span>
+						<div class="floating-icon">⌁</div>
 						<div>
-							<strong>Seismic Engineering</strong>
+							<strong>Earthquake Engineering</strong>
 							<small>Structural response & resilience</small>
 						</div>
 					</div>
 
 					<div class="floating-card ai-card">
-						<span class="floating-icon">AI</span>
+						<div class="floating-icon">AI</div>
 						<div>
 							<strong>AI + Structures</strong>
 							<small>Emerging research applications</small>
@@ -122,102 +131,132 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 				</div>
 			</section>
 
-			<!-- =========================
+			<!-- =====================================================
 			     RESEARCH INTERESTS
-			========================= -->
-			<section class="section interests-section">
+			===================================================== -->
+
+			<section class="section" id="research">
 				<div class="section-heading">
 					<div>
-						<p class="section-kicker">AREAS OF INTEREST</p>
-						<h2>Engineering complex problems through research.</h2>
+						<p class="section-kicker">RESEARCH INTERESTS</p>
+
+						<h2>
+							Understanding structures.
+							<br />
+							<span>Solving complex problems.</span>
+						</h2>
 					</div>
 
 					<p class="section-intro">
-						My academic interests combine computational structural engineering,
-						resilient infrastructure and emerging technologies.
+						My academic interests lie at the intersection of structural
+						engineering, resilient infrastructure, experimental research
+						and computational methods.
 					</p>
 				</div>
 
 				<div class="interest-grid">
-					<article class="interest-card blue-card">
+					<article class="interest-card blue">
 						<div class="card-number">01</div>
+
 						<div class="interest-icon">⌂</div>
+
 						<h3>Structural Engineering</h3>
+
 						<p>
 							Analysis, behaviour and performance assessment of structural
-							systems under complex loading conditions.
+							systems under different loading conditions, with emphasis on
+							reinforced concrete structures.
 						</p>
 					</article>
 
-					<article class="interest-card violet-card">
+					<article class="interest-card violet">
 						<div class="card-number">02</div>
+
 						<div class="interest-icon">≈</div>
+
 						<h3>Earthquake Engineering</h3>
+
 						<p>
-							Seismic response, structural control systems, bracing,
-							supplemental damping and resilient infrastructure.
+							Interest in seismic behaviour, structural response and the
+							development of resilient structural systems for
+							earthquake-prone regions.
 						</p>
 					</article>
 
-					<article class="interest-card cyan-card">
+					<article class="interest-card cyan">
 						<div class="card-number">03</div>
+
 						<div class="interest-icon">◇</div>
+
 						<h3>Finite Element Modelling</h3>
+
 						<p>
-							Numerical simulation of advanced structural systems, composite
-							materials and progressive structural damage.
+							Numerical modelling and simulation of structural systems to
+							understand their behaviour, response and damage mechanisms.
 						</p>
 					</article>
 
-					<article class="interest-card amber-card">
+					<article class="interest-card amber">
 						<div class="card-number">04</div>
+
 						<div class="interest-icon">✦</div>
+
 						<h3>AI in Civil Engineering</h3>
+
 						<p>
-							Exploring machine learning and data-driven techniques for
-							structural engineering research and decision-making.
+							Exploring the potential of machine learning and data-driven
+							approaches for structural engineering analysis and research.
 						</p>
 					</article>
 				</div>
 			</section>
 
-			<!-- =========================
-			     FEATURED PROJECTS
-			========================= -->
+			<!-- =====================================================
+			     FEATURED RESEARCH
+			===================================================== -->
+
 			<section class="section projects-section" id="projects">
 				<div class="section-heading">
 					<div>
-						<p class="section-kicker">SELECTED WORK</p>
-						<h2>Featured research & engineering projects.</h2>
+						<p class="section-kicker">SELECTED RESEARCH</p>
+
+						<h2>
+							Research questions I'm
+							<span>working on.</span>
+						</h2>
 					</div>
 
 					<a href="/projects/" class="text-link">
-						View all projects <span>→</span>
+						View all projects →
 					</a>
 				</div>
 
 				<div class="projects-grid">
-					<article class="project-card project-featured">
-						<div class="project-accent"></div>
 
+					<!-- Main research project -->
+
+					<article class="project-card featured-project">
 						<div class="project-content">
 							<div class="project-header">
-								<span class="project-category">COMPOSITE STRUCTURES</span>
+								<span class="project-category">
+									COMPOSITE STRUCTURES
+								</span>
+
 								<span class="project-year">2026</span>
 							</div>
 
 							<h3>
-								Performance Evaluation of FRP Bridge Decks under Eccentric
-								Wheel Loading
+								Performance Evaluation of FRP Bridge Decks under
+								Eccentric Wheel Loading
 							</h3>
 
 							<p>
 								Finite element investigation of laminate configuration,
-								eccentric loading positions and progressive damage behaviour
-								in FRP bridge deck panels.
+								eccentric loading positions and progressive damage
+								behaviour in FRP bridge deck panels.
 							</p>
 
-							<div class="project-tags">
+							<div class="tags">
 								<span>ABAQUS</span>
 								<span>Progressive Damage</span>
 								<span>Composite Structures</span>
@@ -225,19 +264,24 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 						</div>
 
 						<div class="project-visual">
-							<div class="mesh-grid"></div>
-							<div class="load-point load-one"></div>
-							<div class="load-point load-two"></div>
-							<div class="load-point load-three"></div>
+							<div class="mesh"></div>
+
+							<div class="load load-one"></div>
+							<div class="load load-two"></div>
+							<div class="load load-three"></div>
 						</div>
 					</article>
 
+					<!-- Seismic project -->
+
 					<article class="project-card compact-project seismic-project">
-						<span class="project-category">EARTHQUAKE ENGINEERING</span>
+						<span class="project-category">
+							EARTHQUAKE ENGINEERING
+						</span>
 
 						<h3>
-							Seismic Performance of Braced Buildings with Supplemental
-							Damping
+							Seismic Performance of Braced Buildings with
+							Supplemental Damping
 						</h3>
 
 						<p>
@@ -245,24 +289,31 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 							damping devices and probabilistic seismic hazard concepts.
 						</p>
 
-						<div class="project-tags">
+						<div class="tags">
 							<span>ETABS</span>
 							<span>PSHA</span>
 							<span>Structural Dynamics</span>
 						</div>
 					</article>
 
-					<article class="project-card compact-project ai-project">
-						<span class="project-category">EMERGING TECHNOLOGY</span>
+					<!-- AI project -->
 
-						<h3>Artificial Intelligence for Structural Engineering</h3>
+					<article class="project-card compact-project ai-project">
+						<span class="project-category">
+							EMERGING TECHNOLOGY
+						</span>
+
+						<h3>
+							Artificial Intelligence for Structural Engineering
+						</h3>
 
 						<p>
-							Exploring machine learning approaches for structural response
-							prediction, engineering analysis and intelligent infrastructure.
+							Exploring machine learning approaches for structural
+							response prediction, engineering analysis and intelligent
+							infrastructure.
 						</p>
 
-						<div class="project-tags">
+						<div class="tags">
 							<span>Machine Learning</span>
 							<span>Python</span>
 							<span>Research</span>
@@ -271,82 +322,203 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 				</div>
 			</section>
 
-			<!-- =========================
-			     KNOWLEDGE PLATFORM
-			========================= -->
-			<section class="knowledge-section">
-				<div class="knowledge-inner">
-					<div class="knowledge-copy">
-						<p class="section-kicker light-kicker">LEARN • BUILD • SHARE</p>
+			<!-- =====================================================
+			     ACADEMIC PROFILE
+			===================================================== -->
+
+			<section class="academic-section">
+				<div class="academic-inner">
+
+					<div class="academic-copy">
+						<p class="section-kicker light">
+							ACADEMIC PROFILE
+						</p>
 
 						<h2>
-							Engineering knowledge should be
-							<span>accessible.</span>
+							From engineering
+							<span>practice to research.</span>
 						</h2>
 
 						<p>
-							Beyond research, I use this platform to share technical articles,
-							structural engineering concepts, practical learning resources and
-							MCQs for students and engineers.
+							I am interested in developing deeper understanding of
+							structural behaviour through analytical methods, numerical
+							modelling and experimental investigation.
+						</p>
+
+						<p>
+							My long-term goal is to contribute to structural engineering
+							research focused on safer, more resilient and technologically
+							advanced infrastructure.
 						</p>
 					</div>
 
-					<div class="knowledge-links">
-						<a href="/blog/" class="knowledge-card">
-							<span class="knowledge-number">01</span>
-							<div>
-								<strong>Technical Articles</strong>
-								<small>Research, engineering concepts and workflows</small>
-							</div>
-							<span class="knowledge-arrow">→</span>
-						</a>
+					<div class="academic-points">
 
-						<a href="/mcqs/" class="knowledge-card">
-							<span class="knowledge-number">02</span>
-							<div>
-								<strong>Civil Engineering MCQs</strong>
-								<small>Practice, revision and technical preparation</small>
-							</div>
-							<span class="knowledge-arrow">→</span>
-						</a>
+						<div class="academic-point">
+							<span>01</span>
 
-						<a href="/projects/" class="knowledge-card">
-							<span class="knowledge-number">03</span>
 							<div>
-								<strong>Research Projects</strong>
-								<small>Numerical studies and engineering investigations</small>
+								<strong>Computational Mechanics</strong>
+								<small>
+									Finite element modelling and structural simulation
+								</small>
 							</div>
-							<span class="knowledge-arrow">→</span>
-						</a>
+						</div>
+
+						<div class="academic-point">
+							<span>02</span>
+
+							<div>
+								<strong>Structural Resilience</strong>
+								<small>
+									Seismic behaviour and resilient structural systems
+								</small>
+							</div>
+						</div>
+
+						<div class="academic-point">
+							<span>03</span>
+
+							<div>
+								<strong>Advanced Materials</strong>
+								<small>
+									FRP and composite structural applications
+								</small>
+							</div>
+						</div>
+
+						<div class="academic-point">
+							<span>04</span>
+
+							<div>
+								<strong>Data-driven Engineering</strong>
+								<small>
+									AI and machine learning for structural applications
+								</small>
+							</div>
+						</div>
+
 					</div>
 				</div>
 			</section>
 
-			<!-- =========================
+			<!-- =====================================================
+			     KNOWLEDGE PLATFORM
+			===================================================== -->
+
+			<section class="section knowledge-section">
+				<div class="section-heading">
+					<div>
+						<p class="section-kicker">KNOWLEDGE PLATFORM</p>
+
+						<h2>
+							Learn.
+							<span>Build.</span>
+							Share.
+						</h2>
+					</div>
+
+					<p class="section-intro">
+						Beyond research, I use this platform to document technical
+						learning and share useful resources for students and engineers.
+					</p>
+				</div>
+
+				<div class="knowledge-grid">
+
+					<a href="/blog/" class="knowledge-card">
+						<span class="knowledge-number">01</span>
+
+						<div>
+							<strong>Technical Articles</strong>
+
+							<small>
+								Engineering concepts, research and workflows
+							</small>
+						</div>
+
+						<span class="knowledge-arrow">→</span>
+					</a>
+
+					<a href="/projects/" class="knowledge-card">
+						<span class="knowledge-number">02</span>
+
+						<div>
+							<strong>Research Projects</strong>
+
+							<small>
+								Numerical studies and engineering investigations
+							</small>
+						</div>
+
+						<span class="knowledge-arrow">→</span>
+					</a>
+
+					<a href="/mcqs/" class="knowledge-card">
+						<span class="knowledge-number">03</span>
+
+						<div>
+							<strong>Civil Engineering MCQs</strong>
+
+							<small>
+								Practice and technical preparation
+							</small>
+						</div>
+
+						<span class="knowledge-arrow">→</span>
+					</a>
+
+					<a href="/about/" class="knowledge-card">
+						<span class="knowledge-number">04</span>
+
+						<div>
+							<strong>About Me</strong>
+
+							<small>
+								Academic background and engineering journey
+							</small>
+						</div>
+
+						<span class="knowledge-arrow">→</span>
+					</a>
+
+				</div>
+			</section>
+
+			<!-- =====================================================
 			     FINAL CTA
-			========================= -->
+			===================================================== -->
+
 			<section class="cta-section">
 				<div class="cta-card">
+
 					<div class="cta-glow"></div>
 
-					<p class="section-kicker">RESEARCH • COLLABORATION • OPPORTUNITIES</p>
+					<p class="section-kicker">
+						RESEARCH • COLLABORATION • OPPORTUNITIES
+					</p>
 
-					<h2>Interested in structural engineering research?</h2>
+					<h2>
+						Interested in structural engineering research?
+					</h2>
 
 					<p>
-						Explore my work, read my technical articles, or connect with me
-						for research discussions and engineering opportunities.
+						Explore my research interests, engineering projects and
+						technical work. I am interested in connecting with researchers,
+						academics and engineers working on challenging structural
+						engineering problems.
 					</p>
 
 					<div class="cta-actions">
 						<a href="/projects/" class="button button-primary">
-							Explore Projects <span>→</span>
+							Explore Research →
 						</a>
 
 						<a href="/about/" class="button button-dark">
 							Learn More About Me
 						</a>
 					</div>
+
 				</div>
 			</section>
 		</main>
@@ -356,6 +528,11 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 </html>
 
 <style>
+
+	/* =========================================================
+	   GLOBAL
+	========================================================= */
+
 	:global(*) {
 		box-sizing: border-box;
 	}
@@ -366,55 +543,66 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 	:global(body) {
 		margin: 0;
+
 		background:
-			radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.08), transparent 25rem),
-			radial-gradient(circle at 90% 35%, rgba(124, 58, 237, 0.07), transparent 30rem),
+			radial-gradient(
+				circle at 10% 10%,
+				rgba(37, 99, 235, 0.07),
+				transparent 26rem
+			),
+			radial-gradient(
+				circle at 90% 30%,
+				rgba(124, 58, 237, 0.07),
+				transparent 28rem
+			),
 			#f8fafc;
+
 		color: #0f172a;
 	}
 
 	main {
 		width: 100%;
-		max-width: none;
-		margin: 0;
-		padding: 0;
 		overflow: hidden;
 	}
 
-	/* =========================
+	/* =========================================================
 	   HERO
-	========================= */
+	========================================================= */
 
 	.hero {
 		position: relative;
 
 		width: min(1380px, calc(100% - 64px));
-		min-height: calc(100vh - 88px);
+		min-height: calc(100vh - 80px);
 
-		margin: 0 auto;
-		padding: 84px 0 96px;
+		margin: auto;
+		padding: 90px 0 100px;
 
 		display: grid;
-		grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr);
+		grid-template-columns:
+			minmax(0, 1.05fr)
+			minmax(420px, 0.95fr);
+
 		align-items: center;
-		gap: 72px;
+
+		gap: 70px;
 	}
 
 	.hero-content {
 		position: relative;
 		z-index: 3;
 
-		width: 100%;
 		max-width: 780px;
 	}
 
 	.eyebrow,
 	.section-kicker {
-		margin: 0 0 24px;
+		margin: 0 0 22px;
 
-		font-size: 0.78rem;
+		font-size: 0.76rem;
 		font-weight: 800;
-		letter-spacing: 0.17em;
+
+		letter-spacing: 0.16em;
 		line-height: 1.6;
 
 		color: #2563eb;
@@ -430,11 +618,16 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		width: 9px;
 		height: 9px;
 
-		border-radius: 999px;
+		border-radius: 50%;
 
-		background: linear-gradient(135deg, #2563eb, #7c3aed);
+		background: linear-gradient(
+			135deg,
+			#2563eb,
+			#7c3aed
+		);
 
-		box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.1);
+		box-shadow:
+			0 0 0 6px rgba(37, 99, 235, 0.1);
 	}
 
 	.hero h1 {
@@ -442,7 +635,8 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		font-size: clamp(4rem, 6.5vw, 7rem);
 		line-height: 0.92;
-		letter-spacing: -0.07em;
+
+		letter-spacing: -0.075em;
 
 		color: #0f172a;
 	}
@@ -450,10 +644,17 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	.gradient-name {
 		display: inline-block;
 
-		background: linear-gradient(120deg, #2563eb, #7c3aed 52%, #0891b2);
+		background:
+			linear-gradient(
+				120deg,
+				#2563eb,
+				#7c3aed 55%,
+				#0891b2
+			);
 
 		-webkit-background-clip: text;
 		background-clip: text;
+
 		color: transparent;
 	}
 
@@ -462,17 +663,25 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		max-width: 720px;
 
-		font-size: clamp(2rem, 3.5vw, 3.8rem);
+		font-size: clamp(2rem, 3.5vw, 3.7rem);
 		line-height: 1.03;
-		letter-spacing: -0.045em;
+
+		letter-spacing: -0.05em;
 
 		color: #1e293b;
 	}
 
 	.gradient-text {
-		background: linear-gradient(90deg, #2563eb, #06b6d4);
+		background:
+			linear-gradient(
+				90deg,
+				#2563eb,
+				#06b6d4
+			);
+
 		-webkit-background-clip: text;
 		background-clip: text;
+
 		color: transparent;
 	}
 
@@ -481,7 +690,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		margin: 32px 0 0;
 
-		font-size: 1.14rem;
+		font-size: 1.1rem;
 		line-height: 1.9;
 
 		color: #475569;
@@ -492,6 +701,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		display: flex;
 		flex-wrap: wrap;
+
 		gap: 14px;
 	}
 
@@ -503,6 +713,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+
 		gap: 12px;
 
 		border-radius: 14px;
@@ -512,8 +723,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		transition:
 			transform 180ms ease,
-			box-shadow 180ms ease,
-			border-color 180ms ease;
+			box-shadow 180ms ease;
 	}
 
 	.button:hover {
@@ -523,26 +733,24 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	.button-primary {
 		color: white;
 
-		background: linear-gradient(135deg, #2563eb, #4f46e5 55%, #7c3aed);
+		background:
+			linear-gradient(
+				135deg,
+				#2563eb,
+				#4f46e5 55%,
+				#7c3aed
+			);
 
 		box-shadow:
-			0 16px 35px rgba(37, 99, 235, 0.22),
-			inset 0 1px rgba(255, 255, 255, 0.25);
-	}
-
-	.button-primary:hover {
-		box-shadow:
-			0 20px 42px rgba(37, 99, 235, 0.3),
-			inset 0 1px rgba(255, 255, 255, 0.25);
+			0 16px 35px rgba(37, 99, 235, 0.22);
 	}
 
 	.button-secondary {
 		color: #1e293b;
 
 		border: 1px solid #cbd5e1;
-		background: rgba(255, 255, 255, 0.72);
 
-		backdrop-filter: blur(10px);
+		background: rgba(255, 255, 255, 0.75);
 	}
 
 	.button-dark {
@@ -556,6 +764,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		display: flex;
 		align-items: center;
+
 		gap: 26px;
 
 		border-top: 1px solid rgba(148, 163, 184, 0.35);
@@ -564,34 +773,36 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	.meta-item {
 		display: flex;
 		flex-direction: column;
+
 		gap: 5px;
 	}
 
 	.meta-item strong {
-		font-size: 0.92rem;
+		font-size: 0.9rem;
 		color: #172033;
 	}
 
 	.meta-item span {
-		font-size: 0.79rem;
+		font-size: 0.78rem;
 		color: #64748b;
 	}
 
 	.meta-divider {
 		width: 1px;
 		height: 42px;
+
 		background: #cbd5e1;
 	}
 
-	/* =========================
+	/* =========================================================
 	   HERO VISUAL
-	========================= */
+	========================================================= */
 
 	.hero-visual {
 		position: relative;
 		z-index: 2;
 
-		min-height: 610px;
+		min-height: 600px;
 
 		display: flex;
 		align-items: center;
@@ -601,49 +812,52 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	.hero-glow {
 		position: absolute;
 
-		border-radius: 999px;
+		border-radius: 50%;
 
-		filter: blur(20px);
+		filter: blur(25px);
+
 		pointer-events: none;
 	}
 
-	.hero-glow-one {
-		width: 320px;
-		height: 320px;
+	.glow-one {
+		width: 330px;
+		height: 330px;
 
-		top: 7%;
+		top: 5%;
 		right: 8%;
 
-		background: rgba(37, 99, 235, 0.13);
+		background: rgba(37, 99, 235, 0.14);
 	}
 
-	.hero-glow-two {
+	.glow-two {
 		width: 260px;
 		height: 260px;
 
-		right: 32%;
 		bottom: 8%;
+		left: 20%;
 
 		background: rgba(124, 58, 237, 0.12);
 	}
 
-	.visual-orbit {
+	.orbit {
 		position: absolute;
 
-		border: 1px solid rgba(37, 99, 235, 0.12);
 		border-radius: 50%;
+
+		border: 1px solid rgba(37, 99, 235, 0.12);
 	}
 
-	.orbit-one {
+	.orbit-large {
 		width: 520px;
 		height: 520px;
 	}
 
-	.orbit-two {
+	.orbit-small {
 		width: 390px;
 		height: 390px;
 
 		border-style: dashed;
+
 		border-color: rgba(124, 58, 237, 0.17);
 	}
 
@@ -651,23 +865,24 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		position: relative;
 		z-index: 2;
 
+		width: min(100%, 470px);
+
+		padding: 30px;
+
 		border: 1px solid rgba(148, 163, 184, 0.26);
 		border-radius: 28px;
 
 		background:
-			linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(239, 246, 255, 0.9));
+			linear-gradient(
+				145deg,
+				rgba(255,255,255,0.96),
+				rgba(239,246,255,0.92)
+			);
 
 		box-shadow:
-			0 35px 80px rgba(15, 23, 42, 0.13),
-			inset 0 1px rgba(255, 255, 255, 0.8);
+			0 35px 80px rgba(15, 23, 42, 0.13);
 
 		backdrop-filter: blur(16px);
-	}
-
-	.main-research-card {
-		width: min(100%, 470px);
-
-		padding: 30px;
 	}
 
 	.card-top {
@@ -678,8 +893,9 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 	.card-label,
 	.project-category {
-		font-size: 0.7rem;
+		font-size: 0.68rem;
 		font-weight: 800;
+
 		letter-spacing: 0.14em;
 
 		color: #2563eb;
@@ -693,7 +909,8 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		background: #22c55e;
 
-		box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.12);
+		box-shadow:
+			0 0 0 6px rgba(34, 197, 94, 0.12);
 	}
 
 	.bridge-graphic {
@@ -708,9 +925,20 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		border-radius: 20px;
 
 		background:
-			linear-gradient(rgba(37, 99, 235, 0.09) 1px, transparent 1px),
-			linear-gradient(90deg, rgba(37, 99, 235, 0.09) 1px, transparent 1px),
-			linear-gradient(135deg, #eff6ff, #eef2ff);
+			linear-gradient(
+				rgba(37,99,235,0.09) 1px,
+				transparent 1px
+			),
+			linear-gradient(
+				90deg,
+				rgba(37,99,235,0.09) 1px,
+				transparent 1px
+			),
+			linear-gradient(
+				135deg,
+				#eff6ff,
+				#eef2ff
+			);
 
 		background-size: 24px 24px;
 	}
@@ -727,15 +955,17 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		border: 2px solid #2563eb;
 		border-radius: 7px;
 
-		background: linear-gradient(
-			90deg,
-			rgba(37, 99, 235, 0.14),
-			rgba(124, 58, 237, 0.16)
-		);
+		background:
+			linear-gradient(
+				90deg,
+				rgba(37,99,235,0.14),
+				rgba(124,58,237,0.16)
+			);
 
-		transform: perspective(400px) rotateX(58deg) rotateZ(-8deg);
-
-		box-shadow: 0 18px 35px rgba(37, 99, 235, 0.2);
+		transform:
+			perspective(400px)
+			rotateX(58deg)
+			rotateZ(-8deg);
 	}
 
 	.bridge-line {
@@ -743,7 +973,13 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		height: 2px;
 
-		background: linear-gradient(90deg, transparent, #2563eb, transparent);
+		background:
+			linear-gradient(
+				90deg,
+				transparent,
+				#2563eb,
+				transparent
+			);
 
 		transform: rotate(-8deg);
 	}
@@ -766,20 +1002,18 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		left: 21%;
 	}
 
-	.bridge-node,
-	.load-point {
+	.bridge-node {
 		position: absolute;
+
+		width: 9px;
+		height: 9px;
 
 		border-radius: 50%;
 
 		background: #7c3aed;
 
-		box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.12);
-	}
-
-	.bridge-node {
-		width: 9px;
-		height: 9px;
+		box-shadow:
+			0 0 0 6px rgba(124,58,237,0.12);
 	}
 
 	.node-one {
@@ -797,16 +1031,14 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		right: 21%;
 	}
 
-	.main-research-card h3 {
+	.research-card h3 {
 		margin: 0;
 
 		font-size: 1.55rem;
 		letter-spacing: -0.025em;
-
-		color: #0f172a;
 	}
 
-	.main-research-card p {
+	.research-card p {
 		margin: 13px 0 0;
 
 		font-size: 0.94rem;
@@ -815,23 +1047,22 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		color: #64748b;
 	}
 
-	.research-tags,
-	.project-tags {
+	.tags {
 		margin-top: 22px;
 
 		display: flex;
 		flex-wrap: wrap;
+
 		gap: 8px;
 	}
 
-	.research-tags span,
-	.project-tags span {
+	.tags span {
 		padding: 7px 10px;
 
 		border: 1px solid #dbeafe;
 		border-radius: 999px;
 
-		font-size: 0.7rem;
+		font-size: 0.68rem;
 		font-weight: 750;
 
 		color: #1d4ed8;
@@ -846,14 +1077,16 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		display: flex;
 		align-items: center;
+
 		gap: 12px;
 
 		border: 1px solid rgba(148, 163, 184, 0.24);
 		border-radius: 17px;
 
-		background: rgba(255, 255, 255, 0.9);
+		background: rgba(255,255,255,0.9);
 
-		box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+		box-shadow:
+			0 20px 45px rgba(15,23,42,0.12);
 
 		backdrop-filter: blur(14px);
 	}
@@ -864,14 +1097,14 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	}
 
 	.floating-card strong {
-		font-size: 0.79rem;
-		color: #172033;
+		font-size: 0.78rem;
 	}
 
 	.floating-card small {
 		margin-top: 3px;
 
-		font-size: 0.67rem;
+		font-size: 0.66rem;
+
 		color: #64748b;
 	}
 
@@ -887,7 +1120,13 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		font-weight: 850;
 
 		color: white;
-		background: linear-gradient(135deg, #2563eb, #7c3aed);
+
+		background:
+			linear-gradient(
+				135deg,
+				#2563eb,
+				#7c3aed
+			);
 	}
 
 	.seismic-card {
@@ -900,14 +1139,15 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		top: 95px;
 	}
 
-	/* =========================
+	/* =========================================================
 	   SHARED SECTIONS
-	========================= */
+	========================================================= */
 
 	.section {
 		width: min(1280px, calc(100% - 64px));
 
-		margin: 0 auto;
+		margin: auto;
+
 		padding: 120px 0;
 	}
 
@@ -917,27 +1157,27 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		display: flex;
 		align-items: end;
 		justify-content: space-between;
+
 		gap: 60px;
 	}
 
 	.section-heading h2,
-	.knowledge-copy h2,
+	.academic-copy h2,
 	.cta-card h2 {
 		margin: 0;
 
-		font-size: clamp(2.5rem, 4.5vw, 4.8rem);
+		font-size: clamp(2.5rem, 4.5vw, 4.6rem);
 		line-height: 1;
-		letter-spacing: -0.055em;
 
-		color: #0f172a;
+		letter-spacing: -0.055em;
 	}
 
-	.section-heading h2 {
-		max-width: 780px;
+	.section-heading h2 span {
+		color: #2563eb;
 	}
 
 	.section-intro {
-		max-width: 390px;
+		max-width: 400px;
 
 		margin: 0;
 
@@ -947,13 +1187,16 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		color: #64748b;
 	}
 
-	/* =========================
-	   INTEREST CARDS
-	========================= */
+	/* =========================================================
+	   INTERESTS
+	========================================================= */
 
 	.interest-grid {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+
+		grid-template-columns:
+			repeat(4, minmax(0, 1fr));
+
 		gap: 18px;
 	}
 
@@ -966,59 +1209,30 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		overflow: hidden;
 
-		border: 1px solid rgba(148, 163, 184, 0.2);
+		border: 1px solid rgba(148,163,184,0.2);
 		border-radius: 24px;
 
-		background: rgba(255, 255, 255, 0.82);
+		background: rgba(255,255,255,0.82);
 
-		box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+		box-shadow:
+			0 18px 45px rgba(15,23,42,0.06);
 
 		transition:
 			transform 180ms ease,
 			box-shadow 180ms ease;
 	}
 
-	.interest-card::after {
-		content: "";
-
-		position: absolute;
-
-		width: 180px;
-		height: 180px;
-
-		right: -70px;
-		bottom: -90px;
-
-		border-radius: 50%;
-
-		opacity: 0.15;
-	}
-
 	.interest-card:hover {
 		transform: translateY(-7px);
 
-		box-shadow: 0 25px 55px rgba(15, 23, 42, 0.1);
-	}
-
-	.blue-card::after {
-		background: #2563eb;
-	}
-
-	.violet-card::after {
-		background: #7c3aed;
-	}
-
-	.cyan-card::after {
-		background: #06b6d4;
-	}
-
-	.amber-card::after {
-		background: #f59e0b;
+		box-shadow:
+			0 25px 55px rgba(15,23,42,0.1);
 	}
 
 	.card-number {
 		font-size: 0.72rem;
 		font-weight: 800;
+
 		letter-spacing: 0.13em;
 
 		color: #94a3b8;
@@ -1035,24 +1249,26 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		border-radius: 17px;
 
-		font-size: 1.45rem;
+		font-size: 1.4rem;
 		font-weight: 800;
+	}
 
+	.blue .interest-icon {
 		color: #2563eb;
 		background: #eff6ff;
 	}
 
-	.violet-card .interest-icon {
+	.violet .interest-icon {
 		color: #7c3aed;
 		background: #f5f3ff;
 	}
 
-	.cyan-card .interest-icon {
+	.cyan .interest-icon {
 		color: #0891b2;
 		background: #ecfeff;
 	}
 
-	.amber-card .interest-icon {
+	.amber .interest-icon {
 		color: #d97706;
 		background: #fffbeb;
 	}
@@ -1062,8 +1278,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		font-size: 1.35rem;
 		letter-spacing: -0.025em;
-
-		color: #172033;
 	}
 
 	.interest-card p {
@@ -1075,9 +1289,9 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		color: #64748b;
 	}
 
-	/* =========================
+	/* =========================================================
 	   PROJECTS
-	========================= */
+	========================================================= */
 
 	.projects-section {
 		padding-top: 80px;
@@ -1086,19 +1300,18 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	.text-link {
 		flex-shrink: 0;
 
-		padding-bottom: 5px;
-
-		border-bottom: 1px solid #93c5fd;
-
 		font-weight: 750;
-		text-decoration: none;
 
 		color: #2563eb;
+		text-decoration: none;
 	}
 
 	.projects-grid {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+
+		grid-template-columns:
+			repeat(2, minmax(0, 1fr));
+
 		gap: 20px;
 	}
 
@@ -1107,47 +1320,33 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		overflow: hidden;
 
-		border: 1px solid rgba(148, 163, 184, 0.22);
+		border: 1px solid rgba(148,163,184,0.22);
 		border-radius: 26px;
 
-		background: rgba(255, 255, 255, 0.88);
+		background: rgba(255,255,255,0.88);
 
-		box-shadow: 0 18px 50px rgba(15, 23, 42, 0.07);
+		box-shadow:
+			0 18px 50px rgba(15,23,42,0.07);
 	}
 
-	.project-featured {
-		min-height: 500px;
-
+	.featured-project {
 		grid-column: 1 / -1;
 
+		min-height: 500px;
+
 		display: grid;
-		grid-template-columns: 1.1fr 0.9fr;
-	}
 
-	.project-accent {
-		position: absolute;
-
-		width: 220px;
-		height: 220px;
-
-		top: -120px;
-		left: -100px;
-
-		border-radius: 50%;
-
-		background: rgba(37, 99, 235, 0.12);
+		grid-template-columns:
+			1.1fr
+			0.9fr;
 	}
 
 	.project-content {
-		position: relative;
-		z-index: 2;
-
 		padding: 48px;
 	}
 
 	.project-header {
 		display: flex;
-		align-items: center;
 		justify-content: space-between;
 	}
 
@@ -1161,17 +1360,14 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	.project-card h3 {
 		margin: 32px 0 18px;
 
-		max-width: 720px;
-
-		font-size: clamp(1.7rem, 3vw, 3.25rem);
+		font-size: clamp(1.7rem, 3vw, 3.1rem);
 		line-height: 1.08;
-		letter-spacing: -0.045em;
 
-		color: #0f172a;
+		letter-spacing: -0.045em;
 	}
 
 	.project-card p {
-		max-width: 670px;
+		max-width: 680px;
 
 		margin: 0;
 
@@ -1186,27 +1382,40 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		min-height: 100%;
 
-		overflow: hidden;
-
 		background:
-			radial-gradient(circle at 70% 20%, rgba(124, 58, 237, 0.18), transparent 18rem),
-			linear-gradient(135deg, #eff6ff, #eef2ff);
+			radial-gradient(
+				circle at 70% 20%,
+				rgba(124,58,237,0.18),
+				transparent 18rem
+			),
+			linear-gradient(
+				135deg,
+				#eff6ff,
+				#eef2ff
+			);
 	}
 
-	.mesh-grid {
+	.mesh {
 		position: absolute;
 
 		width: 520px;
 		height: 320px;
 
-		left: 50%;
 		top: 50%;
+		left: 50%;
 
-		border: 2px solid rgba(37, 99, 235, 0.4);
+		border: 2px solid rgba(37,99,235,0.4);
 
 		background:
-			linear-gradient(rgba(37, 99, 235, 0.2) 1px, transparent 1px),
-			linear-gradient(90deg, rgba(37, 99, 235, 0.2) 1px, transparent 1px);
+			linear-gradient(
+				rgba(37,99,235,0.2) 1px,
+				transparent 1px
+			),
+			linear-gradient(
+				90deg,
+				rgba(37,99,235,0.2) 1px,
+				transparent 1px
+			);
 
 		background-size: 32px 32px;
 
@@ -1216,12 +1425,22 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			rotateX(58deg)
 			rotateZ(-12deg);
 
-		box-shadow: 0 35px 70px rgba(37, 99, 235, 0.22);
+		box-shadow:
+			0 35px 70px rgba(37,99,235,0.22);
 	}
 
-	.load-point {
+	.load {
+		position: absolute;
+
 		width: 13px;
 		height: 13px;
+
+		border-radius: 50%;
+
+		background: #7c3aed;
+
+		box-shadow:
+			0 0 0 6px rgba(124,58,237,0.12);
 	}
 
 	.load-one {
@@ -1253,57 +1472,79 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 	.seismic-project {
 		background:
-			radial-gradient(circle at 100% 0, rgba(124, 58, 237, 0.13), transparent 16rem),
+			radial-gradient(
+				circle at 100% 0,
+				rgba(124,58,237,0.13),
+				transparent 16rem
+			),
 			white;
 	}
 
 	.ai-project {
 		background:
-			radial-gradient(circle at 100% 0, rgba(6, 182, 212, 0.15), transparent 16rem),
+			radial-gradient(
+				circle at 100% 0,
+				rgba(6,182,212,0.15),
+				transparent 16rem
+			),
 			white;
 	}
 
-	/* =========================
-	   KNOWLEDGE SECTION
-	========================= */
+	/* =========================================================
+	   ACADEMIC PROFILE
+	========================================================= */
 
-	.knowledge-section {
-		margin-top: 80px;
+	.academic-section {
+		margin-top: 50px;
 
 		background:
-			radial-gradient(circle at 10% 10%, rgba(37, 99, 235, 0.35), transparent 28rem),
-			radial-gradient(circle at 90% 90%, rgba(124, 58, 237, 0.25), transparent 30rem),
+			radial-gradient(
+				circle at 10% 10%,
+				rgba(37,99,235,0.3),
+				transparent 28rem
+			),
+			radial-gradient(
+				circle at 90% 90%,
+				rgba(124,58,237,0.22),
+				transparent 30rem
+			),
 			#0f172a;
 	}
 
-	.knowledge-inner {
+	.academic-inner {
 		width: min(1280px, calc(100% - 64px));
 
-		margin: 0 auto;
+		margin: auto;
+
 		padding: 120px 0;
 
 		display: grid;
-		grid-template-columns: 0.85fr 1.15fr;
+
+		grid-template-columns:
+			0.9fr
+			1.1fr;
+
 		gap: 90px;
+
 		align-items: center;
 	}
 
-	.light-kicker {
-		color: #60a5fa;
-	}
-
-	.knowledge-copy h2 {
+	.academic-copy h2 {
 		color: white;
 	}
 
-	.knowledge-copy h2 span {
+	.academic-copy h2 span {
 		color: #60a5fa;
 	}
 
-	.knowledge-copy > p:last-child {
-		margin: 30px 0 0;
+	.section-kicker.light {
+		color: #60a5fa;
+	}
 
-		max-width: 540px;
+	.academic-copy p:not(.section-kicker) {
+		max-width: 570px;
+
+		margin: 28px 0 0;
 
 		font-size: 1rem;
 		line-height: 1.85;
@@ -1311,41 +1552,104 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		color: #94a3b8;
 	}
 
-	.knowledge-links {
+	.academic-points {
 		display: grid;
+
 		gap: 12px;
 	}
 
-	.knowledge-card {
+	.academic-point {
 		padding: 24px;
 
 		display: grid;
-		grid-template-columns: auto 1fr auto;
-		align-items: center;
+
+		grid-template-columns:
+			auto 1fr;
+
 		gap: 22px;
 
-		border: 1px solid rgba(148, 163, 184, 0.2);
+		align-items: center;
+
+		border: 1px solid rgba(148,163,184,0.18);
+		border-radius: 18px;
+
+		background: rgba(255,255,255,0.045);
+	}
+
+	.academic-point > span {
+		font-size: 0.72rem;
+		font-weight: 800;
+
+		color: #60a5fa;
+	}
+
+	.academic-point strong,
+	.academic-point small {
+		display: block;
+	}
+
+	.academic-point strong {
+		color: white;
+	}
+
+	.academic-point small {
+		margin-top: 5px;
+
+		color: #94a3b8;
+	}
+
+	/* =========================================================
+	   KNOWLEDGE
+	========================================================= */
+
+	.knowledge-grid {
+		display: grid;
+
+		grid-template-columns:
+			repeat(2, minmax(0, 1fr));
+
+		gap: 14px;
+	}
+
+	.knowledge-card {
+		padding: 25px;
+
+		display: grid;
+
+		grid-template-columns:
+			auto 1fr auto;
+
+		align-items: center;
+
+		gap: 22px;
+
+		border: 1px solid rgba(148,163,184,0.2);
 		border-radius: 19px;
+
+		background: white;
 
 		text-decoration: none;
 
-		background: rgba(255, 255, 255, 0.055);
+		box-shadow:
+			0 15px 40px rgba(15,23,42,0.05);
 
 		transition:
 			transform 180ms ease,
-			background 180ms ease;
+			box-shadow 180ms ease;
 	}
 
 	.knowledge-card:hover {
-		transform: translateX(8px);
-		background: rgba(255, 255, 255, 0.09);
+		transform: translateY(-4px);
+
+		box-shadow:
+			0 20px 45px rgba(15,23,42,0.09);
 	}
 
 	.knowledge-number {
 		font-size: 0.72rem;
 		font-weight: 800;
 
-		color: #60a5fa;
+		color: #2563eb;
 	}
 
 	.knowledge-card strong,
@@ -1354,28 +1658,30 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	}
 
 	.knowledge-card strong {
-		font-size: 1rem;
-		color: white;
+		color: #172033;
 	}
 
 	.knowledge-card small {
 		margin-top: 5px;
-		color: #94a3b8;
+
+		color: #64748b;
 	}
 
 	.knowledge-arrow {
-		font-size: 1.4rem;
-		color: #60a5fa;
+		font-size: 1.3rem;
+
+		color: #2563eb;
 	}
 
-	/* =========================
+	/* =========================================================
 	   CTA
-	========================= */
+	========================================================= */
 
 	.cta-section {
 		width: min(1280px, calc(100% - 64px));
 
-		margin: 0 auto;
+		margin: auto;
+
 		padding: 120px 0;
 	}
 
@@ -1386,13 +1692,18 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		overflow: hidden;
 
-		border: 1px solid rgba(148, 163, 184, 0.25);
+		border: 1px solid rgba(148,163,184,0.25);
 		border-radius: 32px;
 
 		background:
-			linear-gradient(135deg, rgba(239, 246, 255, 0.92), rgba(245, 243, 255, 0.95));
+			linear-gradient(
+				135deg,
+				rgba(239,246,255,0.92),
+				rgba(245,243,255,0.95)
+			);
 
-		box-shadow: 0 30px 80px rgba(15, 23, 42, 0.08);
+		box-shadow:
+			0 30px 80px rgba(15,23,42,0.08);
 	}
 
 	.cta-glow {
@@ -1406,7 +1717,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 		border-radius: 50%;
 
-		background: rgba(124, 58, 237, 0.16);
+		background: rgba(124,58,237,0.16);
 	}
 
 	.cta-card h2 {
@@ -1434,22 +1745,20 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		margin-top: 35px;
 
 		display: flex;
+
 		flex-wrap: wrap;
+
 		gap: 14px;
 	}
 
-	/* =========================
+	/* =========================================================
 	   RESPONSIVE
-	========================= */
+	========================================================= */
 
 	@media (max-width: 1100px) {
+
 		.hero {
 			grid-template-columns: 1fr;
-			gap: 30px;
-		}
-
-		.hero-content {
-			max-width: 900px;
 		}
 
 		.hero-visual {
@@ -1457,18 +1766,20 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		}
 
 		.interest-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns:
+				repeat(2, minmax(0, 1fr));
 		}
 
-		.knowledge-inner {
+		.academic-inner {
 			grid-template-columns: 1fr;
 		}
 	}
 
 	@media (max-width: 760px) {
+
 		.hero,
 		.section,
-		.knowledge-inner,
+		.academic-inner,
 		.cta-section {
 			width: min(100% - 34px, 1280px);
 		}
@@ -1499,23 +1810,13 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			min-height: 500px;
 		}
 
-		.main-research-card {
-			padding: 22px;
-		}
-
-		.ai-card {
-			right: 0;
-			top: 30px;
-		}
-
-		.seismic-card {
-			left: 0;
-			bottom: 30px;
-		}
-
 		.interest-grid,
+		.knowledge-grid {
+			grid-template-columns: 1fr;
+		}
+
 		.projects-grid,
-		.project-featured {
+		.featured-project {
 			grid-template-columns: 1fr;
 		}
 
@@ -1528,8 +1829,8 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			padding: 28px;
 		}
 
-		.knowledge-inner,
-		.section {
+		.section,
+		.academic-inner {
 			padding-top: 90px;
 			padding-bottom: 90px;
 		}
@@ -1540,8 +1841,9 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	}
 
 	@media (max-width: 520px) {
+
 		.eyebrow {
-			font-size: 0.67rem;
+			font-size: 0.65rem;
 		}
 
 		.hero-description {
@@ -1565,14 +1867,20 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			display: none;
 		}
 
-		.interest-grid {
-			grid-template-columns: 1fr;
-		}
-
 		.section-heading h2,
-		.knowledge-copy h2,
+		.academic-copy h2,
 		.cta-card h2 {
 			font-size: 2.6rem;
 		}
+
+		.knowledge-card {
+			grid-template-columns:
+				auto 1fr;
+		}
+
+		.knowledge-arrow {
+			display: none;
+		}
 	}
+
 </style>
