@@ -57,14 +57,31 @@ const { pceQuestions, setNumber } = Astro.props;
       <form id="mcqForm">
         {
           pceQuestions.map((question, index) => {
-            // Auto-format English single-word uppercase vocabulary questions
             let formattedQuestionText = question.question;
             const isEnglish = question.subject && question.subject.toUpperCase() === 'ENGLISH';
-            const isSingleWord = question.question.trim().split(' ').length === 1;
-            const isUppercase = question.question === question.question.toUpperCase();
 
-            if (isEnglish && isSingleWord && isUppercase && !question.question.includes('?')) {
-              formattedQuestionText = `Choose the correct meaning/word for: ${question.question}`;
+            if (isEnglish) {
+              // Find the position of this question inside the English section (assuming English starts around index 60)
+              // Let's find all English indices dynamically:
+              const englishStartIndex = pceQuestions.findIndex(q => q.subject && q.subject.toUpperCase() === 'ENGLISH');
+              const localIndex = index - englishStartIndex; // 0 to 29
+
+              if (localIndex >= 5 && localIndex <= 9) {
+                // Synonyms (66-70 equivalent)
+                if (!formattedQuestionText.toLowerCase().includes('synonym')) {
+                  formattedQuestionText = `Choose the synonym of: ${formattedQuestionText}`;
+                }
+              } else if (localIndex >= 15 && localIndex <= 19) {
+                // Antonyms (76-80 equivalent)
+                if (!formattedQuestionText.toLowerCase().includes('antonym')) {
+                  formattedQuestionText = `Choose the antonym of: ${formattedQuestionText}`;
+                }
+              } else if (localIndex >= 20 && localIndex <= 24) {
+                // Meanings / Phrases (81-85 equivalent)
+                if (!formattedQuestionText.toLowerCase().includes('meaning')) {
+                  formattedQuestionText = `What is the meaning of: "${formattedQuestionText}"`;
+                }
+              }
             }
 
             return (
