@@ -56,68 +56,80 @@ const { pceQuestions, setNumber } = Astro.props;
 
       <form id="mcqForm">
         {
-          pceQuestions.map((question, index) => (
-            <section
-              class="question-card"
-              data-question-index={index}
-              data-correct-answer={question.answer}
-            >
-              <div class="subject-name">{question.subject}</div>
+          pceQuestions.map((question, index) => {
+            // Auto-format English single-word uppercase vocabulary questions
+            let formattedQuestionText = question.question;
+            const isEnglish = question.subject && question.subject.toUpperCase() === 'ENGLISH';
+            const isSingleWord = question.question.trim().split(' ').length === 1;
+            const isUppercase = question.question === question.question.toUpperCase();
 
-              {question.passage && (
-                <div class="reading-passage">
-                  <strong>Reading Passage:</strong>
-                  <p>{question.passage}</p>
+            if (isEnglish && isSingleWord && isUppercase && !question.question.includes('?')) {
+              formattedQuestionText = `Choose the correct meaning/word for: ${question.question}`;
+            }
+
+            return (
+              <section
+                class="question-card"
+                data-question-index={index}
+                data-correct-answer={question.answer}
+              >
+                <div class="subject-name">{question.subject}</div>
+
+                {question.passage && (
+                  <div class="reading-passage">
+                    <strong>Reading Passage:</strong>
+                    <p>{question.passage}</p>
+                  </div>
+                )}
+
+                <h2>
+                  {index + 1}. {formattedQuestionText}
+                </h2>
+
+                <div class="options">
+                  {question.options.map((option, optionIndex) => (
+                    <label
+                      class="option"
+                      data-option-index={optionIndex}
+                    >
+                      <input
+                        type="radio"
+                        name={`question-${index}`}
+                        value={optionIndex}
+                      />
+
+                      <span class="option-letter">
+                        {String.fromCharCode(65 + optionIndex)}.
+                      </span>
+
+                      <span>{option}</span>
+                    </label>
+                  ))}
                 </div>
-              )}
 
-              <h2>
-                {index + 1}. {question.question}
-              </h2>
+                <div class="answer-review" hidden>
+                  <p class="answer-status"></p>
 
-              <div class="options">
-                {question.options.map((option, optionIndex) => (
-                  <label
-                    class="option"
-                    data-option-index={optionIndex}
-                  >
-                    <input
-                      type="radio"
-                      name={`question-${index}`}
-                      value={optionIndex}
-                    />
+                  <p>
+                    <strong>Your answer:</strong>
+                    <span class="your-answer"></span>
+                  </p>
 
-                    <span class="option-letter">
-                      {String.fromCharCode(65 + optionIndex)}.
+                  <p>
+                    <strong>Correct answer:</strong>
+                    <span class="correct-answer">
+                      {question.options[question.answer]}
                     </span>
+                  </p>
 
-                    <span>{option}</span>
-                  </label>
-                ))}
-              </div>
-
-              <div class="answer-review" hidden>
-                <p class="answer-status"></p>
-
-                <p>
-                  <strong>Your answer:</strong>
-                  <span class="your-answer"></span>
-                </p>
-
-                <p>
-                  <strong>Correct answer:</strong>
-                  <span class="correct-answer">
-                    {question.options[question.answer]}
-                  </span>
-                </p>
-
-                <div class="explanation">
-                  <strong>Explanation:</strong>
-                  <span>{question.solution}</span>
+                  <div class="explanation">
+                    <strong>Explanation:</strong>
+                    <span>{question.solution}</span>
+                  </div>
                 </div>
-              </div>
-            </section>
-          ))
+              </section>
+            );
+          })
         }
 
         <button type="submit" class="submit-button">
