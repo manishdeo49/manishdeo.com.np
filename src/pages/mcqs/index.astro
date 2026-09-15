@@ -1,0 +1,170 @@
+---
+import { allSets } from "../../Data/questionSets";
+const setKeys = Object.keys(allSets);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COMPEX / PCE Mock Test Series</title>
+  </head>
+
+  <body>
+    <main class="mcq-page">
+      <section class="top-panel">
+        <div>
+          <span>Total Sets Available</span>
+          <strong>{setKeys.length}</strong>
+        </div>
+        <div>
+          <span>Questions Per Set</span>
+          <strong>90</strong>
+        </div>
+      </section>
+
+      <section class="sets-grid">
+        {
+          setKeys.map((setNum) => (
+            <div class="question-card set-card">
+              <div class="subject-name">SET {setNum}</div>
+              <h2>PCE Mock Practice Test #{setNum}</h2>
+              <div class="set-details">
+                <span>• 30 Physics Questions</span>
+                <span>• 30 Chemistry Questions</span>
+                <span>• 30 English Questions</span>
+              </div>
+              <a href={`/mcqs/${setNum}`} class="submit-button set-start-btn">
+                Start Test &rarr;
+              </a>
+            </div>
+          ))
+        }
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f6fc;
+    color: #10254d;
+  }
+
+  .mcq-page {
+    width: min(1400px, 94%);
+    margin: 30px auto;
+  }
+
+  .top-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    border-radius: 22px;
+    padding: 25px 35px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(30, 60, 110, 0.08);
+  }
+
+  .top-panel div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 18px;
+  }
+
+  .top-panel strong {
+    font-size: 28px;
+    color: #315bea;
+  }
+
+  .sets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+  }
+
+  .question-card {
+    background: white;
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 8px 25px rgba(30, 60, 110, 0.08);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .subject-name {
+    color: #315bea;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .set-card h2 {
+    font-size: 22px;
+    line-height: 1.4;
+    margin: 0 0 16px;
+    color: #10254d;
+  }
+
+  .set-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 16px;
+    color: #50658e;
+    margin-bottom: 25px;
+  }
+
+  .submit-button {
+    border: none;
+    border-radius: 15px;
+    padding: 16px;
+    background: #315bea;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.2s ease;
+    margin-top: auto;
+  }
+
+  .submit-button:hover {
+    background: #2449c8;
+  }
+
+  @media (max-width: 700px) {
+    .mcq-page {
+      width: 94%;
+      margin: 15px auto;
+    }
+
+    .top-panel {
+      padding: 20px;
+    }
+
+    .top-panel div {
+      font-size: 15px;
+    }
+
+    .top-panel strong {
+      font-size: 23px;
+    }
+
+    .question-card {
+      padding: 20px;
+      border-radius: 17px;
+    }
+  }
+</style>
