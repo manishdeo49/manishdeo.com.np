@@ -61,27 +61,31 @@ const { pceQuestions, setNumber } = Astro.props;
             const isEnglish = question.subject && question.subject.toUpperCase() === 'ENGLISH';
 
             if (isEnglish) {
-              // Find the position of this question inside the English section (assuming English starts around index 60)
-              // Let's find all English indices dynamically:
               const englishStartIndex = pceQuestions.findIndex(q => q.subject && q.subject.toUpperCase() === 'ENGLISH');
               const localIndex = index - englishStartIndex; // 0 to 29
 
               if (localIndex >= 5 && localIndex <= 9) {
-                // Synonyms (66-70 equivalent)
+                // Synonyms (Q66-70 equivalent)
                 if (!formattedQuestionText.toLowerCase().includes('synonym')) {
                   formattedQuestionText = `Choose the synonym of: ${formattedQuestionText}`;
                 }
               } else if (localIndex >= 15 && localIndex <= 19) {
-                // Antonyms (76-80 equivalent)
+                // Antonyms (Q76-80 equivalent)
                 if (!formattedQuestionText.toLowerCase().includes('antonym')) {
                   formattedQuestionText = `Choose the antonym of: ${formattedQuestionText}`;
                 }
               } else if (localIndex >= 20 && localIndex <= 24) {
-                // Meanings / Phrases (81-85 equivalent)
+                // Meanings / Phrases (Q81-85 equivalent)
                 if (!formattedQuestionText.toLowerCase().includes('meaning')) {
                   formattedQuestionText = `What is the meaning of: "${formattedQuestionText}"`;
                 }
+              } else if (localIndex >= 25 && localIndex <= 29) {
+                // Group words (Q86-90 equivalent)
+                if (!formattedQuestionText.toLowerCase().includes('choose') && !formattedQuestionText.toLowerCase().includes('related')) {
+                  formattedQuestionText = `Choose the correct word for: ${formattedQuestionText}`;
+                }
               }
+              // Note: localIndex 10 to 14 (Q71-75) are fill-in-the-blanks, so they intentionally bypass any prefix logic and remain untouched.
             }
 
             return (
