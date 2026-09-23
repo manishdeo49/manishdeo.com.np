@@ -1,0 +1,512 @@
+---
+import { mathSets } from "../../../Data/questionSets";
+
+export function getStaticPaths() {
+  return Object.keys(mathSets).map((key) => ({
+    params: { set: key },
+    props: { mathQuestions: mathSets[key], setNumber: key },
+  }));
+}
+
+const { mathQuestions, setNumber } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Math Practice MCQs - Set {setNumber}</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      onload="renderMathInElement(document.body, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '$', right: '$', display: false}
+        ],
+        throwOnError: false
+      });"
+    ></script>
+  </head>
+
+  <body>
+    <main class="mcq-page">
+      <section class="top-panel">
+        <div>
+          <span>Total Questions</span>
+          <strong id="totalQuestions">{mathQuestions.length}</strong>
+        </div>
+
+        <div>
+          <span>Attempted</span>
+          <strong>
+            <span id="attemptedQuestions">0</span> / {mathQuestions.length}
+          </strong>
+        </div>
+      </section>
+
+      <form id="mcqForm">
+        {
+          mathQuestions.map((question, index) => {
+            return (
+              <section
+                class="question-card"
+                data-question-index={index}
+                data-correct-answer={question.answer}
+              >
+                <div class="subject-name">
+                  {question.section ? `${question.subject} - ${question.section}` : question.subject}
+                </div>
+
+                {question.passage && (
+                  <div class="reading-passage">
+                    <strong>Reference:</strong>
+                    <p>{question.passage}</p>
+                  </div>
+                )}
+
+                <h2>
+                  {index + 1}. {question.question}
+                </h2>
+
+                <div class="options">
+                  {question.options.map((option, optionIndex) => (
+                    <label
+                      class="option"
+                      data-option-index={optionIndex}
+                    >
+                      <input
+                        type="radio"
+                        name={`question-${index}`}
+                        value={optionIndex}
+                      />
+
+                      <span class="option-letter">
+                        {String.fromCharCode(65 + optionIndex)}.
+                      </span>
+
+                      <span>{option}</span>
+                    </label>
+                  ))}
+                </div>
+
+                <div class="answer-review" hidden>
+                  <p class="answer-status"></p>
+
+                  <p>
+                    <strong>Your answer:</strong>
+                    <span class="your-answer"></span>
+                  </p>
+
+                  <p>
+                    <strong>Correct answer:</strong>
+                    <span class="correct-answer">
+                      {question.options[question.answer]}
+                    </span>
+                  </p>
+
+                  <div class="explanation">
+                    <strong>Solution / Explanation:</strong>
+                    <div>{question.solution}</div>
+                  </div>
+                </div>
+              </section>
+            );
+          })
+        }
+
+        <button type="submit" class="submit-button">
+          Submit Test
+        </button>
+      </form>
+
+      <section id="resultPanel" class="result-panel" hidden>
+        <h2>Test Result</h2>
+        <p id="resultText"></p>
+      </section>
+    </main>
+
+    <script define:vars={{ questions: mathQuestions }}>
+      const form = document.querySelector("#mcqForm");
+      const attemptedQuestions = document.querySelector("#attemptedQuestions");
+      const resultPanel = document.querySelector("#resultPanel");
+      const resultText = document.querySelector("#resultText");
+      const submitButton = document.querySelector(".submit-button");
+
+      function updateAttemptedCount() {
+        const attempted = questions.filter((question, index) => {
+          return document.querySelector(
+            `input[name="question-${index}"]:checked`
+          );
+        }).length;
+
+        attemptedQuestions.textContent = attempted;
+      }
+
+      document.querySelectorAll('input[type="radio"]').forEach((radio) => {
+        radio.addEventListener("change", updateAttemptedCount);
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        let score = 0;
+        let attempted = 0;
+
+        document.querySelectorAll(".question-card").forEach((card, index) => {
+          const selectedInput = card.querySelector(
+            `input[name="question-${index}"]:checked`
+          );
+
+          const review = card.querySelector(".answer-review");
+          const status = card.querySelector(".answer-status");
+          const yourAnswer = card.querySelector(".your-answer");
+
+          const correctAnswer = Number(card.dataset.correctAnswer);
+          const optionLabels = card.querySelectorAll(".option");
+
+          optionLabels.forEach((option) => {
+            option.classList.remove("correct-option", "wrong-option");
+          });
+
+          if (selectedInput) {
+            attempted++;
+
+            const selectedAnswer = Number(selectedInput.value);
+            const selectedOption = card.querySelector(
+              `[data-option-index="${selectedAnswer}"]`
+            );
+
+            const correctOption = card.querySelector(
+              `[data-option-index="${correctAnswer}"]`
+            );
+
+            if (selectedAnswer === correctAnswer) {
+              score++;
+
+              status.textContent = "Correct answer ✓";
+              status.className = "answer-status correct-text";
+
+              selectedOption.classList.add("correct-option");
+            } else {
+              status.textContent = "Incorrect answer ✕";
+              status.className = "answer-status wrong-text";
+
+              selectedOption.classList.add("wrong-option");
+              correctOption.classList.add("correct-option");
+            }
+
+            yourAnswer.textContent = questions[index].options[selectedAnswer];
+          } else {
+            status.textContent = "Not attempted";
+            status.className = "answer-status not-attempted-text";
+
+            yourAnswer.textContent = "Not attempted";
+
+            const correctOption = card.querySelector(
+              `[data-option-index="${correctAnswer}"]`
+            );
+
+            correctOption.classList.add("correct-option");
+          }
+
+          review.hidden = false;
+        });
+
+        attemptedQuestions.textContent = attempted;
+
+        resultText.textContent =
+          `You scored ${score} out of ${questions.length}. ` +
+          `Attempted: ${attempted}.`;
+
+        resultPanel.hidden = false;
+        submitButton.textContent = "Test Submitted";
+
+        submitButton.disabled = true;
+        submitButton.classList.add("submitted");
+
+        resultPanel.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+
+        if (window.renderMathInElement) {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+            ],
+            throwOnError: false,
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f6fc;
+    color: #10254d;
+  }
+
+  .mcq-page {
+    width: min(1400px, 94%);
+    margin: 30px auto;
+  }
+
+  .top-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    border-radius: 22px;
+    padding: 25px 35px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(30, 60, 110, 0.08);
+  }
+
+  .top-panel div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 18px;
+  }
+
+  .top-panel strong {
+    font-size: 28px;
+    color: #315bea;
+  }
+
+  .question-card {
+    background: white;
+    border-radius: 22px;
+    padding: 32px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(30, 60, 110, 0.08);
+  }
+
+  .subject-name {
+    color: #315bea;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+  }
+
+  .reading-passage {
+    margin: 0 0 25px 0;
+    padding: 20px;
+    background: #f8faff;
+    border-left: 4px solid #315bea;
+    border-radius: 12px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #1a2b49;
+  }
+
+  .reading-passage strong {
+    color: #315bea;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .reading-passage p {
+    margin: 0;
+  }
+
+  .question-card h2 {
+    font-size: 25px;
+    line-height: 1.45;
+    margin: 0 0 25px;
+    color: #10254d;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid #d9e1f0;
+    border-radius: 15px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    background: white;
+  }
+
+  .option:hover {
+    border-color: #315bea;
+    background: #f7f9ff;
+  }
+
+  .option input {
+    width: 20px;
+    height: 20px;
+    accent-color: #315bea;
+    flex-shrink: 0;
+  }
+
+  .option-letter {
+    font-weight: 700;
+  }
+
+  .correct-option {
+    background: #e4f8eb !important;
+    border: 2px solid #20a957 !important;
+    color: #126b36;
+  }
+
+  .wrong-option {
+    background: #ffe7e7 !important;
+    border: 2px solid #e53935 !important;
+    color: #a71919;
+  }
+
+  .answer-review {
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid #dfe5ef;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .answer-review p {
+    margin: 12px 0;
+  }
+
+  .answer-status {
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  .correct-text {
+    color: #159447;
+  }
+
+  .wrong-text {
+    color: #d92929;
+  }
+
+  .not-attempted-text {
+    color: #6c7484;
+  }
+
+  .explanation {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 14px;
+    background: #f1f5ff;
+    color: #20365f;
+  }
+
+  .explanation strong {
+    color: #315bea;
+  }
+
+  .submit-button {
+    width: 100%;
+    border: none;
+    border-radius: 20px;
+    padding: 25px;
+    background: #315bea;
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+
+  .submit-button:hover {
+    background: #2449c8;
+  }
+
+  .submit-button.submitted {
+    background: #6c7484;
+    cursor: not-allowed;
+  }
+
+  .result-panel {
+    margin-top: 30px;
+    margin-bottom: 30px;
+    padding: 30px;
+    border-radius: 22px;
+    background: white;
+    box-shadow: 0 8px 25px rgba(30, 60, 110, 0.08);
+  }
+
+  .result-panel h2 {
+    margin: 0 0 15px;
+    color: #315bea;
+    font-size: 30px;
+  }
+
+  .result-panel p {
+    font-size: 21px;
+    margin: 0;
+  }
+
+  @media (max-width: 700px) {
+    .mcq-page {
+      width: 94%;
+      margin: 15px auto;
+    }
+
+    .top-panel {
+      padding: 20px;
+    }
+
+    .top-panel div {
+      font-size: 15px;
+    }
+
+    .top-panel strong {
+      font-size: 23px;
+    }
+
+    .question-card {
+      padding: 20px;
+      border-radius: 17px;
+    }
+
+    .subject-name {
+      font-size: 17px;
+    }
+
+    .question-card h2 {
+      font-size: 20px;
+    }
+
+    .option {
+      padding: 16px;
+      font-size: 17px;
+    }
+
+    .submit-button {
+      font-size: 22px;
+      padding: 22px;
+    }
+  }
+</style>

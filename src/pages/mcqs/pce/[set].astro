@@ -1,10 +1,10 @@
 ---
-import { allSets } from "../../Data/questionSets";
+import { pceSets } from "../../../Data/questionSets";
 
 export function getStaticPaths() {
-  return Object.keys(allSets).map((key) => ({
+  return Object.keys(pceSets).map((key) => ({
     params: { set: key },
-    props: { pceQuestions: allSets[key], setNumber: key },
+    props: { pceQuestions: pceSets[key], setNumber: key },
   }));
 }
 
@@ -15,7 +15,7 @@ const { pceQuestions, setNumber } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Practice MCQs - Set {setNumber}</title>
+    <title>Practice MCQs - PCE Set {setNumber}</title>
 
     <link
       rel="stylesheet"
@@ -85,7 +85,6 @@ const { pceQuestions, setNumber } = Astro.props;
                   formattedQuestionText = `Choose the correct word for: ${formattedQuestionText}`;
                 }
               }
-              // Note: localIndex 10 to 14 (Q71-75) are fill-in-the-blanks, so they intentionally bypass any prefix logic and remain untouched.
             }
 
             return (
