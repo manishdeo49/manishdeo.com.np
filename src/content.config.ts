@@ -8,10 +8,14 @@ const blog = defineCollection({
 		z.object({
 			title: z.string(),
 			description: z.string(),
-			pubDate: z.coerce.date(),
+			pubDate: z.coerce.date().optional(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
 			tags: z.array(z.string()).default([]),
+			order: z.number().default(99),
+			mcqs: z
+				.array(z.object({ q: z.string(), options: z.array(z.string()), answer: z.number(), why: z.string().optional() }))
+				.default([]),
 		}),
 });
 
