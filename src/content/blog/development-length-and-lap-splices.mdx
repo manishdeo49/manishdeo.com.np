@@ -1,0 +1,71 @@
+---
+title: 'Development Length and Lap Splices: The Site Engineer’s Guide'
+description: 'Where Ld = φσs/4τbd comes from, ready values for M20–M40 with Fe415 and Fe500, and the IS 456 / IS 13920 rules on where and how to lap bars in beams and columns.'
+order: 10
+tags: ['Site & construction', 'IS 456']
+heroImage: ../../assets/blog/ld-bond.png
+mcqs:
+  - q: "Development length Ld is given by"
+    options: ["4 φ τbd / σs", "σs / (4 φ τbd)", "φ σs / τbd", "φ σs / (4 τbd)"]
+    answer: 3
+    why: "Equating bond force over π φ Ld to the bar force (π φ² / 4) σs."
+  - q: "For deformed bars in tension, the design bond stress from IS 456 Table is increased by"
+    options: ["40%", "60%", "25%", "it is not increased"]
+    answer: 1
+    why: "Cl. 26.2.1.1: increased by 60% for deformed bars; a further 25% in compression."
+  - q: "Ld for Fe415 bars in M20 concrete (tension) is about"
+    options: ["30 φ", "57 φ", "40 φ", "47 φ"]
+    answer: 3
+    why: "0.87 × 415 / (4 × 1.92) ≈ 47 φ."
+  - q: "Lap length for bars in direct tension should be at least"
+    options: ["24 φ", "2 Ld or 30 φ, whichever is greater", "Ld", "15 φ"]
+    answer: 1
+    why: "IS 456 cl. 26.2.5.1 (c): 2 Ld or 30 φ for direct tension; flexural tension needs Ld or 30 φ."
+  - q: "In seismic columns (IS 13920), lap splices should be located"
+    options: ["at the beam–column joint", "in the central half of the clear column height", "anywhere", "at the bottom 500 mm"]
+    answer: 1
+    why: "Laps are kept away from the plastic hinge zones at the column ends."
+---
+import Figure from '../../components/Figure.astro';
+import bond from '../../assets/blog/ld-bond.png';
+import chart from '../../assets/blog/ld-chart.png';
+import zones from '../../assets/blog/ld-lap-zones.png';
+
+Steel and concrete work together only because the bar is **gripped** by the concrete around it. That grip is bond. If a bar is not embedded far enough, it pulls out before it yields, and the design strength is never reached. Development length and lap length are how we make sure that never happens.
+
+## Where the formula comes from
+
+<Figure src={bond} alt="Bond stress acting along a bar embedded over the development length" caption="The bond force along the embedded length must equal the force in the bar. This gives Ld = φ σs / (4 τbd)." wide />
+
+With σ<sub>s</sub> = 0.87 f<sub>y</sub> at design strength, and the design bond stress τ<sub>bd</sub> from IS 456 cl. 26.2.1.1 (1.2 N/mm² for M20, 1.4 for M25, 1.5 for M30, 1.7 for M35, 1.9 for M40, for plain bars in tension), increased by **60% for deformed bars** and a further **25% in compression**.
+
+## Ready values
+
+<Figure src={chart} alt="Development length in multiples of bar diameter for M20 to M40" caption="For deformed bars in tension: Fe415 needs about 47 φ in M20 and 40 φ in M25; Fe500 needs about 57 φ in M20 and 49 φ in M25." />
+
+So a 16 mm Fe500 bar in M25 needs about 49 × 16 ≈ **780 mm** of development length. Memorise the four common values (47 φ, 40 φ, 57 φ, 49 φ) and you can check most drawings on site in your head.
+
+## Lap splices (IS 456 cl. 26.2.5)
+
+Bars come in 12 m lengths, so they must be joined. Lap rules:
+
+| Situation | Minimum lap |
+|---|---|
+| Flexural tension | L<sub>d</sub> or 30 φ, whichever is greater |
+| Direct tension | 2 L<sub>d</sub> or 30 φ, whichever is greater |
+| Compression | L<sub>d</sub> in compression, at least 24 φ |
+| Bars of different size | based on the **smaller** bar |
+
+Also: stagger laps so that no more than half the bars are lapped at one section, keep staggered laps at least 1.3 times the lap length apart (centre to centre), and do not lap bars larger than 36 mm (weld or use couplers).
+
+## Where to lap — the seismic rules
+
+<Figure src={zones} alt="Preferred lap zones for top and bottom bars in a beam" caption="Lap top bars near mid-span where hogging tension is low; lap bottom bars away from mid-span and never inside the joint or within 2d of its face." wide />
+
+IS 13920:2016 adds stricter rules for earthquake zones:
+
+- **Beams:** no laps within the joint, within 2d from the joint face, or near a plastic hinge. Hoops at the lap must be at ≤ 150 mm spacing.
+- **Columns:** lap only in the **central half** of the clear height, with closely spaced hoops over the lap length.
+- Not more than 50% of the bars at a section may be spliced.
+
+> **From site experience:** most lap problems are not about length but location. A correct 50 φ lap at the wrong place, such as bottom bars at mid-span, still creates a weak section. Check location first, then length.

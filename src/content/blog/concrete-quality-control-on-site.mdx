@@ -1,0 +1,72 @@
+---
+title: 'Concrete Quality Control on Site: Slump, Cubes, Compaction and Curing'
+description: 'The checks that separate good concrete from bad on a real site — slump test, cube sampling and acceptance, vibration, cold joints and curing — with the IS 456 numbers to remember.'
+order: 15
+tags: ['Site & construction', 'Concrete technology']
+heroImage: ../../assets/blog/qc-slump.png
+mcqs:
+  - q: "The standard slump cone has a height of"
+    options: ["200 mm", "450 mm", "150 mm", "300 mm"]
+    answer: 3
+    why: "Bottom diameter 200 mm, top 100 mm, height 300 mm."
+  - q: "A shear slump in the slump test indicates"
+    options: ["zero slump", "lack of cohesion; the test should be repeated", "very good workability", "high strength"]
+    answer: 1
+    why: "One side shears off; the result is not valid and the test is repeated."
+  - q: "Standard cube size for concrete with aggregate up to 20 mm is"
+    options: ["200 mm", "70.6 mm", "150 mm", "100 mm"]
+    answer: 2
+    why: "150 mm cubes per IS 516."
+  - q: "Minimum moist curing for OPC concrete in normal weather (IS 456) is"
+    options: ["14 days", "7 days", "28 days", "3 days"]
+    answer: 1
+    why: "Cl. 13.5.1: at least 7 days for OPC; 10 days with mineral admixtures or in hot, dry weather."
+  - q: "Approximately what percentage of 28-day strength does OPC concrete gain in 7 days?"
+    options: ["45%", "25%", "65%", "95%"]
+    answer: 2
+    why: "Roughly two-thirds of the 28-day strength, with proper curing."
+---
+import Figure from '../../components/Figure.astro';
+import slump from '../../assets/blog/qc-slump.png';
+import gain from '../../assets/blog/qc-strength-gain.png';
+
+Design assumes the concrete in the structure is as good as the concrete in the specification. Whether that is true is decided on site, in the hour between the mixer and the formwork, and in the week of curing after it.
+
+## Before the pour
+
+- Check **formwork** for line, level, strength and leaks; a leaking joint bleeds cement paste and leaves honeycombing.
+- Check **reinforcement**: bar count, spacing, laps, cover blocks and chairs.
+- Clean the form of sawdust and tie wire; wet absorbent surfaces.
+- Plan the **pour sequence** and the location of construction joints in advance.
+
+## Workability — the slump test
+
+<Figure src={slump} alt="True slump, shear slump and collapse slump" caption="A true slump is valid. A shear slump means poor cohesion — repeat the test. A collapse means the mix is far too wet." wide />
+
+Fill the cone (300 mm high) in **three layers**, rod each **25 times**, lift the cone vertically in about 5 seconds, and measure the drop. IS 456 (cl. 7.1) suggests about 25–75 mm for lightly reinforced sections, 50–100 mm for heavily reinforced beams, slabs, walls and columns, and 75–100 mm for pumped concrete; higher values are used with superplasticisers. Record the slump for every truck.
+
+> Adding water on site to “improve” slump is the most common way good concrete is ruined. Every extra 10 litres per m³ can cost several N/mm² of strength. Use a superplasticiser if more flow is needed.
+
+## Strength — cube tests
+
+- Make **150 mm cubes** in three layers, compacted well; cure them in water at 27 ± 2 °C.
+- Sampling frequency (IS 456 cl. 15.2.2): 1 sample for 1–5 m³, 2 for 6–15, 3 for 16–30, 4 for 31–50 m³, and 4 plus 1 for every extra 50 m³. Each sample = 3 cubes.
+- Test at **7 days** (early warning) and **28 days** (acceptance).
+- Acceptance (IS 456 Table 11): the mean of 4 non-overlapping consecutive results and each individual result must meet the limits; for M20 and above, an individual result must not be below f<sub>ck</sub> − 4 N/mm².
+
+<Figure src={gain} alt="Strength gain of concrete with age" caption="With proper curing, OPC concrete reaches about 65% of its 28-day strength at 7 days and about 90% at 14 days." />
+
+## Placing and compaction
+
+- Do not drop concrete freely more than about **1.5 m**; use chutes or tremies to avoid segregation.
+- Place in layers of **300–450 mm** and vibrate each layer, with the needle entering the layer below.
+- Insert the needle vertically at about 450–600 mm spacing; withdraw slowly when air bubbles stop and a paste film appears. Do not use the vibrator to move concrete sideways.
+- Avoid **cold joints**: place fresh concrete against the previous layer before it sets.
+
+## Curing — the cheapest strength you can buy
+
+Curing keeps the concrete moist and warm so that cement hydration continues. IS 456 cl. 13.5.1 asks for at least **7 days** of moist curing for OPC concrete and **10 days** when mineral admixtures (fly ash, slag) are used or in hot, dry weather. Ponding, wet hessian, sprinkling and curing compounds are all acceptable.
+
+Uncured concrete may still reach strength in the core, but the cover zone — the part that protects the steel — stays porous. That is why poor curing shows up years later as **corrosion and spalling**.
+
+> **Takeaway:** strength is decided by water, compaction and curing. Control those three on site and the cube results usually take care of themselves.

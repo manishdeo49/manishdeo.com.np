@@ -1,0 +1,69 @@
+---
+title: 'One-Way vs Two-Way Slabs: How Load Really Travels'
+description: 'The ly/lx > 2 rule, why two-way slabs are more efficient, where top and bottom bars go, and the IS 456 detailing limits you check on every site.'
+order: 7
+tags: ['RCC design', 'IS 456']
+heroImage: ../../assets/blog/slab-load-path.png
+mcqs:
+  - q: "A slab is designed as one-way when the ratio of long span to short span is"
+    options: ["greater than 2", "less than 1", "equal to 1.5", "less than 2"]
+    answer: 0
+    why: "When ly/lx > 2, nearly all the load goes to the long edges, so it spans the short way."
+  - q: "In a one-way slab, the main reinforcement is placed"
+    options: ["diagonally", "only at supports", "along the short span", "along the long span"]
+    answer: 2
+    why: "The slab bends across the short span, so the main bars run that way."
+  - q: "Minimum reinforcement in a slab with HYSD bars is"
+    options: ["0.12% of gross area", "0.15% of gross area", "0.85 bd/fy", "0.4%"]
+    answer: 0
+    why: "IS 456 cl. 26.5.2.1: 0.12% for HYSD bars, 0.15% for mild steel."
+  - q: "Maximum spacing of main bars in a slab is the lesser of"
+    options: ["4d or 400 mm", "2d or 200 mm", "5d or 450 mm", "3d or 300 mm"]
+    answer: 3
+    why: "Cl. 26.3.3 (b): 3d or 300 mm for main bars; 5d or 450 mm for distribution bars."
+  - q: "Torsion reinforcement in a two-way slab is provided at"
+    options: ["corners where the slab is restrained against lifting", "along all edges", "only in one-way slabs", "mid-span"]
+    answer: 0
+    why: "Restrained corners tend to lift and crack diagonally, so IS 456 Annex D asks for corner mesh."
+---
+import Figure from '../../components/Figure.astro';
+import path from '../../assets/blog/slab-load-path.png';
+import steel from '../../assets/blog/slab-steel.png';
+
+Every floor you walk on is a slab, and the first design decision is simple: does it span **one way** or **two ways**? The answer decides where the steel goes and how thick the slab needs to be.
+
+## The rule
+
+<Figure src={path} alt="Load path in one-way and two-way slabs" caption="Left: a long, narrow panel sends almost all its load to the two long supports. Right: a nearly square panel shares the load with all four edges." wide />
+
+Let l<sub>x</sub> be the short span and l<sub>y</sub> the long span.
+
+- **l<sub>y</sub> / l<sub>x</sub> > 2 → one-way slab.** It bends like a series of beams spanning the short direction. Main steel goes along l<sub>x</sub>; distribution steel goes along l<sub>y</sub>.
+- **l<sub>y</sub> / l<sub>x</sub> ≤ 2 → two-way slab.** It bends in both directions like a plate. Steel is needed both ways, with more along the short span because the short strips are stiffer and attract more load.
+
+Why stiffer? Deflection of a strip varies with the **fourth power** of its span. A strip half as long is 16 times stiffer, so it takes most of the load. That is also why cantilever chhajjas and corridors behave as one-way slabs.
+
+## Where the bars go
+
+<Figure src={steel} alt="Reinforcement layout in a continuous slab" caption="Bottom bars carry sagging moment in the span. Top bars over continuous supports carry hogging moment and typically extend about 0.3 times the span on either side." />
+
+## IS 456 detailing checklist
+
+| Item | Limit |
+|---|---|
+| Minimum steel (each direction) | 0.12% of bD for HYSD, 0.15% for mild steel |
+| Maximum bar diameter | D/8 |
+| Main bar spacing | ≤ 3d or 300 mm |
+| Distribution bar spacing | ≤ 5d or 450 mm |
+| Nominal cover | 20 mm for mild exposure (cl. 26.4) |
+| Deflection control (span/d) | 20 simply supported, 26 continuous, modified for steel stress |
+
+For two-way slabs, IS 456 Annex D gives moment coefficients α<sub>x</sub> and α<sub>y</sub> for nine edge conditions: M<sub>x</sub> = α<sub>x</sub> w l<sub>x</sub>² and M<sub>y</sub> = α<sub>y</sub> w l<sub>x</sub>². Where corners are held down and both edges are discontinuous, provide **torsion steel** (a mesh at top and bottom over l<sub>x</sub>/5 at the corner) to stop diagonal cracks.
+
+## On site
+
+- Check that the **short-span bars are placed in the outer layer** (lowest at bottom, highest at top) so they get the larger effective depth.
+- Chairs must hold the top steel at the right level; flattened top bars are a common cause of cracking over beams.
+- Extra bars are needed around openings and at re-entrant corners.
+
+> **Takeaway:** a two-way slab uses steel more efficiently because it works in both directions. Choose column grids that keep panels close to square when you can.

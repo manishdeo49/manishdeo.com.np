@@ -1,0 +1,73 @@
+---
+title: 'Design of a Singly Reinforced Beam (IS 456) — Step by Step'
+description: 'Limiting neutral axis, Mu,lim, area of steel and all the checks, with a fully worked example for a 230 × 450 mm beam in M20 and Fe415.'
+order: 5
+tags: ['RCC design', 'IS 456']
+heroImage: ../../assets/blog/srb-section.png
+mcqs:
+  - q: "For Fe415 steel, xu,max / d is"
+    options: ["0.53", "0.48", "0.42", "0.46"]
+    answer: 1
+    why: "IS 456 cl. 38.1: 0.53 for Fe250, 0.48 for Fe415 and 0.46 for Fe500."
+  - q: "For M20 and Fe415, Mu,lim / (b d²) is approximately"
+    options: ["2.76 N/mm²", "3.45 N/mm²", "1.80 N/mm²", "2.66 N/mm²"]
+    answer: 0
+    why: "0.138 × fck = 0.138 × 20 = 2.76 N/mm²."
+  - q: "Minimum tension steel in a beam as per IS 456 is"
+    options: ["4% of bD", "0.85 bd / fy", "0.8% of bd", "0.12% of bD"]
+    answer: 1
+    why: "Cl. 26.5.1.1: As / bd ≥ 0.85 / fy."
+  - q: "An under-reinforced section fails by"
+    options: ["yielding of steel first, with warning", "shear", "bond failure", "sudden crushing of concrete"]
+    answer: 0
+    why: "xu < xu,max means the steel yields before the concrete reaches 0.0035."
+  - q: "Maximum tension steel in a beam should not exceed"
+    options: ["4% of bD", "2% of bD", "6% of bD", "1% of bD"]
+    answer: 0
+    why: "IS 456 cl. 26.5.1.1 (b)."
+---
+import Figure from '../../components/Figure.astro';
+import section from '../../assets/blog/srb-section.png';
+import modes from '../../assets/blog/srb-failure-modes.png';
+
+The singly reinforced rectangular beam is the first design every civil engineer learns, and it underlies everything else in RCC. Once you understand this, slabs, footings and doubly reinforced beams follow naturally.
+
+## The section at collapse
+
+<Figure src={section} alt="Strain, stress and force diagram of a singly reinforced section" caption="Concrete compression C = 0.36 fck b xu acts at 0.42 xu from the top. Steel tension T = 0.87 fy Ast. The lever arm is z = d − 0.42 xu." wide />
+
+Equilibrium gives the depth of the neutral axis, and moments give the strength:
+
+- **C = T** → x<sub>u</sub> = 0.87 f<sub>y</sub> A<sub>st</sub> / (0.36 f<sub>ck</sub> b)
+- **M<sub>u</sub> = 0.87 f<sub>y</sub> A<sub>st</sub> (d − 0.42 x<sub>u</sub>)**, which can also be written as M<sub>u</sub> = 0.87 f<sub>y</sub> A<sub>st</sub> d (1 − f<sub>y</sub> A<sub>st</sub> / (f<sub>ck</sub> b d))
+
+## Why we limit the neutral axis
+
+<Figure src={modes} alt="Strain diagrams of under-reinforced, balanced and over-reinforced sections" caption="If xu is small, the steel strain is large and it yields first: ductile failure. If xu is large, the concrete crushes before the steel yields: brittle failure. IS 456 caps xu at xu,max." wide />
+
+| Steel | x<sub>u,max</sub>/d | M<sub>u,lim</sub> |
+|---|---|---|
+| Fe250 | 0.53 | 0.149 f<sub>ck</sub> b d² |
+| Fe415 | 0.48 | 0.138 f<sub>ck</sub> b d² |
+| Fe500 | 0.46 | 0.133 f<sub>ck</sub> b d² |
+
+## Design procedure
+
+1. **Choose the size.** Use span/depth ratios from IS 456 cl. 23.2 (20 for simply supported, 26 for continuous, 7 for cantilevers) as a starting point. Width is usually 230 mm to suit walls.
+2. **Factored moment** M<sub>u</sub> = 1.5 × (M<sub>DL</sub> + M<sub>LL</sub>).
+3. **Check M<sub>u</sub> ≤ M<sub>u,lim</sub>.** If not, increase depth or design as doubly reinforced.
+4. **Solve for A<sub>st</sub>** from the quadratic above, or read it from SP 16 tables.
+5. **Check limits:** A<sub>st</sub> ≥ 0.85 bd/f<sub>y</sub> and ≤ 0.04 bD.
+6. **Design for shear**, then check deflection, development length and spacing.
+
+## Worked example
+
+Beam 230 × 500 mm, effective depth d = 450 mm, M20, Fe415, factored moment M<sub>u</sub> = 100 kNm.
+
+- M<sub>u,lim</sub> = 0.138 × 20 × 230 × 450² = **128.5 kNm** > 100 kNm → singly reinforced is fine.
+- Solving 100 × 10⁶ = 0.87 × 415 × A<sub>st</sub> × 450 × (1 − 415 A<sub>st</sub> / (20 × 230 × 450)) gives **A<sub>st</sub> ≈ 719 mm²**.
+- Check: x<sub>u</sub> = 0.87 × 415 × 719 / (0.36 × 20 × 230) ≈ 157 mm < x<sub>u,max</sub> = 216 mm ✓ (under-reinforced).
+- Minimum steel = 0.85 × 230 × 450 / 415 = 212 mm² ✓.
+- **Provide 4 – 16 φ** (804 mm² > 719 mm²) in one layer. Clear spacing ≈ (230 − 2 × 25 − 2 × 8 − 4 × 16)/3 ≈ 33 mm, more than the bar size and aggregate size + 5 mm ✓.
+
+> **Tip:** in an interview, always say *why* xu is capped: to make sure the steel yields first, so the beam cracks and deflects visibly before it fails.

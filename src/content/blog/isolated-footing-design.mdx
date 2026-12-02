@@ -1,0 +1,75 @@
+---
+title: 'Isolated Footing Design, Step by Step (with a Worked Example)'
+description: 'Size from safe bearing capacity, then bending, one-way shear and punching shear at the right critical sections — the full procedure for a square pad footing under IS 456.'
+order: 9
+tags: ['RCC design', 'Foundations']
+heroImage: ../../assets/blog/ftg-critical-sections.png
+mcqs:
+  - q: "The critical section for bending in an isolated footing under a concrete column is"
+    options: ["at d/2 from the face", "at d from the column face", "at the face of the column", "at the centre of the footing"]
+    answer: 2
+    why: "IS 456 cl. 34.2.3.2."
+  - q: "One-way shear in a footing is checked at"
+    options: ["d/2 from the face", "the column face", "the footing edge", "distance d from the column face"]
+    answer: 3
+    why: "Cl. 34.2.4.1 (a)."
+  - q: "Punching shear is checked on a perimeter at"
+    options: ["d from the face", "the column face", "2d from the face", "d/2 from the column face"]
+    answer: 3
+    why: "Cl. 31.6.1 / 34.2.4.1 (b)."
+  - q: "Permissible punching shear stress for ks = 1 is"
+    options: ["0.25 √fck", "0.62 √fck", "τc from Table 19", "0.16 √fck"]
+    answer: 0
+    why: "τc = 0.25 √fck (cl. 31.6.3.1)."
+  - q: "Footing area is calculated using"
+    options: ["service load and safe bearing capacity", "factored load and ultimate bearing capacity", "factored load and safe bearing capacity", "dead load only"]
+    answer: 0
+    why: "SBC is a working-stress value, so service loads are used for sizing."
+---
+import Figure from '../../components/Figure.astro';
+import sections from '../../assets/blog/ftg-critical-sections.png';
+import pressure from '../../assets/blog/ftg-pressure.png';
+
+An isolated (pad) footing spreads the column load over enough soil so that the soil is not overstressed. The design has two separate parts: **sizing** with service loads, and **structural design** with factored loads.
+
+## Step 1 — Size the footing
+
+Use **service loads** with the **safe bearing capacity (SBC)** from the soil report. Add about 10% for self-weight and backfill:
+
+Area A = 1.1 P / SBC
+
+## Step 2 — Net upward pressure
+
+For structural design, use the factored column load only (the footing's self-weight acts directly on the soil and causes no bending):
+
+q<sub>u</sub> = P<sub>u</sub> / A<sub>provided</sub>
+
+## Step 3 — Check the three critical sections
+
+<Figure src={sections} alt="Critical sections for bending, one-way shear and punching shear in an isolated footing" caption="Bending at the column face; one-way shear at distance d from the face; punching shear on a perimeter at d/2 around the column." wide />
+
+1. **Bending** at the face of the column: M<sub>u</sub> = q<sub>u</sub> × B × a² / 2, where a is the projection beyond the face.
+2. **One-way shear** at d from the face: τ<sub>v</sub> = V<sub>u</sub> / (B d) ≤ τ<sub>c</sub> (Table 19).
+3. **Punching (two-way) shear** at d/2 around the column: τ<sub>v</sub> = V<sub>u</sub> / (b<sub>0</sub> d) ≤ k<sub>s</sub> × 0.25 √f<sub>ck</sub>.
+
+In most footings, **shear decides the depth** and bending decides the steel.
+
+## Worked example
+
+Column 400 × 400 mm, service load P = 1,000 kN, SBC = 200 kN/m², M25, Fe415.
+
+- Area = 1.1 × 1,000 / 200 = 5.5 m² → **2.4 m × 2.4 m** (5.76 m²).
+- q<sub>u</sub> = 1.5 × 1,000 / 5.76 = **260 kN/m²**.
+- Try D = 500 mm, d ≈ 440 mm.
+- **Punching:** b<sub>0</sub> = 4 × (400 + 440) = 3,360 mm; V<sub>u</sub> = 260.4 × (5.76 − 0.84²) ≈ 1,316 kN; τ<sub>v</sub> = 0.89 N/mm² < 0.25√25 = 1.25 N/mm² ✓.
+- **Bending:** a = (2.4 − 0.4)/2 = 1.0 m; M<sub>u</sub> = 260.4 × 2.4 × 1.0²/2 = **312.5 kNm** → A<sub>st</sub> ≈ 2,030 mm² over 2.4 m.
+- **One-way shear:** V<sub>u</sub> = 260.4 × 2.4 × (1.0 − 0.44) ≈ 350 kN; τ<sub>v</sub> = 0.33 N/mm². With only 2,030 mm² of steel (p<sub>t</sub> ≈ 0.19%), τ<sub>c</sub> ≈ 0.32, which is not enough. Providing **16 φ @ 150 mm c/c each way** (≈ 3,200 mm², p<sub>t</sub> ≈ 0.30%) raises τ<sub>c</sub> to about 0.39 N/mm² ✓.
+- Check development length of the bars from the column face (47 φ for Fe415 in M20, less in M25) and use 50 mm clear cover (75 mm is common on site, especially without a PCC bed).
+
+## When the load is eccentric
+
+<Figure src={pressure} alt="Soil pressure under centric and eccentric loads" caption="With moment, soil pressure becomes trapezoidal. Keep e ≤ L/6 so that the whole base stays in compression." wide />
+
+With moment M on the footing, e = M/P and q = (P/A)(1 ± 6e/L). If e > L/6, part of the base lifts off, so resize the footing or offset it under the column.
+
+> **Site tip:** always check the bottom mat in both directions and the 50–75 mm cover blocks before concreting. You cannot fix a footing after the column is cast on it.

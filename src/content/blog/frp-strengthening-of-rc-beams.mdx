@@ -1,0 +1,73 @@
+---
+title: 'FRP Strengthening of RC Beams: EB vs NSM, Explained by a Researcher'
+description: 'Why ageing structures are strengthened with fibre-reinforced polymers, how externally bonded and near-surface mounted systems differ, how they fail, and what my own research on hybrid GFRP beams is about.'
+order: 16
+tags: ['Research & innovation', 'FRP']
+heroImage: ../../assets/blog/frp-methods.png
+mcqs:
+  - q: "The most common failure mode of externally bonded FRP on a beam soffit is"
+    options: ["debonding of the FRP from the concrete", "torsion", "FRP rupture", "steel buckling"]
+    answer: 0
+    why: "The FRP usually peels off before it reaches its tensile strength."
+  - q: "In the NSM technique, FRP is"
+    options: ["pre-stressed externally with anchors only", "wrapped around the column", "bonded on the top face", "placed in grooves cut in the concrete cover"]
+    answer: 3
+    why: "Near-surface mounted bars or strips sit in grooves filled with epoxy."
+  - q: "Compared with EB, NSM usually"
+    options: ["uses FRP more efficiently and is better protected", "needs no adhesive", "debonds earlier", "cannot be used on beams"]
+    answer: 0
+    why: "Bond on three faces delays debonding, and the cover protects the FRP."
+  - q: "GFRP stands for"
+    options: ["glass fibre-reinforced polymer", "graded fibre-reinforced plate", "galvanised fibre rod polymer", "graphite fibre-reinforced polymer"]
+    answer: 0
+    why: "Glass fibres are cheaper than carbon but have lower stiffness."
+  - q: "A widely used design guideline for FRP strengthening is"
+    options: ["IRC 6", "IS 875", "ACI 440.2R", "IS 800"]
+    answer: 2
+    why: "ACI 440.2R covers design of externally bonded FRP systems."
+---
+import Figure from '../../components/Figure.astro';
+import methods from '../../assets/blog/frp-methods.png';
+import behaviour from '../../assets/blog/frp-behaviour.png';
+
+A huge share of the bridges and buildings we will use in 2040 already exist today. Many were designed for lighter loads, older codes or a milder environment, and now show cracking, corrosion or deficient detailing. Demolishing and rebuilding them is expensive and disruptive. **Strengthening** them is often the smarter option, and **fibre-reinforced polymers (FRP)** have become one of the most popular tools for it.
+
+## Why FRP?
+
+FRP is made of strong fibres (carbon, glass, basalt or aramid) embedded in a resin. Compared with steel plates, it is:
+
+- **Light**, so it can be installed by hand, often without propping or closing the structure for long.
+- **Corrosion-free**, which matters in bridges and coastal structures.
+- **Very strong in tension**: the tensile strength of CFRP is several times that of reinforcing steel.
+
+The trade-offs: FRP is **linear-elastic up to failure** (no yielding), its epoxy is sensitive to high temperature, and the whole system is only as good as its **bond** to the concrete.
+
+## Three ways to apply it
+
+<Figure src={methods} alt="Externally bonded, near-surface mounted and U-wrap FRP strengthening" caption="EB: sheets or laminates bonded to the soffit for flexure. NSM: bars or strips inserted in grooves cut in the cover. U-wraps: sheets around three sides for shear and to anchor the flexural FRP." wide />
+
+## How strengthened beams behave and fail
+
+<Figure src={behaviour} alt="Load–deflection curves of control and strengthened beams" caption="Strengthened beams are stiffer after cracking and carry more load. EB systems often fail early by debonding; NSM systems use more of the FRP's strength before failure." />
+
+Typical failure modes are:
+
+1. **Intermediate crack debonding:** the FRP peels off starting from a flexural crack near mid-span.
+2. **End (plate-end) debonding or concrete cover separation:** high stresses at the end of the laminate rip off the cover.
+3. **FRP rupture** — the ideal case, when the full strength of the FRP is used.
+4. **Concrete crushing** before the FRP is fully stressed.
+
+Good design is mostly about delaying debonding: limiting the design strain in the FRP (ACI 440.2R gives a debonding strain limit), anchoring the ends with U-wraps, and preparing the surface properly.
+
+## What my research looks at
+
+My M.Tech research at NIT Rourkela tests RC beams strengthened with **hybrid systems that combine side-NSM and side-EB GFRP**. The idea is to place the FRP on the side faces, where it is easier to install in beams supporting slabs, and to combine the high bond of NSM with the larger area of EB. We study load capacity, stiffness and failure modes with full-scale tests, digital image correlation (DIC) for strain fields, and non-linear finite element models in Abaqus. You can read more on the [research page](/projects/hybrid-gfrp-beams/).
+
+## Where FRP is used in practice
+
+- Flexural and shear strengthening of bridge girders and building beams.
+- **Column jacketing** with FRP wraps to increase confinement and ductility, which is common in seismic retrofits.
+- Strengthening slabs for new openings or higher loads.
+- Repair after corrosion damage, once the corroded steel has been treated.
+
+> **Takeaway:** FRP does not replace good original design, but it gives engineers a fast, light and durable way to give existing structures a second life.

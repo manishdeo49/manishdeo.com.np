@@ -1,0 +1,78 @@
+---
+title: 'RCC Column Design Basics: Short vs Slender, Effective Length and P–M Interaction'
+description: 'How IS 456 classifies columns, the effective length factors you must remember, the axial-load formula with minimum eccentricity, and the detailing rules for longitudinal bars and ties.'
+order: 8
+tags: ['RCC design', 'IS 456']
+heroImage: ../../assets/blog/col-effective-length.png
+mcqs:
+  - q: "A column is classified as short when lex/D is"
+    options: ["less than 60", "less than 20", "less than 12", "greater than 12"]
+    answer: 2
+    why: "IS 456 cl. 25.1.2: short if both lex/D and ley/b are less than 12."
+  - q: "Effective length of a column fixed at both ends (no sway), as recommended by IS 456, is"
+    options: ["1.0 L", "0.50 L", "0.65 L", "2.0 L"]
+    answer: 2
+    why: "Table 28 recommends 0.65 L for effectively fixed ends."
+  - q: "Minimum eccentricity for column design is"
+    options: ["D/10", "25 mm always", "L/500 + D/30, at least 20 mm", "L/300"]
+    answer: 2
+    why: "IS 456 cl. 25.4."
+  - q: "Minimum longitudinal steel in a column is"
+    options: ["0.4%", "0.8%", "2.0%", "1.0%"]
+    answer: 1
+    why: "Cl. 26.5.3.1: 0.8% minimum, 6% maximum (4% recommended for practical placement)."
+  - q: "The pitch of lateral ties should not exceed the least of"
+    options: ["2D, 20φ, 450 mm", "D, 12φ, 200 mm", "d/2, 300 mm", "least lateral dimension, 16 × smallest bar dia, 300 mm"]
+    answer: 3
+    why: "IS 456 cl. 26.5.3.2 (c)."
+---
+import Figure from '../../components/Figure.astro';
+import le from '../../assets/blog/col-effective-length.png';
+import pm from '../../assets/blog/col-interaction.png';
+
+Columns carry the whole building down to the foundation. A beam failure is usually local; a column failure can bring down every floor above. That is why columns get extra care in design and on site.
+
+## Short or slender?
+
+IS 456 classifies a column by its **slenderness ratio**, the effective length divided by the lateral dimension in the same direction:
+
+- **Short column:** l<sub>ex</sub>/D and l<sub>ey</sub>/b both **< 12**. It fails by crushing of material.
+- **Slender column:** either ratio ≥ 12. It bends sideways under load, which adds an extra moment (P–Δ). IS 456 cl. 39.7 adds this as M<sub>a</sub> = (P<sub>u</sub> D / 2000)(l<sub>e</sub>/D)².
+
+Also, the unsupported length should not exceed 60 times the least lateral dimension.
+
+## Effective length
+
+<Figure src={le} alt="Buckled shapes and effective length factors for five end conditions" caption="The effective length is the distance between points of zero moment in the buckled shape. More restraint gives a shorter effective length and a stronger column." wide />
+
+In real frames, joints are neither perfectly fixed nor pinned. IS 456 Annex E gives charts using the relative stiffness of beams and columns at each end, separately for braced (no-sway) and unbraced (sway) frames.
+
+## Axially loaded short column
+
+For a short column where the minimum eccentricity is not more than 0.05 D:
+
+**P<sub>u</sub> = 0.4 f<sub>ck</sub> A<sub>c</sub> + 0.67 f<sub>y</sub> A<sub>sc</sub>**
+
+where A<sub>c</sub> is the net concrete area. The factors already include the effect of e<sub>min</sub> = l/500 + D/30 (at least 20 mm). Every column must be designed for at least this eccentricity, because perfect axial loading never happens.
+
+**Example:** a 450 × 450 mm column, M25, Fe500, with 8 – 20 φ (2,513 mm²):
+P<sub>u</sub> = 0.4 × 25 × (202,500 − 2,513) + 0.67 × 500 × 2,513 ≈ 2,000 + 842 = **2,842 kN**.
+
+## Columns with moment: the interaction diagram
+
+<Figure src={pm} alt="P–M interaction diagram" caption="Any point (Mu, Pu) inside the curve is safe. Above the balanced point, compression controls; below it, tension (steel yielding) controls." />
+
+Most columns carry both axial load and moment. SP 16 interaction charts plot P<sub>u</sub>/(f<sub>ck</sub> b D) against M<sub>u</sub>/(f<sub>ck</sub> b D²) for different steel ratios. Locate your design point and read off the steel. For biaxial bending, IS 456 cl. 39.6 uses (M<sub>ux</sub>/M<sub>ux1</sub>)<sup>α<sub>n</sub></sup> + (M<sub>uy</sub>/M<sub>uy1</sub>)<sup>α<sub>n</sub></sup> ≤ 1.
+
+## Detailing rules
+
+| Item | Rule |
+|---|---|
+| Longitudinal steel | 0.8% to 6% of gross area (4% practical, to allow laps) |
+| Minimum bars | 4 in a rectangular, 6 in a circular column |
+| Minimum bar size | 12 mm |
+| Tie diameter | ≥ φ<sub>max</sub>/4 and ≥ 6 mm |
+| Tie pitch | ≤ least lateral dimension, 16 φ<sub>min</sub>, 300 mm |
+| Cover | 40 mm, or bar diameter if larger |
+
+> **Site check:** count the column bars and tie spacing *before* the shutter closes. A missing tie near a beam–column joint is invisible later and dangerous in an earthquake.

@@ -1,0 +1,80 @@
+---
+title: 'Concrete Mix Design Basics (IS 10262:2019): From M20 to a Working Mix'
+description: 'Target mean strength, water–cement ratio, water and cement content and aggregate proportions — the logic of mix design with IS 456 durability limits and a worked M20 example.'
+order: 14
+tags: ['Concrete technology', 'IS 10262']
+heroImage: ../../assets/blog/mix-target.png
+mcqs:
+  - q: "Target mean strength for mix design (IS 10262:2019) is the higher of"
+    options: ["fck + 2s and fck + 5", "fck + 4 and 1.5 fck", "fck only", "fck + 1.65 s and fck + X"]
+    answer: 3
+    why: "Both equations are computed and the larger is used."
+  - q: "Assumed standard deviation for M20 and M25 concrete is"
+    options: ["3.5 N/mm²", "4.0 N/mm²", "5.0 N/mm²", "6.0 N/mm²"]
+    answer: 1
+    why: "IS 10262:2019 Table 2."
+  - q: "Maximum free w/c ratio for RCC in moderate exposure (IS 456 Table 5) is"
+    options: ["0.50", "0.40", "0.45", "0.55"]
+    answer: 0
+    why: "With a minimum cement content of 300 kg/m³ and minimum grade M25."
+  - q: "According to Abrams' law, concrete strength mainly depends on"
+    options: ["water–cement ratio", "aggregate size", "curing temperature only", "slump"]
+    answer: 0
+    why: "Lower w/c gives higher strength, for fully compacted concrete."
+  - q: "The value 1.65 in the target strength equation ensures that not more than"
+    options: ["1% of results fall below fck", "10% fall below fck", "50% fall below fck", "5% of results fall below fck"]
+    answer: 3
+    why: "1.65 standard deviations below the mean leaves 5% in the lower tail of a normal distribution."
+---
+import Figure from '../../components/Figure.astro';
+import target from '../../assets/blog/mix-target.png';
+import wc from '../../assets/blog/mix-wc.png';
+
+“M20” means a characteristic cube strength of 20 N/mm² at 28 days. Mix design is the process of choosing quantities of cement, water, fine and coarse aggregate (and admixture) so that the concrete reaches that strength **reliably**, is **workable** enough to place, and is **durable** in its exposure.
+
+## Step 1 — Target mean strength
+
+<Figure src={target} alt="Normal distribution of cube strength showing target mean strength" caption="Cube results scatter. To keep at most 5% of results below fck, the mix is designed for a higher average: f′ck = fck + 1.65 s." />
+
+IS 10262:2019 uses the **higher** of:
+
+- f′<sub>ck</sub> = f<sub>ck</sub> + 1.65 s, with s = 3.5 (M10–M15), 4.0 (M20–M25), 5.0 (M30 and above) N/mm² until site data exist.
+- f′<sub>ck</sub> = f<sub>ck</sub> + X, with X = 5.0 (M10–M15), 5.5 (M20–M25), 6.5 (M30–M60).
+
+For M20: max(20 + 1.65 × 4, 20 + 5.5) = **26.6 N/mm²**.
+
+## Step 2 — Water–cement ratio
+
+<Figure src={wc} alt="Strength versus water–cement ratio" caption="Abrams' law: for fully compacted concrete, strength falls as w/c rises. Very low w/c needs a superplasticiser to stay workable." />
+
+Pick the w/c ratio from the strength curves of IS 10262 for your cement, then **check IS 456 Table 5** for durability and use the lower value:
+
+| Exposure | Max w/c (RCC) | Min cement (kg/m³) | Min grade |
+|---|---|---|---|
+| Mild | 0.55 | 300 | M20 |
+| Moderate | 0.50 | 300 | M25 |
+| Severe | 0.45 | 320 | M30 |
+| Very severe | 0.45 | 340 | M35 |
+| Extreme | 0.40 | 360 | M40 |
+
+## Step 3 — Water content
+
+IS 10262 gives the water content for 50 mm slump: about **186 kg/m³ for 20 mm** angular aggregate. Add about 3% for every extra 25 mm of slump, and reduce it when a water-reducing admixture is used.
+
+## Step 4 — Cement content
+
+Cement = water / (w/c). Check it against the minimum from Table 5 and keep it **below 450 kg/m³** (IS 456 cl. 8.2.4.2) to limit shrinkage and heat.
+
+## Step 5 — Aggregates
+
+Read the **volume of coarse aggregate** per unit volume of total aggregate from IS 10262 Table 5, based on the aggregate size and the zone of the fine aggregate, and adjust it for the w/c ratio. The remaining volume is fine aggregate. Convert volumes to masses using specific gravities.
+
+## Step 6 — Trial mixes
+
+Calculate the mix, cast **trial batches**, check slump and test cubes at 7 and 28 days, then adjust. Corrections for moisture content and water absorption of the aggregates are made on site every day.
+
+## A typical outcome
+
+For M20 in mild exposure with 20 mm aggregate and a slump of 75–100 mm, a design often ends near **w/c ≈ 0.50, cement ≈ 380 kg/m³, water ≈ 190 kg/m³**, with fine and coarse aggregate around 700 and 1,150 kg/m³. That is roughly the familiar “1 : 1.8 : 3” by weight. Every site's materials differ, so treat this only as a sense check.
+
+> **Remember:** the cheapest way to make concrete stronger and more durable is to use **less water**, not more cement.

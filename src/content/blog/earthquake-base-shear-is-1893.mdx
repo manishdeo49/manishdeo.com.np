@@ -1,0 +1,73 @@
+---
+title: 'Earthquake Base Shear by IS 1893:2016 — The Equivalent Static Method Explained'
+description: 'Zone factor, importance factor, response reduction, the design spectrum and natural period — then a full five-storey example from base shear to floor forces.'
+order: 13
+tags: ['Earthquake engineering', 'IS 1893']
+heroImage: ../../assets/blog/eq-spectrum.png
+mcqs:
+  - q: "In IS 1893:2016, the design horizontal seismic coefficient is"
+    options: ["Ah = (Z/2)(I/R)(Sa/g)", "Ah = Z/(I R)", "Ah = (Z/2)(R/I)(Sa/g)", "Ah = Z I R Sa/g"]
+    answer: 0
+    why: "Cl. 6.4.2."
+  - q: "Zone factor Z for seismic zone V is"
+    options: ["0.24", "0.16", "0.10", "0.36"]
+    answer: 3
+    why: "Z = 0.10, 0.16, 0.24 and 0.36 for zones II, III, IV and V."
+  - q: "Approximate natural period of a bare RC moment-resisting frame of height h is"
+    options: ["0.1 n", "0.075 h^0.75", "0.09 h / √d", "0.085 h^0.75"]
+    answer: 1
+    why: "0.075 h^0.75 for RC MRF without infills; 0.09 h/√d is for frames with masonry infill."
+  - q: "Response reduction factor R for a special moment-resisting RC frame (SMRF) is"
+    options: ["3", "4", "5", "1.5"]
+    answer: 2
+    why: "R = 5 for SMRF and 3 for OMRF."
+  - q: "In the equivalent static method, lateral force at floor i is proportional to"
+    options: ["wi hi²", "hi²", "wi hi", "wi"]
+    answer: 0
+    why: "Qi = VB wi hi² / Σ wj hj², following an approximate first-mode shape."
+---
+import Figure from '../../components/Figure.astro';
+import spectrum from '../../assets/blog/eq-spectrum.png';
+import dist from '../../assets/blog/eq-distribution.png';
+
+An earthquake shakes the ground; the building's mass resists that motion, and the inertia force it creates is what we design for. For regular, low-to-medium-rise buildings, IS 1893 (Part 1):2016 lets us replace that dynamic problem with a set of static lateral forces. This is the **equivalent static method**.
+
+## The base shear formula
+
+**V<sub>B</sub> = A<sub>h</sub> × W**, where **A<sub>h</sub> = (Z/2) × (I/R) × (S<sub>a</sub>/g)**
+
+| Term | Meaning | Typical values |
+|---|---|---|
+| Z | zone factor (peak ground acceleration for the maximum considered earthquake) | 0.10 (II), 0.16 (III), 0.24 (IV), 0.36 (V) |
+| Z/2 | converts MCE to design basis earthquake | — |
+| I | importance factor | 1.5 hospitals, schools, emergency buildings; 1.2 residential/commercial with more than 200 occupants; 1.0 others |
+| R | response reduction factor | 5 SMRF, 3 OMRF |
+| S<sub>a</sub>/g | spectral acceleration for the building's period and soil | from the design spectrum |
+| W | seismic weight | DL + 25% of LL up to 3 kN/m², 50% above |
+
+## The design spectrum
+
+<Figure src={spectrum} alt="IS 1893:2016 design acceleration spectrum for three soil types" caption="Short, stiff buildings sit on the 2.5 plateau. Taller, flexible buildings have longer periods and attract less acceleration. Softer soil extends the plateau." />
+
+The natural period is estimated empirically. For an RC moment frame **without infills**, T<sub>a</sub> = 0.075 h<sup>0.75</sup>. With masonry infills, T<sub>a</sub> = 0.09 h / √d, where d is the base dimension in the direction of shaking.
+
+## Worked example
+
+A five-storey SMRF office building in **zone V** on **medium soil**, storey height 3.2 m (h = 16 m), seismic weight 1,800 kN per floor and 1,500 kN at the roof (W = 8,700 kN), I = 1.2.
+
+- T<sub>a</sub> = 0.075 × 16<sup>0.75</sup> = **0.60 s**.
+- Medium soil, 0.55 < T < 4 s: S<sub>a</sub>/g = 1.36 / T = **2.27**.
+- A<sub>h</sub> = (0.36 / 2) × (1.2 / 5) × 2.27 = **0.098**.
+- **V<sub>B</sub> = 0.098 × 8,700 ≈ 852 kN**, about 10% of the building's weight.
+
+## Distributing the base shear
+
+<Figure src={dist} alt="Lateral force at each floor of a five-storey building" caption="Qi = VB wi hi² / Σ wj hj². The force grows with height because upper floors move the most in the first mode." />
+
+The roof gets about 349 kN and the first floor only 17 kN. Storey shears are the running sum from the top: the ground storey carries the full 852 kN. These forces then go into the frame analysis, combined with gravity loads using the IS 1893 load combinations (for example 1.2 (DL + LL ± EL) and 1.5 (DL ± EL)).
+
+## When static is not enough
+
+IS 1893:2016 (cl. 7.7.1) requires **dynamic (response spectrum) analysis** for all buildings except regular buildings lower than 15 m in zone II, so our example building would need it too. The design base shear from dynamic analysis is then scaled up to the static V<sub>B</sub> if it comes out lower. The static method is still the best way to understand and sanity-check any model.
+
+> **Takeaway:** base shear is just “mass × acceleration”, with the acceleration adjusted for the zone, the building's importance, its ductility and its period.

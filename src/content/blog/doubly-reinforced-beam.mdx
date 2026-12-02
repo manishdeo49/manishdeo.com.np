@@ -1,0 +1,66 @@
+---
+title: 'Doubly Reinforced Beams: When One Layer of Steel Is Not Enough'
+description: 'When a beam needs compression steel, how to find xu and fsc, and a worked example that splits the moment into a concrete couple and a steel couple.'
+order: 6
+tags: ['RCC design', 'IS 456']
+heroImage: ../../assets/blog/drb-section.png
+mcqs:
+  - q: "A doubly reinforced section is required when"
+    options: ["Mu > Mu,lim and depth cannot be increased", "the beam is a cantilever", "Mu < Mu,lim", "shear is high"]
+    answer: 0
+    why: "Compression steel carries the moment beyond Mu,lim."
+  - q: "Strain in compression steel at depth d' is"
+    options: ["0.0035 d'/xu", "0.002", "0.0035 (1 − d'/xu)", "0.87 fy / Es"]
+    answer: 2
+    why: "From similar triangles in the linear strain diagram."
+  - q: "For Fe415 and d'/d = 0.10, the design stress in compression steel (SP 16) is about"
+    options: ["230 N/mm²", "355 N/mm²", "415 N/mm²", "361 N/mm²"]
+    answer: 1
+    why: "Table F of SP 16: 355 N/mm² for d'/d = 0.10."
+  - q: "Why is 0.446 fck subtracted from fsc when computing Cs?"
+    options: ["because of creep", "to remove the concrete displaced by the compression bars", "to add safety", "because of shrinkage"]
+    answer: 1
+    why: "The stress block already counts concrete at that level, so it is removed to avoid double counting."
+  - q: "Compression bars in beams must be tied by stirrups to prevent"
+    options: ["corrosion", "shear failure", "bond slip", "buckling of the bars"]
+    answer: 3
+    why: "IS 456 cl. 26.5.1.2: compression steel must be enclosed by stirrups."
+---
+import Figure from '../../components/Figure.astro';
+import section from '../../assets/blog/drb-section.png';
+import flow from '../../assets/blog/drb-flow.png';
+
+Sometimes the architect fixes the beam depth: a 450 mm drop is all you get. If the factored moment exceeds M<sub>u,lim</sub>, adding more tension steel will not help, because the section becomes over-reinforced and brittle. The answer is to add **steel in the compression zone** as well. That is a doubly reinforced beam.
+
+## Decide first
+
+<Figure src={flow} alt="Flowchart for choosing singly or doubly reinforced design" caption="If Mu ≤ Mu,lim, design as singly reinforced. Otherwise increase depth if you can; if not, add compression steel." />
+
+## How the section works
+
+<Figure src={section} alt="Strain and force diagram of a doubly reinforced section" caption="The concrete couple carries Mu,lim. The extra moment is carried by a steel couple: compression steel Asc at the top and extra tension steel Ast2 at the bottom." wide />
+
+Split the moment into two parts:
+
+1. **Concrete couple (balanced section):** M<sub>u,lim</sub> with x<sub>u</sub> = x<sub>u,max</sub>, needing A<sub>st1</sub> = M<sub>u,lim</sub> / (0.87 f<sub>y</sub> (d − 0.42 x<sub>u,max</sub>)).
+2. **Steel couple:** M<sub>u2</sub> = M<sub>u</sub> − M<sub>u,lim</sub> = (f<sub>sc</sub> − 0.446 f<sub>ck</sub>) A<sub>sc</sub> (d − d′), and A<sub>st2</sub> = A<sub>sc</sub> (f<sub>sc</sub> − 0.446 f<sub>ck</sub>) / (0.87 f<sub>y</sub>).
+
+Total tension steel A<sub>st</sub> = A<sub>st1</sub> + A<sub>st2</sub>.
+
+## Finding f<sub>sc</sub>
+
+The strain at the level of compression steel is ε<sub>sc</sub> = 0.0035 (1 − d′/x<sub>u</sub>). Read the stress from the steel stress–strain curve, or use SP 16 Table F. For Fe415 it is about **355 N/mm²** at d′/d = 0.10 and **353 N/mm²** at 0.15. Note that HYSD compression bars usually do **not** reach 0.87 f<sub>y</sub> = 361 N/mm².
+
+## Worked example
+
+Beam 230 × 500 mm, d = 450 mm, d′ = 50 mm, M20, Fe415, M<sub>u</sub> = 180 kNm.
+
+- M<sub>u,lim</sub> = 128.5 kNm < 180 kNm → doubly reinforced.
+- x<sub>u,max</sub> = 0.48 × 450 = 216 mm; lever arm = 450 − 0.42 × 216 = 359 mm.
+- A<sub>st1</sub> = 128.5 × 10⁶ / (361 × 359) ≈ **991 mm²**.
+- M<sub>u2</sub> = 180 − 128.5 = 51.5 kNm. With d′/d = 0.11, f<sub>sc</sub> ≈ 354.6 N/mm².
+- A<sub>sc</sub> = 51.5 × 10⁶ / ((354.6 − 8.9) × 400) ≈ **372 mm²** → provide 2 – 16 φ (402 mm²).
+- A<sub>st2</sub> = 372 × 345.7 / 361 ≈ 357 mm².
+- **A<sub>st</sub> = 991 + 357 ≈ 1,348 mm²** → provide 3 – 25 φ (1,473 mm²).
+
+> **Remember:** compression bars must be held by closed stirrups, otherwise they can buckle outward and spall the cover before the beam reaches its strength.

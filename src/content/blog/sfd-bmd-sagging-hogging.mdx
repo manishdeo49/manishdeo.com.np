@@ -1,8 +1,29 @@
 ---
 title: 'SFD & BMD Made Simple: Sagging, Hogging and the Rules That Never Change'
 description: 'How to draw shear force and bending moment diagrams quickly — the five rules, the standard cases every exam and interview asks, and how the BMD tells you the deflected shape.'
-pubDate: 2026-12-03
+order: 1
 tags: ['Structural analysis', 'Basics']
+mcqs:
+  - q: "For a simply supported beam with UDL w over span L, the maximum bending moment is"
+    options: ["wL²/8", "wL²/24", "wL²/12", "wL²/2"]
+    answer: 0
+    why: "It occurs at mid-span, where the shear force is zero."
+  - q: "Bending moment is maximum where"
+    options: ["load is maximum", "shear force is zero or changes sign", "shear force is maximum", "deflection is zero"]
+    answer: 1
+    why: "Because dM/dx = V, M is a maximum or minimum where V = 0."
+  - q: "Over a segment with no load, the bending moment diagram is"
+    options: ["constant", "cubic", "parabolic", "linear"]
+    answer: 3
+    why: "No load means constant shear, so the moment varies linearly."
+  - q: "A cantilever of span L with a point load P at the free end has a support moment of"
+    options: ["PL/2 sagging", "PL/8 sagging", "PL hogging", "PL/4 hogging"]
+    answer: 2
+    why: "Moment = P × L at the fixed end, with tension on top (hogging)."
+  - q: "A point of contraflexure is where"
+    options: ["slope is zero", "bending moment changes sign", "shear force is zero", "deflection is maximum"]
+    answer: 1
+    why: "The bending moment, and hence the curvature, changes from sagging to hogging."
 heroImage: ../../assets/blog/s6.png
 ---
 import Figure from '../../components/Figure.astro';

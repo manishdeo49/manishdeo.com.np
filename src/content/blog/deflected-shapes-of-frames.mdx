@@ -1,0 +1,65 @@
+---
+title: 'Deflected Shapes of Frames: Read a Building Like a Structural Engineer'
+description: 'How portal and multi-storey frames bend under gravity and lateral load, why fixed bases give double curvature, and the three rules that let you sketch any deflected shape in under a minute.'
+order: 2
+tags: ['Structural analysis', 'Basics']
+heroImage: ../../assets/blog/frame-shapes.png
+mcqs:
+  - q: "A portal frame with fixed bases under a lateral load at the top: the columns bend in"
+    options: ["torsion only", "single curvature", "no curvature", "double curvature"]
+    answer: 3
+    why: "Both ends are restrained against rotation, so each column has a point of contraflexure near mid-height."
+  - q: "Compared with fixed bases, pinned column bases make a portal frame"
+    options: ["more flexible laterally", "unstable", "equally stiff", "stiffer laterally"]
+    answer: 0
+    why: "A pin releases base rotation, so sway under the same load is larger."
+  - q: "At a rigid joint, the angle between connected members after deformation"
+    options: ["stays the same as before loading", "becomes 0°", "always increases", "becomes 180°"]
+    answer: 0
+    why: "That is the definition of a rigid (moment-resisting) joint."
+  - q: "In a multi-storey frame under lateral load, the largest storey shear acts in"
+    options: ["the ground storey", "the top storey", "all storeys equally", "the middle storey"]
+    answer: 0
+    why: "Storey shear is the sum of all lateral forces above that level."
+  - q: "Where the bending moment is hogging, the deflected member is"
+    options: ["straight", "twisted", "concave down (∩)", "concave up (∪)"]
+    answer: 2
+    why: "Hogging means tension on top, so the member curves like a frown."
+---
+import Figure from '../../components/Figure.astro';
+import shapes from '../../assets/blog/frame-shapes.png';
+import multi from '../../assets/blog/frame-multistorey.png';
+
+Ask a senior engineer to check a frame model and the first thing they do is look at the **deflected shape**. If the shape looks wrong, the numbers are wrong. Learning to sketch deflected shapes by hand is the fastest way to build structural intuition, and it is a favourite interview question.
+
+## Three rules that do all the work
+
+1. **Supports set the boundary conditions.** A fixed support allows no rotation and no translation. A pin allows rotation but no translation. A roller also allows translation along its surface.
+2. **Rigid joints keep their angles.** If a beam and column meet at 90°, they still meet at 90° after loading. The joint rotates as a whole.
+3. **Curvature follows the bending moment.** Sagging moment gives a ∪ shape and hogging gives a ∩ shape. Where the moment changes sign there is a **point of contraflexure**.
+
+Add one more practical rule: for ordinary frames, members are much stiffer axially than in bending, so we ignore changes in member length.
+
+## Portal frames
+
+<Figure src={shapes} alt="Deflected shapes of portal frames with fixed and pinned bases and under gravity load" caption="Left: fixed bases give double curvature and a point of contraflexure near mid-height. Middle: pinned bases give single curvature and more sway. Right: under gravity load the beam sags and the column tops rotate." wide />
+
+Under a lateral load H, a **fixed-base** portal sways sideways. Each column is bent in **double curvature**: tension on one face at the bottom, on the other face at the top. If the beam is very stiff, the contraflexure point sits close to mid-height, which is exactly the assumption behind the classical *portal method* of analysis.
+
+With **pinned bases**, the bottom of each column can rotate freely, so the moment there is zero and the column bends in **single curvature**. The frame sways much more for the same load. That is why pinned-base steel portals need bracing or deeper sections to control drift.
+
+Under **gravity load**, the beam sags in the middle and hogs near the joints. The joints rotate, which drags the column tops along, so the columns bend slightly as well.
+
+## Multi-storey frames under lateral load
+
+<Figure src={multi} alt="Deflected shape of a three-storey frame under lateral loads" caption="Each storey drifts relative to the one below. Columns bend in double curvature between floors; the ground storey carries the largest storey shear." />
+
+In a building, earthquake or wind forces act at every floor. The **storey shear** at any level is the sum of all forces above it, so the ground storey carries the most. Each column bends in double curvature between floors, and beams bend in double curvature between columns as well. The relative sideways movement between two floors is the **inter-storey drift**. IS 1893 limits it to 0.004 times the storey height under design load.
+
+> **Interview tip:** when asked to draw a deflected shape, say the three rules out loud while you draw. Interviewers care more about your reasoning (supports → joints → curvature) than a perfect sketch.
+
+## Common mistakes
+
+- Drawing rigid joints that open up or close. A rigid joint rotates but keeps its angle.
+- Letting a fixed support rotate. The tangent there must stay in its original direction.
+- Forgetting that a laterally loaded frame sways *as a whole*, with all joints at one level moving by the same amount.

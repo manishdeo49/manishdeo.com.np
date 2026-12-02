@@ -1,0 +1,68 @@
+---
+title: 'Ductile Detailing to IS 13920: Why Earthquake-Resistant Buildings Bend but Don’t Break'
+description: 'Strong column–weak beam, confinement zones, 135° hooks and hoop spacing — the IS 13920:2016 rules that decide whether a building survives a big earthquake.'
+order: 12
+tags: ['Earthquake engineering', 'IS 13920']
+heroImage: ../../assets/blog/duct-hoops.png
+mcqs:
+  - q: "The strong column–weak beam rule in IS 13920:2016 requires ΣMc ≥"
+    options: ["1.1 ΣMb", "1.0 ΣMb", "2.0 ΣMb", "1.4 ΣMb"]
+    answer: 3
+    why: "Column capacities at a joint must be at least 1.4 times the beam capacities."
+  - q: "In beams, the special hoop zone extends over a length of"
+    options: ["2d from the joint face", "L/4", "d from the joint face", "450 mm"]
+    answer: 0
+    why: "Closely spaced hoops are provided over 2d at both ends of the beam."
+  - q: "Hoop spacing in the beam end zone should not exceed"
+    options: ["d/4, 6 × smallest bar dia, 100 mm", "300 mm", "d/2", "150 mm"]
+    answer: 0
+    why: "IS 13920:2016 cl. 6.3.5."
+  - q: "The confining length lo in a column is not less than"
+    options: ["300 mm", "D, lc/6 and 450 mm", "2D", "lc/4"]
+    answer: 1
+    why: "lo ≥ larger lateral dimension, 1/6 of clear span, and 450 mm."
+  - q: "Seismic hoops must have hooks bent at"
+    options: ["180°", "90°", "45°", "135°"]
+    answer: 3
+    why: "135° hooks stay anchored in the core even if the cover spalls."
+---
+import Figure from '../../components/Figure.astro';
+import beam from '../../assets/blog/duct-beam.png';
+import hoops from '../../assets/blog/duct-hoops.png';
+
+No code designs ordinary buildings to stay elastic in a major earthquake; that would be far too expensive. Instead, IS 1893 reduces the design force by a **response reduction factor R** (5 for special moment frames) and IS 13920 makes sure the building can **deform a lot without collapsing**. That ability is **ductility**, and it comes almost entirely from detailing.
+
+## Principle 1 — strong column, weak beam
+
+If columns yield before beams, a whole storey can collapse sideways (a *soft-storey* mechanism). If beams yield first, damage spreads over many floors while the columns keep carrying gravity load. IS 13920:2016 therefore requires at every joint:
+
+**ΣM<sub>c</sub> ≥ 1.4 ΣM<sub>b</sub>**
+
+That is, the flexural capacity of the columns meeting at a joint must be at least 1.4 times that of the beams.
+
+## Principle 2 — confine the hinge zones
+
+Plastic hinges form at the **ends** of beams and columns. There, closely spaced hoops hold the concrete core together and stop the bars buckling.
+
+<Figure src={beam} alt="Hoop spacing in the end zones and middle of a beam" caption="Over 2d from each joint face, hoops are at most d/4, 6 × the smallest bar diameter or 100 mm apart, with the first hoop 50 mm from the face. In the middle the limit relaxes to d/2." wide />
+
+<Figure src={hoops} alt="135-degree seismic hoop and column confinement zones" caption="Left: a 135° hook stays anchored in the core even after the cover spalls; a 90° hook opens. Right: special confining hoops over lo at both ends of each column and through the joint." wide />
+
+For columns, the confining length l<sub>o</sub> is the largest of the bigger section dimension, one-sixth of the clear height and 450 mm. Hoop spacing in that zone is limited to D/4, 6 × the smallest longitudinal bar diameter and 100 mm. Hoops must continue **through the beam–column joint**: this is the most commonly skipped detail on site because it is hard to place.
+
+## Key rules at a glance (IS 13920:2016)
+
+| Member | Rule |
+|---|---|
+| Material | Minimum M20 (M25 for buildings over 15 m in zones III–V); Fe550D or lower with ductility requirements |
+| Beam size | width ≥ 200 mm; b/D ≥ 0.3 |
+| Beam steel | at least 2 bars top and bottom; max 2.5%; bottom steel at the face ≥ ½ of top steel |
+| Column size | least dimension ≥ 300 mm (some cases 20 × largest beam bar dia) |
+| Hooks | 135°, extension ≥ 6φ and ≥ 65 mm |
+| Laps | not in joints or hinge zones; columns in the central half only |
+
+## Why this matters
+
+After almost every major earthquake in South Asia, including Nepal 2015, damage surveys found the same causes again and again: 90° hooks that opened, wide tie spacing at column ends, no ties in joints, and soft ground storeys. Each of those is a detailing failure, not an analysis error.
+
+> **Interview line:** “IS 1893 tells us *how much* force to design for; IS 13920 makes sure the building can survive forces far larger than that by deforming in a controlled, ductile way.”

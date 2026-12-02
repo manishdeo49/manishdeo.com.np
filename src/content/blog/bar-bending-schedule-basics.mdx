@@ -1,0 +1,73 @@
+---
+title: 'Bar Bending Schedule (BBS) Basics: Cutting Length, Hooks and Bend Deductions'
+description: 'How to read and prepare a BBS: hook and bend allowances, the stirrup and crank-bar formulas, the d²/162 weight rule and a worked stirrup example.'
+order: 11
+tags: ['Site & construction', 'Quantity surveying']
+heroImage: ../../assets/blog/bbs-shapes.png
+mcqs:
+  - q: "Unit weight of a steel bar of diameter d (mm) is approximately"
+    options: ["d²/162 kg/m", "d²/100 kg/m", "d³/162 kg/m", "d/162 kg/m"]
+    answer: 0
+    why: "Area × density = (π d²/4) × 7850 × 10⁻⁶ ≈ d²/162 kg/m."
+  - q: "Weight of 1 m of 16 mm bar is about"
+    options: ["0.62 kg", "1.58 kg", "0.889 kg", "2.47 kg"]
+    answer: 1
+    why: "16² / 162 = 1.58 kg/m."
+  - q: "A common bend deduction for a 90° bend is"
+    options: ["1d", "3d", "2d", "4d"]
+    answer: 2
+    why: "Typical site practice: 45° = 1d, 90° = 2d, 135° = 3d."
+  - q: "Extra length added for one 45° crank of height D is"
+    options: ["0.42 D", "D", "0.5 D", "1.41 D"]
+    answer: 0
+    why: "The inclined length is 1.414 D, replacing a horizontal length D: 1.414D − D ≈ 0.42 D."
+  - q: "Seismic hoops per IS 13920 need 135° hooks with an extension of at least"
+    options: ["4φ", "6φ but not less than 65 mm", "10 mm", "75φ"]
+    answer: 1
+    why: "IS 13920:2016 requires a 135° hook with 6φ (≥ 65 mm) extension."
+---
+import Figure from '../../components/Figure.astro';
+import shapes from '../../assets/blog/bbs-shapes.png';
+import weights from '../../assets/blog/bbs-weights.png';
+
+A **bar bending schedule (BBS)** lists every bar in a member: its mark, diameter, shape, number, cutting length and weight. Fabricators cut and bend from it, quantity surveyors bill from it, and site engineers check against it. On my own site work, comparing bar counts on site with the BBS and drawings was a daily job, and most mistakes came from cutting lengths, not from counting.
+
+## The three adjustments
+
+The cutting length is the length of the bar **before** bending. Start from the centre-line length of the shape, then:
+
+1. **Add hooks and bends** at the ends. A 180° hook is commonly taken as **9d**, and a 135° hook in stirrups as **10d** (and never less than 6d or 65 mm extension in seismic hoops).
+2. **Subtract bend deductions**, because the bar stretches on the outside of every bend. Common site values: **45° = 1d, 90° = 2d, 135° = 3d**.
+3. **Add crank lengths** for bent-up bars: **0.42 D** for each 45° crank of height D.
+
+Values for hooks and deductions vary slightly between companies; always follow the project's BBS standard or IS 2502.
+
+## Standard shapes
+
+<Figure src={shapes} alt="Rectangular stirrup and cranked bar shapes with cutting length formulas" caption="A closed stirrup with two 135° hooks and a 45° cranked bar, with the formulas used on most Indian sites." wide />
+
+## Worked example — beam stirrup
+
+Beam 230 × 450 mm, clear cover 25 mm, 8 mm stirrups.
+
+- Centre-line dimensions: a = 230 − 2 × 25 − 8 = 172 mm; b = 450 − 2 × 25 − 8 = 392 mm.
+- Perimeter = 2 × (172 + 392) = 1,128 mm.
+- Hooks: 2 × 10 × 8 = +160 mm.
+- Deductions: three 90° bends = 3 × 2 × 8 = −48 mm; two 135° bends = 2 × 3 × 8 = −48 mm.
+- **Cutting length = 1,128 + 160 − 48 − 48 = 1,192 mm** ≈ 1.19 m.
+- Weight = 1.19 × 0.395 ≈ **0.47 kg per stirrup**.
+
+## Weight of steel
+
+<Figure src={weights} alt="Unit weight of steel bars from 8 to 32 mm" caption="W = d²/162 kg/m comes from π d²/4 × 7850 kg/m³. Memorise 0.395, 0.617, 0.889, 1.58, 2.47 and 3.85." />
+
+Total steel per bar mark = number × cutting length × unit weight. A BBS also helps cut waste: plan cutting so that offcuts from 12 m bars are reused for short bars like chairs and extra top bars.
+
+## Site checks against the BBS
+
+- Count bars and stirrups per member, and check spacing at the ends (closer near supports).
+- Check bar diameter with a vernier; 10 mm and 12 mm look alike from a distance.
+- Check lap length and location (see the article on development length).
+- Check hook angles in seismic zones: 135° hooks, not 90°.
+
+> **Takeaway:** quantity is easy to check, but cutting length is where money and strength are lost. Check one bar of each shape physically against the BBS.

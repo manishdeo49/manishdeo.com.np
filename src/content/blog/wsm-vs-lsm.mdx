@@ -1,0 +1,69 @@
+---
+title: 'WSM vs LSM: Why Indian Codes Moved to Limit State Design'
+description: 'Working stress and limit state methods side by side: stress blocks, safety factors, the IS 456 stress–strain curve and the numbers (0.36, 0.42, 0.87) every engineer should be able to derive.'
+order: 4
+tags: ['RCC design', 'IS 456']
+heroImage: ../../assets/blog/wsm-blocks.png
+mcqs:
+  - q: "In the limit state method (IS 456), the partial safety factor for concrete is"
+    options: ["3.0", "1.5", "1.15", "1.0"]
+    answer: 1
+    why: "γm = 1.5 for concrete and 1.15 for steel."
+  - q: "The design yield stress of steel used in LSM is"
+    options: ["0.45 fy", "fy", "0.87 fy", "0.67 fy"]
+    answer: 2
+    why: "fy / 1.15 = 0.87 fy."
+  - q: "The maximum compressive strain in concrete in bending at the limit state of collapse is"
+    options: ["0.0045", "0.003", "0.002", "0.0035"]
+    answer: 3
+    why: "IS 456 cl. 38.1 takes 0.0035 at the extreme fibre in flexure."
+  - q: "The total compressive force in the IS 456 stress block is"
+    options: ["0.67 fck b xu", "0.36 fck b xu", "0.446 fck b xu", "0.42 fck b xu"]
+    answer: 1
+    why: "The area of the parabolic-rectangular block is 0.36 fck × xu per unit width."
+  - q: "The modular ratio in WSM is"
+    options: ["0.87", "σst / σcbc", "280 / (3 σcbc)", "Es / Ec"]
+    answer: 2
+    why: "IS 456 Annex B uses m = 280 / (3σcbc) to allow for creep."
+---
+import Figure from '../../components/Figure.astro';
+import blocks from '../../assets/blog/wsm-blocks.png';
+import curve from '../../assets/blog/wsm-concrete-curve.png';
+
+Older buildings in India were designed by the **Working Stress Method (WSM)**. Today almost all RCC design uses the **Limit State Method (LSM)** of IS 456:2000. Both still appear in interviews, and WSM is still used for water-retaining structures (IS 3370). Here is the difference in one page.
+
+## The idea behind each method
+
+**WSM** assumes both concrete and steel stay **elastic** under service loads. The actual stress is kept below a *permissible stress* equal to strength divided by a factor of safety. For M20, the permissible bending compressive stress σ<sub>cbc</sub> is 7 N/mm²; for Fe415 the permissible tensile stress σ<sub>st</sub> is 230 N/mm².
+
+**LSM** checks the structure at its **limits**:
+
+- **Limit state of collapse:** strength in flexure, shear, compression, torsion.
+- **Limit state of serviceability:** deflection and cracking.
+
+Loads are increased by partial safety factors (typically **1.5** for DL + LL) and strengths are reduced (**γ<sub>m</sub> = 1.5** for concrete, **1.15** for steel).
+
+## Stress blocks compared
+
+<Figure src={blocks} alt="Stress distribution in WSM and LSM" caption="WSM uses a triangular (linear) stress block. LSM uses the parabolic–rectangular block with a total force of 0.36 fck b xu acting at 0.42 xu from the top." wide />
+
+## Where 0.36, 0.42 and 0.87 come from
+
+<Figure src={curve} alt="IS 456 stress–strain curve for concrete" caption="The design curve is a parabola up to a strain of 0.002, then flat up to 0.0035. Its peak is 0.67 fck / 1.5 = 0.446 fck." />
+
+- **0.446 f<sub>ck</sub>** = 0.67 f<sub>ck</sub> / 1.5. The 0.67 links cube strength to strength in a real member.
+- **0.36 f<sub>ck</sub> b x<sub>u</sub>** is the area of the stress block: the parabola covers 4/7 of x<sub>u</sub>, the rectangle 3/7, giving (17/21) × 0.446 ≈ 0.36.
+- **0.42 x<sub>u</sub>** is the depth of the centroid of that block from the top fibre.
+- **0.87 f<sub>y</sub>** = f<sub>y</sub> / 1.15, the design stress of steel.
+
+## Side-by-side summary
+
+| | WSM | LSM |
+|---|---|---|
+| Material behaviour | elastic, linear | non-linear, up to failure |
+| Safety | one factor on stress | partial factors on loads and materials |
+| Section size | larger, more steel | more economical |
+| Checks | stress only | strength + deflection + cracking |
+| Used today for | water tanks (IS 3370), some bridges | almost all buildings (IS 456) |
+
+> **Interview line:** “WSM keeps stresses low under service loads; LSM makes sure the structure does not collapse under factored loads and stays serviceable under working loads. LSM is more rational because it treats load and material uncertainty separately.”
