@@ -1,11 +1,8 @@
 ---
-// Import the global.css file here so that it is included on
-// all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
-import FallbackImage from '../assets/blog-placeholder-1.jpg';
-import { SITE_TITLE } from '../consts';
-import { Font } from 'astro:assets';
+import Avatar from '../assets/me/avatar.jpg';
+import { SITE_TITLE, PROFILE } from '../consts';
 
 interface Props {
 	title: string;
@@ -14,39 +11,42 @@ interface Props {
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-
-const { title, description, image = FallbackImage } = Astro.props;
+const { title, description, image = Avatar } = Astro.props;
+const fullTitle = title === SITE_TITLE ? title : `${title} | Manish Deo`;
+const person = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: PROFILE.name,
+	jobTitle: PROFILE.role,
+	url: 'https://manishdeo.com.np',
+	email: `mailto:${PROFILE.email}`,
+	sameAs: [PROFILE.linkedin],
+	alumniOf: ['National Institute of Technology Rourkela', 'G.H. Raisoni College of Engineering, Nagpur'],
+};
 ---
 
-<!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#0b1f33" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link
-	rel="alternate"
-	type="application/rss+xml"
-	title={SITE_TITLE}
-	href={new URL('rss.xml', Astro.site)}
-/>
-<meta name="generator" content={Astro.generator} />
-
-<Font cssVariable="--font-atkinson" preload />
-
-<!-- Canonical URL -->
+<link rel="alternate" type="application/rss+xml" title="Manish Deo — Articles" href={new URL('rss.xml', Astro.site)} />
 <link rel="canonical" href={canonicalURL} />
 
-<!-- Primary Meta Tags -->
-<title>{title}</title>
+<title>{fullTitle}</title>
 <meta name="description" content={description} />
+<meta name="author" content="Manish Deo" />
 
-<!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Manish Deo" />
 <meta property="og:url" content={Astro.url} />
-<meta property="og:title" content={title} />
+<meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={new URL(image.src, Astro.url)} />
-
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={new URL(image.src, Astro.url)} />
+
+<script type="application/ld+json" set:html={JSON.stringify(person)} />

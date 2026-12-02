@@ -1,0 +1,85 @@
+---
+// Original schematic: bare frame, X-braced, chevron, and damper-braced (hybrid) bays.
+const frames = [
+	{ label: 'Bare frame', kind: 'bare' },
+	{ label: 'X-bracing', kind: 'x' },
+	{ label: 'Chevron bracing', kind: 'v' },
+	{ label: 'Brace + damper (hybrid)', kind: 'd' },
+];
+const W = 120, H = 200, gap = 50;
+---
+
+<figure class="diagram" data-reveal>
+	<svg viewBox={`0 0 ${frames.length * (W + gap)} 250`} role="img" aria-label="Bracing configurations: bare frame, X-bracing, chevron bracing and brace with damper">
+		{frames.map((f, i) => {
+			const x = 20 + i * (W + gap);
+			return (
+				<g>
+					{[0, 1, 2].map((s) => {
+						const y0 = 20 + s * (H / 3);
+						const y1 = y0 + H / 3;
+						return (
+							<g>
+								{f.kind === 'x' && <path d={`M${x} ${y1} L${x + W} ${y0} M${x} ${y0} L${x + W} ${y1}`} class="brace" />}
+								{f.kind === 'v' && <path d={`M${x} ${y1} L${x + W / 2} ${y0} L${x + W} ${y1}`} class="brace" />}
+								{f.kind === 'd' && (
+									<g>
+										<path d={`M${x} ${y1} L${x + W * 0.36} ${y1 - (H / 3) * 0.36}`} class="brace" />
+										<rect x={x + W * 0.36} y={y1 - (H / 3) * 0.64} width={W * 0.28} height={(H / 3) * 0.28} rx="4" class="damper" transform={`rotate(-29 ${x + W / 2} ${y1 - H / 6})`} />
+										<path d={`M${x + W * 0.64} ${y1 - (H / 3) * 0.64} L${x + W} ${y0}`} class="brace" />
+									</g>
+								)}
+								<rect x={x} y={y0} width={W} height={H / 3} class="frame" />
+							</g>
+						);
+					})}
+					<path d={`M${x - 10} ${20 + H} H${x + 10} M${x + W - 10} ${20 + H} H${x + W + 10}`} class="base" />
+					<text x={x + W / 2} y={245} class="lbl">{f.label}</text>
+				</g>
+			);
+		})}
+	</svg>
+	<figcaption>Lateral-load-resisting schemes compared in the review: bracing adds stiffness, dampers add energy dissipation, and the hybrid combines both.</figcaption>
+</figure>
+
+<style>
+	.diagram {
+		margin: 2rem 0;
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: 16px;
+		padding: 1.5rem 1rem 1rem;
+		box-shadow: var(--shadow);
+	}
+	svg {
+		width: 100%;
+		height: auto;
+	}
+	.frame {
+		fill: none;
+		stroke: #0b1f33;
+		stroke-width: 3;
+	}
+	.brace {
+		fill: none;
+		stroke: #e0712d;
+		stroke-width: 2.4;
+	}
+	.damper {
+		fill: #0b4f8a;
+	}
+	.base {
+		stroke: #0b1f33;
+		stroke-width: 4;
+	}
+	.lbl {
+		font: 600 13px var(--font);
+		fill: #243b53;
+		text-anchor: middle;
+	}
+	figcaption {
+		font-size: 0.86rem;
+		color: var(--muted);
+		margin-top: 0.8rem;
+	}
+</style>
