@@ -1,4 +1,4 @@
-export const SITE_TITLE = 'Manish Deo — Structural Engineer & Researcher';
+export const SITE_TITLE = 'Manish Deo - Structural Engineer';
 export const SITE_DESCRIPTION =
 	'Manish Deo — M.Tech Structural Engineering, NIT Rourkela. Research on FRP strengthening, FRP bridge decks, finite element modelling and seismic resilience. Articles, projects and civil engineering MCQs.';
 
