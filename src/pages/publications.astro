@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const pubs = [
+	{
+		type: 'Journal',
+		status: 'Under review',
+		tone: 'accent',
+		year: '2026',
+		title: 'Performance Prediction of FRP Bridge Deck Under Eccentric Wheel Loading Using a Machine Learning Approach',
+		authors: 'Manish Deo, Riya Karmakar, Bibekananda Mandal',
+		venue: 'Journal of Traffic and Transportation Engineering (English Edition) — BRSHI-2026 special issue',
+		link: '/projects/frp-bridge-deck-ml/',
+	},
+	{
+		type: 'Conference',
+		status: 'Abstract accepted',
+		tone: 'blue',
+		year: '2026',
+		title: 'Performance Evaluation of FRP Bridge Deck under Eccentric Wheel Loading using a Progressive Damage Model',
+		authors: 'Manish Deo, Riya Karmakar, Bibekananda Mandal',
+		venue: 'BRSHI-2026',
+		link: '/projects/frp-bridge-deck-ml/',
+	},
+	{
+		type: 'Conference',
+		status: 'Presented',
+		tone: 'green',
+		year: '2026',
+		title: 'Hybrid Seismic Control Systems for Resilient Multistorey Buildings: A Review of Bracing Systems and Energy Dissipation Devices',
+		authors: 'Manish Deo, Bibekananda Mandal',
+		venue: 'International Conference on Sustainable Urban Development (ICSUD 2026), NIT Rourkela',
+		link: '/projects/hybrid-seismic-control/',
+	},
+	{
+		type: 'Conference',
+		status: 'Submitted',
+		tone: 'blue',
+		year: '2023',
+		title: 'Innovative Applications of UPVC Confinement in Concrete: A State-of-the-Art Review',
+		authors: 'Manish Deo, Kshiteej Chouragade, Rachit Yadav, Ayan Sheikh, Hasim Ali Khan',
+		venue: '3rd International Conference on Materials Science and Engineering (ICMME-2023)',
+		link: '/projects/upvc-confined-concrete/',
+	},
+];
+---
+
+<Layout title="Publications" description="Journal and conference publications by Manish Deo on FRP bridge decks, machine learning, seismic control systems and UPVC-confined concrete.">
+	<section class="section-sm">
+		<div class="container">
+			<div class="section-head" data-reveal>
+				<span class="eyebrow">Publications</span>
+				<h1>Papers & presentations</h1>
+				<p class="lead">Journal and conference work from my M.Tech and B.Tech research.</p>
+			</div>
+			<ol class="list">
+				{pubs.map((p, i) => (
+					<li data-reveal style={`--d:${i * 0.06}s`}>
+						<div class="year">{p.year}</div>
+						<div class="body">
+							<div class="chips">
+								<span class="chip">{p.type}</span>
+								<span class:list={['chip', { accent: p.tone === 'accent', green: p.tone === 'green' }]}>{p.status}</span>
+							</div>
+							<h3>{p.title}</h3>
+							<p class="authors" set:html={p.authors.replace('Manish Deo', '<strong>Manish Deo</strong>')}></p>
+							<p class="venue">{p.venue}</p>
+							<a href={p.link} class="lnk">Project summary →</a>
+						</div>
+					</li>
+				))}
+			</ol>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		max-width: 900px;
+	}
+	.list li {
+		display: grid;
+		grid-template-columns: 90px 1fr;
+		gap: 1.5rem;
+		padding: 1.8rem 0;
+		border-top: 1px solid var(--line);
+	}
+	.year {
+		font-family: var(--display);
+		font-size: 1.5rem;
+		color: var(--accent);
+		font-weight: 600;
+	}
+	h3 {
+		margin: 0.8rem 0 0.4rem;
+		font-size: 1.25rem;
+		line-height: 1.35;
+	}
+	.authors {
+		margin: 0 0 0.2rem;
+		font-size: 0.95rem;
+	}
+	.venue {
+		color: var(--muted);
+		font-style: italic;
+		font-size: 0.93rem;
+		margin-bottom: 0.6rem;
+	}
+	.lnk {
+		font-weight: 600;
+		font-size: 0.9rem;
+		text-decoration: none;
+	}
+	@media (max-width: 600px) {
+		.list li {
+			grid-template-columns: 1fr;
+			gap: 0.3rem;
+		}
+	}
+</style>

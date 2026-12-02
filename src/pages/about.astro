@@ -1,58 +1,328 @@
 ---
-import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
-import Layout from '../layouts/BlogPost.astro';
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import portrait from '../assets/me/portrait.jpg';
+import g1 from '../assets/gallery/graduation.jpg';
+import g2 from '../assets/gallery/peer-teacher-award.jpg';
+import g3 from '../assets/gallery/outstanding-award.jpg';
+import g4 from '../assets/gallery/nss-certificate.jpg';
+const gallery = [
+	{ src: g1, cap: 'Receiving my B.Tech degree and medal — 11th Graduation Ceremony, G.H. Raisoni College of Engineering (Feb 2025).', big: true },
+	{ src: g2, cap: 'Student Peer Teacher Award, GHRCE (Oct 2023).' },
+	{ src: g3, cap: 'Outstanding Award Certificate for academic performance, GHRCE.' },
+	{ src: g4, cap: 'National Service Scheme certificate and medal, GHRCE.' },
+];
+import { PROFILE } from '../consts';
+
+const education = [
+	{ y: 'Aug 2025 — present', t: 'M.Tech, Structural Engineering', o: 'National Institute of Technology Rourkela', d: 'CGPA 9.5 (up to 2nd semester) · ICCR full scholarship · thesis on hybrid GFRP strengthening of RC beams.' },
+	{ y: '2020 — 2024', t: 'B.Tech, Civil Engineering', o: 'G.H. Raisoni College of Engineering, Nagpur', d: 'CGPA 9.62 · Gold Medalist, Civil Engineering Department · COMPEX full scholarship.' },
+];
+const experience = [
+	{ y: 'Nov 2024 — Jul 2025', t: 'Project Engineer', o: 'Multitech Construction and Suppliers Co. Pvt. Ltd. · Kathmandu, Nepal', d: 'Executed the structural works of a G+2 RCC office building (≈ NPR 45 million) — reinforcement checks against drawings and BBS, concreting and quality control, quantity take-offs, DPRs, measurements and running bills with the consultant.' },
+	{ y: 'Jan 2024 — Jun 2024', t: 'Trainee Engineer (Intern)', o: 'Laxmi Civil Engineering Services Pvt. Ltd. · Madhya Pradesh, India', d: 'Assisted in the execution of underground drainage and sewage infrastructure, including trunk line construction, site measurements and billing documentation.' },
+];
+const skills = [
+	{ h: 'Analysis & FEA', s: ['ABAQUS/CAE (CDP, CZM, UMAT)', 'STAAD.Pro', 'ETABS', 'AutoCAD'] },
+	{ h: 'Computation', s: ['Python', 'MATLAB', 'scikit-learn / XGBoost', 'SHAP'] },
+	{ h: 'Design & codes', s: ['RCC design (IS 456)', 'Seismic (IS 1893, IS 13920)', 'Composite structures', 'Structural dynamics'] },
+	{ h: 'Experimental', s: ['Full-scale beam testing', 'Digital image correlation', 'Concrete mix design', 'FRP application'] },
+	{ h: 'Site & management', s: ['Site supervision', 'Quality control', 'BOQ & estimation', 'DPR & running bills'] },
+];
+const awards = [
+	['ICCR Scholarship', 'Full scholarship for the entire M.Tech programme.'],
+	['Gold Medal', 'Civil Engineering Department, GHRCE Nagpur (CGPA 9.62).'],
+	['COMPEX Scholarship', 'Full scholarship for the entire B.Tech programme.'],
+	['Peer Teacher', 'Delivered 14 lectures on Mechanics of Materials and Environmental Engineering.'],
+	['Runner-up, Best Final Year Project', 'UPVC-confined concrete columns, GHRCE Nagpur.'],
+	['NPTEL — Leadership & Team Effectiveness', 'IIT Roorkee.'],
+	['1st Prize, Shayari · 2nd Prize, Debate', 'Hall competitions, NIT Rourkela (2026).'],
+];
 ---
 
-<Layout
-	title="About Me"
-	description="About Manish Deo — Structural Engineering student and researcher at NIT Rourkela."
-	pubDate={new Date('August 26 2026')}
-	heroImage={AboutHeroImage}
->
-	<div class="about-content">
-		<p>
-			I am <strong>Manish Deo</strong>, an M.Tech student in Structural Engineering at the 
-			<strong> National Institute of Technology Rourkela</strong>, with a strong interest in
-			structural engineering, earthquake engineering, and research.
-		</p>
+<Layout title="About" description="About Manish Deo — M.Tech Structural Engineering at NIT Rourkela, B.Tech gold medalist, former Project Engineer in Kathmandu.">
+	<section class="section-sm">
+		<div class="container intro">
+			<div>
+				<span class="eyebrow" data-reveal>About me</span>
+				<h1 data-reveal style="--d:.05s">Curious about how structures behave — and how to make them better.</h1>
+				<div class="text" data-reveal style="--d:.1s">
+					<p class="lead">I'm a structural engineering postgraduate at NIT Rourkela with a simple goal: help build infrastructure that is safer, longer-lasting and more resilient.</p>
+					<p>I started on construction sites — checking laps and bar counts before concrete pours on an office building in Kathmandu, one of the most earthquake-prone cities in the region. That experience shaped how I do research: every model and test I run is connected to a real question a site or design engineer would ask.</p>
+					<p>Today I study <strong>FRP strengthening of RC beams</strong> through full-scale tests with digital image correlation, model <strong>composite bridge decks</strong> with progressive-damage finite elements, and use <strong>machine learning</strong> to turn slow simulations into fast, explainable design tools.</p>
+					<p>Outside engineering, I write Shayari, debate, play chess and cricket — and I enjoy teaching, which is why this site also hosts free articles and practice MCQs.</p>
+				</div>
+				<div class="btns" data-reveal style="--d:.15s">
+					<a href={PROFILE.cv} download class="btn btn-primary">Download CV</a>
+					<a href="/contact/" class="btn btn-ghost">Contact me</a>
+				</div>
+			</div>
+			<div class="pic" data-reveal style="--d:.1s">
+				<Image src={portrait} alt="Manish Deo" widths={[360, 560]} sizes="(max-width: 900px) 70vw, 380px" />
+			</div>
+		</div>
+	</section>
 
-		<p>
-			My academic interests are focused on the behaviour, analysis, and strengthening of
-			structural systems, particularly reinforced concrete structures. I am currently
-			exploring research related to <strong>FRP-strengthened reinforced concrete members</strong>
-			and their behaviour under structural loading.
-		</p>
+	<section class="section-sm">
+		<div class="container two">
+			<div>
+				<h2 data-reveal>Education</h2>
+				<ol class="tl">
+					{education.map((e) => (
+						<li data-reveal><span class="yr">{e.y}</span><h3>{e.t}</h3><span class="org">{e.o}</span><p>{e.d}</p></li>
+					))}
+				</ol>
+			</div>
+			<div>
+				<h2 data-reveal>Experience</h2>
+				<ol class="tl">
+					{experience.map((e) => (
+						<li data-reveal><span class="yr">{e.y}</span><h3>{e.t}</h3><span class="org">{e.o}</span><p>{e.d}</p></li>
+					))}
+				</ol>
+			</div>
+		</div>
+	</section>
 
-		<p>
-			Alongside my academic work, I am interested in computational modelling and numerical
-			analysis of structures. I am particularly interested in using finite element methods
-			to understand structural behaviour and to complement experimental research.
-		</p>
+	<section class="section-sm">
+		<div class="container">
+			<h2 data-reveal>Skills</h2>
+			<div class="skills">
+				{skills.map((g, i) => (
+					<div class="skill card" data-reveal style={`--d:${i * 0.06}s`}>
+						<h3>{g.h}</h3>
+						<ul>{g.s.map((s) => <li>{s}</li>)}</ul>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
 
-		<p>
-			My current research work involves experimental investigation of strengthened
-			reinforced concrete members, with an emphasis on understanding their structural
-			response and the effectiveness of strengthening techniques.
-		</p>
+	<section class="section-sm">
+		<div class="container">
+			<h2 data-reveal>Moments</h2>
+			<div class="gallery">
+				{gallery.map((g, i) => (
+					<figure class:list={['shot', { big: g.big }]} data-reveal style={`--d:${i * 0.06}s`}>
+						<Image src={g.src} alt={g.cap} widths={[480, 900, 1400]} sizes="(max-width: 860px) 100vw, 50vw" loading="lazy" />
+						<figcaption>{g.cap}</figcaption>
+					</figure>
+				))}
+			</div>
+		</div>
+	</section>
 
-		<p>
-			I believe that good structural engineering combines sound theoretical understanding,
-			experimental evidence, and practical engineering judgement. My long-term goal is to
-			contribute to research in structural and earthquake engineering and develop solutions
-			that can improve the safety, resilience, and performance of structures.
-		</p>
-
-		<p>
-			This website serves as my academic and professional portfolio, where I share my
-			research interests, projects, technical work, and selected academic resources.
-		</p>
-	</div>
-
-	<style>
-		.about-content p {
-			text-align: justify;
-			text-justify: inter-word;
-			margin-bottom: 1.8rem;
-		}
-	</style>
+	<section class="section-sm">
+		<div class="container">
+			<h2 data-reveal>Awards & achievements</h2>
+			<div class="awards">
+				{awards.map(([t, d], i) => (
+					<div class="award" data-reveal style={`--d:${(i % 3) * 0.06}s`}>
+						<span class="star" aria-hidden="true">✦</span>
+						<div><strong>{t}</strong><p>{d}</p></div>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
 </Layout>
+
+<style>
+	.intro {
+		display: grid;
+		grid-template-columns: 1.3fr 0.7fr;
+		gap: 4rem;
+		align-items: start;
+	}
+	h1 {
+		font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+	}
+	.text p:not(.lead) {
+		max-width: 64ch;
+	}
+	.btns {
+		display: flex;
+		gap: 0.7rem;
+		margin-top: 1.5rem;
+	}
+	.pic {
+		border-radius: 28px;
+		overflow: hidden;
+		background: linear-gradient(160deg, #eaf2fa, #fdf0e7);
+		box-shadow: var(--shadow-lg);
+		position: sticky;
+		top: 100px;
+	}
+	.pic :global(img) {
+		mix-blend-mode: multiply;
+		width: 100%;
+	}
+	.two {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 4rem;
+	}
+	.tl {
+		list-style: none;
+		margin: 1.5rem 0 0;
+		padding: 0 0 0 2rem;
+		border-left: 2px solid var(--line);
+	}
+	.tl li {
+		position: relative;
+		padding-bottom: 2.2rem;
+	}
+	.tl li::before {
+		content: '';
+		position: absolute;
+		left: calc(-2rem - 7px);
+		top: 0.35rem;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: var(--bg);
+		border: 2px solid var(--accent);
+	}
+	.yr {
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		color: var(--accent);
+		text-transform: uppercase;
+	}
+	.tl h3 {
+		margin: 0.3rem 0 0.15rem;
+	}
+	.org {
+		display: block;
+		font-size: 0.92rem;
+		color: var(--ink);
+		font-weight: 500;
+		margin-bottom: 0.5rem;
+	}
+	.tl p {
+		color: var(--muted);
+		font-size: 0.95rem;
+		margin: 0;
+	}
+	.skills {
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
+		gap: 1rem;
+		margin-top: 1.5rem;
+	}
+	.skill {
+		padding: 1.4rem;
+	}
+	.skill h3 {
+		font-size: 1rem;
+		color: var(--accent);
+	}
+	.skill ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		font-size: 0.92rem;
+	}
+	.skill li {
+		padding: 0.35rem 0;
+		border-bottom: 1px dashed var(--line);
+	}
+	.skill li:last-child {
+		border: 0;
+	}
+	.awards {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1rem;
+		margin-top: 1.5rem;
+	}
+	.award {
+		display: flex;
+		gap: 0.9rem;
+		padding: 1.3rem 1.4rem;
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: 18px;
+		transition: border-color 0.3s ease, transform 0.3s ease;
+	}
+	.award:hover {
+		border-color: var(--accent);
+		transform: translateY(-3px);
+	}
+	.star {
+		color: var(--accent);
+		font-size: 1.1rem;
+		line-height: 1.5;
+	}
+	.award p {
+		margin: 0.2rem 0 0;
+		font-size: 0.9rem;
+		color: var(--muted);
+		line-height: 1.5;
+	}
+	.gallery {
+		display: grid;
+		grid-template-columns: 1.4fr 1fr;
+		grid-template-rows: auto auto;
+		gap: 1rem;
+		margin-top: 1.5rem;
+	}
+	.shot {
+		position: relative;
+		margin: 0;
+		border-radius: 20px;
+		overflow: hidden;
+		background: #ddd;
+	}
+	.shot.big {
+		grid-row: span 3;
+	}
+	.shot :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+	.shot:hover :global(img) {
+		transform: scale(1.05);
+	}
+	.shot figcaption {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		padding: 2.2rem 1rem 0.8rem;
+		font-size: 0.85rem;
+		line-height: 1.4;
+		color: #fff;
+		background: linear-gradient(transparent, rgba(11, 31, 51, 0.85));
+	}
+	@media (max-width: 1000px) {
+		.skills {
+			grid-template-columns: repeat(2, 1fr);
+		}
+		.awards {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+	@media (max-width: 860px) {
+		.intro,
+		.two {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+		.pic {
+			position: static;
+			order: -1;
+			width: min(280px, 75%);
+		}
+		.awards,
+		.gallery {
+			grid-template-columns: 1fr;
+		}
+		.shot.big {
+			grid-row: auto;
+		}
+	}
+</style>
