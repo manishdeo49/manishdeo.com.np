@@ -12,7 +12,7 @@ interface Props {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const { title, description, image = Avatar } = Astro.props;
-const fullTitle = title === SITE_TITLE ? title : `${title} | Manish Deo`;
+const fullTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 const person = {
 	'@context': 'https://schema.org',
 	'@type': 'Person',
