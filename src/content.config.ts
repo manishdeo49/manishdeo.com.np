@@ -3,18 +3,38 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const blog = defineCollection({
-	// Load Markdown and MDX files in the `src/content/blog/` directory.
 	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
-	// Type-check frontmatter using a schema
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
 			description: z.string(),
-			// Transform string to Date object
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+			tags: z.array(z.string()).default([]),
 		}),
 });
 
-export const collections = { blog };
+const research = defineCollection({
+	loader: glob({ base: './src/content/research', pattern: '**/*.{md,mdx}' }),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string(),
+			short: z.string(),
+			summary: z.string(),
+			category: z.string(),
+			status: z.string(),
+			statusTone: z.enum(['blue', 'accent', 'green']).default('blue'),
+			period: z.string(),
+			venue: z.string().optional(),
+			role: z.string().optional(),
+			order: z.number(),
+			featured: z.boolean().default(false),
+			cover: z.optional(image()),
+			coverKind: z.enum(['photo', 'figure']).default('figure'),
+			tools: z.array(z.string()).default([]),
+			highlights: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+		}),
+});
+
+export const collections = { blog, research };
