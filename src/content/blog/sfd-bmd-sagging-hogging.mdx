@@ -1,0 +1,57 @@
+---
+title: 'SFD & BMD Made Simple: Sagging, Hogging and the Rules That Never Change'
+description: 'How to draw shear force and bending moment diagrams quickly — the five rules, the standard cases every exam and interview asks, and how the BMD tells you the deflected shape.'
+pubDate: 2026-12-03
+tags: ['Structural analysis', 'Basics']
+heroImage: ../../assets/blog/s6.png
+---
+import Figure from '../../components/Figure.astro';
+import s1 from '../../assets/blog/s1.png';
+import s5 from '../../assets/blog/s5.png';
+import s6 from '../../assets/blog/s6.png';
+import s7 from '../../assets/blog/s7.png';
+import b3 from '../../assets/blog/b3.png';
+import b5 from '../../assets/blog/b5.png';
+
+Shear force and bending moment diagrams are the first thing a structural engineer draws — and the first thing an interviewer asks. The good news: once you know a handful of rules, every diagram follows automatically.
+
+## Sagging and hogging
+
+- **Sagging (+)** — the beam bends like a smile (∪). Tension at the **bottom**. Typical at mid-span of a simply supported beam.
+- **Hogging (−)** — the beam bends like a frown (∩). Tension at the **top**. Typical over interior supports and along a cantilever.
+
+That is why **bottom bars** carry mid-span moments and **top bars** go over supports and into cantilevers.
+
+## The five rules
+
+1. **Find the reactions first** (ΣV = 0, ΣM = 0), then move from left to right.
+2. **No load** on a segment → SF constant, BM **linear**.
+3. **UDL** → SF linear (slope = −w), BM **parabolic**.
+4. **Point load** → a sudden **jump in the SFD**; a kink in the BMD. An **applied couple** → a jump in the BMD only.
+5. **BM is maximum where SF = 0**, and the change in BM between two points equals the **area of the SFD**.
+
+Mathematically: dV/dx = −w and dM/dx = V.
+
+## Standard cases
+
+<Figure src={s5} alt="SFD and BMD of a simply supported beam with UDL" caption="Simply supported beam, UDL: SF goes from +wL/2 to −wL/2; BM is a parabola with maximum wL²/8 at mid-span — exactly where SF = 0." />
+
+<Figure src={s1} alt="SFD and BMD of a cantilever with an end point load" caption="Cantilever, point load at the free end: constant SF, linear BM reaching −PL (hogging) at the fixed end." />
+
+<Figure src={s7} alt="SFD and BMD of a fixed beam with UDL" caption="Fixed beam, UDL: −wL²/12 at the supports, +wL²/24 at mid-span, with points of contraflexure at 0.211L from each end." />
+
+## A worked example — overhanging beam
+
+A 6 m span with a 2 m overhang carries 10 kN/m over the full length. Taking moments about A gives R<sub>B</sub> = 53.3 kN and R<sub>A</sub> = 26.7 kN.
+
+<Figure src={s6} alt="SFD and BMD of an overhanging beam" caption="Maximum sagging moment 35.6 kNm where SF = 0 (2.67 m from A), hogging moment −20 kNm over support B, and a point of contraflexure at 5.33 m." />
+
+## The BMD tells you the deflected shape
+
+Where the BMD is **positive**, the elastic curve is concave up; where it is **negative**, concave down. The curvature flips at the **point of contraflexure** (red dots below).
+
+<Figure src={b3} alt="Deflected shape of a fixed beam" caption="Fixed beam: hogging near the supports, sagging in the middle — two points of contraflexure." />
+
+<Figure src={b5} alt="Deflected shape of a two-span continuous beam" caption="Two-span continuous beam: hogging over the middle support, sagging in each span." />
+
+> **Interview tip:** whenever you are asked for a deflected shape, sketch the BMD first. The sign of the BMD gives the curvature, and the supports fix the end conditions — the shape then draws itself.
