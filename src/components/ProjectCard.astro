@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	p: CollectionEntry<'research'>;
+	large?: boolean;
+	delay?: number;
+}
+const { p, large = false, delay = 0 } = Astro.props;
+const d = p.data;
+---
+
+<a href={`/projects/${p.id}/`} class:list={['pcard', { large }]} data-reveal style={`--d:${delay}s`}>
+	<div class:list={['media', d.coverKind]}>
+		{d.cover ? (
+			<Image src={d.cover} alt="" widths={[480, 900]} sizes="(max-width: 800px) 100vw, 560px" loading="lazy" />
+		) : (
+			<svg viewBox="0 0 400 220" aria-hidden="true" class="pattern">
+				<g fill="none" stroke="#0b3d6b" stroke-width="2" opacity="0.55">
+					<path d="M60 190V50h280v140M60 50l70 70 70-70 70 70 70-70M60 120h280M130 120v70M200 120v70M270 120v70" />
+				</g>
+				<path d="M40 190h320" stroke="#e0712d" stroke-width="3" />
+			</svg>
+		)}
+	</div>
+	<div class="body">
+		<div class="meta">
+			<span class:list={['chip', { accent: d.statusTone === 'accent', green: d.statusTone === 'green' }]}>{d.status}</span>
+			<span class="period">{d.period}</span>
+		</div>
+		<h3>{d.short}</h3>
+		<p>{d.summary}</p>
+		<span class="more">Read the project <span aria-hidden="true">→</span></span>
+	</div>
+</a>
+
+<style>
+	.pcard {
+		display: flex;
+		flex-direction: column;
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: 22px;
+		overflow: hidden;
+		text-decoration: none;
+		color: inherit;
+		box-shadow: var(--shadow);
+		transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease, border-color 0.3s ease;
+	}
+	.pcard:hover {
+		transform: translateY(-6px);
+		box-shadow: var(--shadow-lg);
+		border-color: #cfd6de;
+		color: inherit;
+	}
+	.media {
+		aspect-ratio: 16 / 9;
+		background: linear-gradient(135deg, #eef3f8, #f7f3ee);
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+	}
+	.media :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		padding: 1.2rem;
+		transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+	.media.photo :global(img) {
+		object-fit: cover;
+		padding: 0;
+	}
+	.pcard:hover .media :global(img) {
+		transform: scale(1.04);
+	}
+	.pattern {
+		width: 70%;
+	}
+	.body {
+		padding: 1.5rem 1.6rem 1.7rem;
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+	}
+	.meta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.6rem;
+		margin-bottom: 0.9rem;
+	}
+	.period {
+		font-size: 0.82rem;
+		color: var(--muted);
+	}
+	h3 {
+		font-size: 1.3rem;
+		margin-bottom: 0.5rem;
+	}
+	.large h3 {
+		font-size: 1.55rem;
+	}
+	p {
+		color: var(--muted);
+		font-size: 0.97rem;
+		flex: 1;
+	}
+	.more {
+		font-weight: 600;
+		font-size: 0.92rem;
+		color: var(--ink);
+	}
+	.more span {
+		display: inline-block;
+		transition: transform 0.3s ease;
+	}
+	.pcard:hover .more {
+		color: var(--accent);
+	}
+	.pcard:hover .more span {
+		transform: translateX(5px);
+	}
+</style>

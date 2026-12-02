@@ -1,0 +1,65 @@
+---
+// Original schematic of UPVC-tube confined concrete sections.
+---
+
+<figure class="diagram" data-reveal>
+	<svg viewBox="0 0 640 260" role="img" aria-label="Cross-sections of plain concrete in a UPVC tube and reinforced concrete in a UPVC tube">
+		<defs>
+			<pattern id="agg" width="18" height="18" patternUnits="userSpaceOnUse">
+				<circle cx="4" cy="5" r="1.6" fill="#9aa5b1"></circle>
+				<circle cx="13" cy="12" r="1.2" fill="#9aa5b1"></circle>
+				<path d="M9 3l3 2-2 2z" fill="#b8c2cc"></path>
+			</pattern>
+		</defs>
+		<g transform="translate(160 120)">
+			<circle r="92" fill="#e0712d" opacity="0.9"></circle>
+			<circle r="82" fill="#eef1f5"></circle>
+			<circle r="82" fill="url(#agg)"></circle>
+			<text y="135" class="lbl">UPVC tube + plain concrete</text>
+		</g>
+		<g transform="translate(470 120)">
+			<circle r="92" fill="#e0712d" opacity="0.9"></circle>
+			<circle r="82" fill="#eef1f5"></circle>
+			<circle r="82" fill="url(#agg)"></circle>
+			<circle r="62" fill="none" stroke="#0b1f33" stroke-width="3"></circle>
+			{[0, 60, 120, 180, 240, 300].map((a) => (
+				<circle cx={62 * Math.cos((a * Math.PI) / 180)} cy={62 * Math.sin((a * Math.PI) / 180)} r="7" fill="#0b3d6b"></circle>
+			))}
+			<text y="135" class="lbl">UPVC tube + RC (bars and ties)</text>
+		</g>
+		<g class="note">
+			<path d="M252 40 L232 52" stroke="#e0712d" stroke-width="1.5"></path>
+			<text x="256" y="38">UPVC tube = permanent formwork + confinement</text>
+		</g>
+	</svg>
+	<figcaption>The tube confines the concrete core laterally, raising its strength and ductility, and protects it from the environment.</figcaption>
+</figure>
+
+<style>
+	.diagram {
+		margin: 2rem 0;
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: 16px;
+		padding: 1.2rem;
+		box-shadow: var(--shadow);
+	}
+	svg {
+		width: 100%;
+		height: auto;
+	}
+	.lbl {
+		font: 600 14px var(--font);
+		fill: #243b53;
+		text-anchor: middle;
+	}
+	.note text {
+		font: 500 13px var(--font);
+		fill: #b4521a;
+	}
+	figcaption {
+		font-size: 0.86rem;
+		color: var(--muted);
+		margin-top: 0.6rem;
+	}
+</style>

@@ -1,0 +1,79 @@
+<div class="cursor-ring" aria-hidden="true" data-ring></div>
+<div class="cursor-dot" aria-hidden="true" data-dot></div>
+
+<script>
+	const fine = window.matchMedia('(pointer: fine)').matches;
+	const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const ring = document.querySelector<HTMLElement>('[data-ring]');
+	const dot = document.querySelector<HTMLElement>('[data-dot]');
+	if (fine && !calm && ring && dot) {
+		document.documentElement.classList.add('has-cursor');
+		let x = -100, y = -100, rx = -100, ry = -100;
+		window.addEventListener('mousemove', (e) => {
+			x = e.clientX;
+			y = e.clientY;
+			dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+			document.documentElement.classList.add('cursor-on');
+		}, { passive: true });
+		document.addEventListener('mouseleave', () => document.documentElement.classList.remove('cursor-on'));
+		const tick = () => {
+			rx += (x - rx) * 0.16;
+			ry += (y - ry) * 0.16;
+			ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+			requestAnimationFrame(tick);
+		};
+		tick();
+		const hoverSel = 'a, button, [role="button"], input, label, select, textarea, .hover-target';
+		document.addEventListener('mouseover', (e) => {
+			const t = e.target as Element;
+			ring.classList.toggle('hover', !!t.closest?.(hoverSel));
+		});
+		window.addEventListener('mousedown', () => ring.classList.add('down'));
+		window.addEventListener('mouseup', () => ring.classList.remove('down'));
+	}
+</script>
+
+<style is:global>
+	.cursor-ring,
+	.cursor-dot {
+		position: fixed;
+		top: 0;
+		left: 0;
+		pointer-events: none;
+		z-index: 9999;
+		opacity: 0;
+		transition: opacity 0.3s ease;
+	}
+	.cursor-on .cursor-ring,
+	.cursor-on .cursor-dot {
+		opacity: 1;
+	}
+	.cursor-dot {
+		width: 6px;
+		height: 6px;
+		margin: -3px 0 0 -3px;
+		border-radius: 50%;
+		background: var(--accent);
+	}
+	.cursor-ring {
+		width: 36px;
+		height: 36px;
+		margin: -18px 0 0 -18px;
+	}
+	.cursor-ring::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		border: 1.5px solid rgba(11, 31, 51, 0.45);
+		transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.35s ease, border-color 0.35s ease;
+	}
+	.cursor-ring.hover::before {
+		transform: scale(1.65);
+		background: rgba(224, 113, 45, 0.1);
+		border-color: rgba(224, 113, 45, 0.8);
+	}
+	.cursor-ring.down::before {
+		transform: scale(0.8);
+	}
+</style>

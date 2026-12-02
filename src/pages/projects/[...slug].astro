@@ -1,0 +1,204 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+	const items = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+	return items.map((p, i) => ({
+		params: { slug: p.id },
+		props: { p, next: items[(i + 1) % items.length] },
+	}));
+}
+type Props = { p: CollectionEntry<'research'>; next: CollectionEntry<'research'> };
+const { p, next } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+---
+
+<Layout title={d.short} description={d.summary} image={d.cover}>
+	<article>
+		<header class="hero">
+			<div class="container">
+				<a href="/projects/" class="back">← All research</a>
+				<div class="chips" data-reveal>
+					<span class:list={['chip', { accent: d.statusTone === 'accent', green: d.statusTone === 'green' }]}>{d.status}</span>
+					<span class="chip">{d.period}</span>
+				</div>
+				<h1 data-reveal style="--d:.05s">{d.title}</h1>
+				<p class="lead" data-reveal style="--d:.1s">{d.summary}</p>
+				<dl class="facts" data-reveal style="--d:.15s">
+					{d.venue && <div><dt>Venue</dt><dd>{d.venue}</dd></div>}
+					{d.role && <div><dt>My role</dt><dd>{d.role}</dd></div>}
+					<div><dt>Area</dt><dd>{d.category}</dd></div>
+				</dl>
+			</div>
+		</header>
+
+		{d.highlights.length > 0 && (
+			<section class="container">
+				<div class="stats">
+					{d.highlights.map((h, i) => (
+						<div class="stat" data-reveal style={`--d:${i * 0.07}s`}>
+							<strong>{h.value}</strong>
+							<span>{h.label}</span>
+						</div>
+					))}
+				</div>
+			</section>
+		)}
+
+		<div class="container layout">
+			<div class="prose">
+				<Content />
+			</div>
+			<aside>
+				<div class="side card">
+					<h4>Tools & methods</h4>
+					<div class="chips">{d.tools.map((t) => <span class="chip">{t}</span>)}</div>
+				</div>
+			</aside>
+		</div>
+
+		<section class="container nextwrap">
+			<a class="next card" href={`/projects/${next.id}/`}>
+				<span class="eyebrow">Next project</span>
+				<h3>{next.data.short}</h3>
+				<span class="arrow" aria-hidden="true">→</span>
+			</a>
+		</section>
+	</article>
+</Layout>
+
+<style>
+	.hero {
+		padding: 3rem 0 2rem;
+	}
+	.back {
+		display: inline-block;
+		font-size: 0.9rem;
+		color: var(--muted);
+		text-decoration: none;
+		margin-bottom: 1.6rem;
+	}
+	.back:hover {
+		color: var(--accent);
+	}
+	h1 {
+		font-size: clamp(2rem, 4vw, 3.1rem);
+		max-width: 22ch;
+		margin-top: 1rem;
+	}
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.2rem;
+		margin: 2rem 0 0;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--line);
+	}
+	.facts dt {
+		font-size: 0.74rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--muted);
+		font-weight: 600;
+	}
+	.facts dd {
+		margin: 0.25rem 0 0;
+		color: var(--ink);
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
+	.stats {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+		gap: 1rem;
+		margin: 1rem 0 2.5rem;
+	}
+	.stat {
+		background: var(--ink);
+		color: #c9d4df;
+		border-radius: 18px;
+		padding: 1.4rem 1.4rem 1.3rem;
+	}
+	.stat strong {
+		display: block;
+		font-family: var(--display);
+		font-size: 2rem;
+		color: #fff;
+		letter-spacing: -0.02em;
+		line-height: 1.1;
+	}
+	.stat:nth-child(2n) strong {
+		color: #f4a36d;
+	}
+	.stat span {
+		font-size: 0.88rem;
+		line-height: 1.4;
+		display: block;
+		margin-top: 0.35rem;
+	}
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 260px;
+		gap: 4rem;
+		align-items: start;
+	}
+	aside {
+		position: sticky;
+		top: 96px;
+	}
+	.side {
+		padding: 1.4rem;
+	}
+	.side h4 {
+		font-size: 0.8rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		font-family: var(--font);
+		color: var(--muted);
+	}
+	.nextwrap {
+		padding: 4rem 0 3rem;
+	}
+	.next {
+		display: block;
+		position: relative;
+		padding: 2rem 2.2rem;
+		text-decoration: none;
+		transition: transform 0.4s ease, box-shadow 0.4s ease;
+	}
+	.next:hover {
+		transform: translateY(-4px);
+		box-shadow: var(--shadow-lg);
+	}
+	.next h3 {
+		font-size: 1.6rem;
+		margin: 0;
+	}
+	.arrow {
+		position: absolute;
+		right: 2rem;
+		top: 50%;
+		transform: translateY(-50%);
+		font-size: 2rem;
+		color: var(--accent);
+		transition: transform 0.3s ease;
+	}
+	.next:hover .arrow {
+		transform: translate(6px, -50%);
+	}
+	@media (max-width: 900px) {
+		.layout {
+			grid-template-columns: 1fr;
+			gap: 1rem;
+		}
+		aside {
+			position: static;
+		}
+		.facts {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

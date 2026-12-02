@@ -1,114 +1,98 @@
 ---
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import BaseHead from '../../components/BaseHead.astro';
-import Footer from '../../components/Footer.astro';
+import Layout from '../../layouts/Layout.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
-import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 
-const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const upcoming = ['Deflected shapes of beams and frames', 'Design of a singly reinforced beam (IS 456)', 'WSM vs LSM — explained simply', 'Isolated footing design, step by step'];
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			main {
-				width: 960px;
-			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
-				margin: 0;
-				padding: 0;
-			}
-			ul li {
-				width: calc(50% - 1rem);
-			}
-			ul li * {
-				text-decoration: none;
-				transition: 0.2s ease;
-			}
-			ul li:first-child {
-				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
-			ul li:first-child img {
-				width: 100%;
-			}
-			ul li:first-child .title {
-				font-size: 2.369rem;
-			}
-			ul li img {
-				margin-bottom: 0.5rem;
-				border-radius: 12px;
-			}
-			ul li a {
-				display: block;
-			}
-			.title {
-				margin: 0;
-				color: rgb(var(--black));
-				line-height: 1;
-			}
-			.date {
-				margin: 0;
-				color: rgb(var(--gray));
-			}
-			ul li a:hover h4,
-			ul li a:hover .date {
-				color: rgb(var(--accent));
-			}
-			ul a:hover img {
-				box-shadow: var(--box-shadow);
-			}
-			@media (max-width: 720px) {
-				ul {
-					gap: 0.5em;
-				}
-				ul li {
-					width: 100%;
-					text-align: center;
-				}
-				ul li:first-child {
-					margin-bottom: 0;
-				}
-				ul li:first-child .title {
-					font-size: 1.563em;
-				}
-			}
-		</style>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<section>
-				<ul>
-					{
-						posts.map((post) => (
-							<li>
-								<a href={`/blog/${post.id}/`}>
-									{post.data.heroImage && (
-										<Image width={720} height={360} src={post.data.heroImage} alt="" />
-									)}
-									<h4 class="title">{post.data.title}</h4>
-									<p class="date">
-										<FormattedDate date={post.data.pubDate} />
-									</p>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</section>
-		</main>
-		<Footer />
-	</body>
-</html>
+<Layout title="Articles" description="Clear, practical articles on structural engineering — SFD and BMD, deflected shapes, IS code design and more, by Manish Deo.">
+	<section class="section-sm">
+		<div class="container">
+			<div class="section-head" data-reveal>
+				<span class="eyebrow">Articles</span>
+				<h1>Structural engineering, explained clearly.</h1>
+				<p class="lead">Short, practical write-ups for students and young engineers — the concepts interviewers and exams love to ask.</p>
+			</div>
+
+			<div class="posts">
+				{posts.map((p, i) => (
+					<a href={`/blog/${p.id}/`} class="post card" data-reveal style={`--d:${i * 0.06}s`}>
+						<div class="chips">{p.data.tags.map((t) => <span class="chip">{t}</span>)}</div>
+						<h2>{p.data.title}</h2>
+						<p>{p.data.description}</p>
+						<span class="date"><FormattedDate date={p.data.pubDate} /> · Read →</span>
+					</a>
+				))}
+			</div>
+
+			<div class="soon" data-reveal>
+				<h3>Coming next</h3>
+				<ul>{upcoming.map((u) => <li>{u}</li>)}</ul>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.posts {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.4rem;
+	}
+	.post {
+		display: block;
+		padding: 2rem;
+		text-decoration: none;
+		color: inherit;
+		transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+	}
+	.post:hover {
+		transform: translateY(-5px);
+		box-shadow: var(--shadow-lg);
+		border-color: var(--accent);
+		color: inherit;
+	}
+	.post h2 {
+		font-size: 1.45rem;
+		margin: 1rem 0 0.5rem;
+	}
+	.post p {
+		color: var(--muted);
+	}
+	.date {
+		font-size: 0.88rem;
+		font-weight: 600;
+		color: var(--accent);
+	}
+	.soon {
+		margin-top: 3rem;
+		padding: 1.8rem 2rem;
+		border: 1px dashed #c9d2dc;
+		border-radius: 20px;
+	}
+	.soon h3 {
+		font-size: 1rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--muted);
+		font-family: var(--font);
+	}
+	.soon ul {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 0.4rem 2rem;
+		margin: 0;
+		padding-left: 1.1rem;
+	}
+	.soon li::marker {
+		color: var(--accent);
+	}
+	@media (max-width: 760px) {
+		.posts,
+		.soon ul {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
