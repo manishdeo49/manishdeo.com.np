@@ -1,0 +1,78 @@
+---
+title: Experimental and Numerical Investigation of RC Beams Strengthened with Hybrid Side-NSM and Side-EB GFRP
+short: Hybrid Side-NSM + Side-EB GFRP Beams
+summary: Six full-scale RC beams tested in four-point bending with digital image correlation, plus 3D nonlinear FE models — strengthening beams from the side faces when the soffit cannot be reached.
+category: FRP strengthening · Experimental · FEM · DIC
+status: M.Tech thesis — ongoing
+statusTone: blue
+period: 2026 – present
+venue: M.Tech Research Project, NIT Rourkela · Supervisor Dr. Bibekananda Mandal
+role: Experimental programme, DIC, ABAQUS modelling
+order: 2
+featured: true
+cover: ../../assets/research/gfrp/test-setup.jpg
+coverKind: photo
+tools: [ABAQUS/CAE, Concrete Damaged Plasticity, Cohesive zone model, 2D-DIC (Ncorr), MATLAB]
+highlights:
+  - { value: '6', label: 'full-scale RC beams tested' }
+  - { value: '39.6%', label: 'higher stiffness (hybrid vs control)' }
+  - { value: '~320 kN', label: 'no visible crack in hybrid beams' }
+  - { value: '8.1%', label: 'FE error on published tests' }
+---
+import Figure from '../../components/Figure.astro';
+import schemes from '../../assets/research/gfrp/schemes.png';
+import sections from '../../assets/research/gfrp/cross-sections.png';
+import elevation from '../../assets/research/gfrp/elevation.png';
+import casting from '../../assets/research/gfrp/casting.png';
+import setup from '../../assets/research/gfrp/test-setup.jpg';
+import dic from '../../assets/research/gfrp/dic-strain.jpg';
+import hyb from '../../assets/research/gfrp/hybrid-load.png';
+import fe from '../../assets/research/gfrp/fe-load.png';
+import damage from '../../assets/research/gfrp/fe-damage.jpg';
+import failure from '../../assets/research/gfrp/failure.png';
+
+## The problem
+
+Many RC beams in buildings and bridges need flexural strengthening, but their **soffit cannot be reached** — services, slabs or girders are in the way. Glass-FRP can instead go on the **side faces**: as externally bonded sheets (Side-EB) or as bars in grooves near the side surface (side near-surface mounted, SNSM). This study examines a **hybrid** of the two, with the sheet covering the groove.
+
+<Figure src={schemes} alt="Schematic cross-sections of EB, NSM, Side-EB and SNSM strengthening" caption="FRP strengthening configurations: (a) EB, (b) NSM, (c) Side-EB, (d) SNSM." />
+
+## Test programme
+
+Six beams (150 × 250 × 1200 mm, M30 concrete) were cast: a control beam, two Side-EB beams (sheet height 100 and 125 mm), one SNSM beam with 10 mm GFRP bars, and two hybrid beams.
+
+<Figure src={sections} alt="Cross-sections of the six test beams" caption="Test beam cross-sections: control, Side-EB, SNSM and hybrid." />
+
+<Figure src={elevation} alt="Beam elevation with loading points and DIC region" caption="Four-point bending arrangement — clear span 1000 mm, 400 mm DIC region over the constant-moment zone." />
+
+Clean 20 × 20 mm grooves were **pre-formed during casting** with taped wooden strips, avoiding saw cutting.
+
+<Figure src={casting} alt="Casting of beams with pre-formed grooves" caption="Cutting bars, steel cages, wooden groove formers, compaction and finished beams with pre-formed grooves." />
+
+<Figure src={setup} alt="Laboratory test setup with loading frame, dial gauges and DIC cameras" caption="Test setup: loading frame, hydraulic jack, dial gauges and cameras for 2D digital image correlation." />
+
+## Results
+
+- **Side-EB (100 mm)** carried about **34–38% more load** than the control beam after yielding; its sheet ruptured at the main crack — the sheet was used up to its tensile strength.
+- The **hybrid beams were the stiffest**: about **28% lower deflection** at 140 kN and **25.5–39.6% higher secant stiffness** at 100 kN than the control beam, with **no visible crack up to ~320 kN** in the first loading.
+- The SNSM bar **distributed cracking** (8–9 cracks vs 4 in the control beam) without groove separation.
+
+<Figure src={hyb} alt="Load versus mid-span deflection of SNSM and hybrid beams" caption="Initial-range load–deflection response of SNSM, HYB-100 and HYB-125." />
+
+<Figure src={dic} alt="DIC horizontal strain maps of beams" caption="DIC strain (εxx) fields over the constant-moment zone — crack formation and growth captured frame by frame." wide />
+
+<Figure src={failure} alt="Failure of hybrid strengthened beam" caption="Typical hybrid failure: sheet debonding, cracked groove filler and exposed GFRP bar." />
+
+## Finite element modelling
+
+A 3D nonlinear ABAQUS model with **concrete damaged plasticity** and a **cohesive (traction–separation) interface** for the sheet was validated against published tests within **8.1%**. It reproduced the test ranking — HYB-125 &gt; HYB-100 &gt; SNSM &gt; SEB ≈ CB — with the hybrid models carrying **51–56% more load** than the control at 10 mm deflection.
+
+<Figure src={fe} alt="FE load versus deflection of all six beams" caption="FE load–deflection curves of all six beams." />
+
+<Figure src={damage} alt="FE tension damage, compression damage, deflection and steel stress contours" caption="FE results of a hybrid beam: tension and compression damage, vertical deflection and steel stress." wide />
+
+## Next steps
+
+Micro-analysis, ductility and energy absorption from full load–deflection curves, a parametric FE study, and a recalibrated interface with a bond–slip law for the SNSM bar.
+
+> Ongoing thesis work — results are preliminary and shared as a research summary.

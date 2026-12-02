@@ -1,0 +1,82 @@
+---
+title: Performance Prediction of FRP Bridge Decks under Eccentric Wheel Loading using Machine Learning
+short: FRP Bridge Deck + Machine Learning
+summary: A Hashin-based progressive-damage finite element model of a carbon-FRP rib-core bridge deck, paired with machine-learning surrogates that reproduce hour-long nonlinear analyses almost instantly.
+category: Composite bridge decks · FEM · Machine learning
+status: Journal paper — under review
+statusTone: accent
+period: '2026'
+venue: Journal of Traffic and Transportation Engineering (English Edition) · BRSHI-2026
+role: First author — FE modelling, parametric database, ML surrogates
+order: 1
+featured: true
+cover: ../../assets/research/frp/deck-model.png
+tools: [ABAQUS/CAE, UMAT (Fortran), Hashin criteria, Python, scikit-learn, XGBoost, SHAP]
+highlights:
+  - { value: '0.38%', label: 'FE error against the published benchmark' }
+  - { value: '+26.6%', label: 'deflection under edge wheel loading' }
+  - { value: '81', label: 'nonlinear FE analyses in the database' }
+  - { value: 'R² 0.990', label: 'gradient-boosting surrogate accuracy' }
+---
+import Figure from '../../components/Figure.astro';
+import deck from '../../assets/research/frp/deck-model.png';
+import wheels from '../../assets/research/frp/wheel-loads.png';
+import umat from '../../assets/research/frp/umat-flow.png';
+import edge from '../../assets/research/frp/deflection-edge.png';
+import ribs from '../../assets/research/frp/damage-ribs.png';
+import params from '../../assets/research/frp/parameters.png';
+import parity from '../../assets/research/frp/parity.png';
+import shap from '../../assets/research/frp/shap.png';
+import imp from '../../assets/research/frp/importance.png';
+
+## The problem
+
+FRP rib-core decks are light, corrosion-resistant replacements for deteriorated concrete highway decks. In service, though, wheels rarely run along the centreline: lane drift and kerb-side tracking push loads towards the free edges, where an orthotropic deck twists as well as bends. Capturing this needs a three-dimensional **progressive-damage** model, and each run takes over an hour. That is fine for a few checks, but not for design-space sweeps or rapid load rating.
+
+**Question:** can a machine-learning surrogate, trained on a modest set of high-fidelity FE runs, predict the deck's response instantly — and stay physically interpretable?
+
+## Finite element model
+
+A 4.0 m × 2.0 m × 300 mm carbon-FRP rib-core deck (ribs at 250 mm both ways) was modelled in ABAQUS with C3D8R solid elements. A user material subroutine (UMAT) implements the **Hashin criteria** with sudden stiffness degradation, separating fibre and matrix failure in tension and compression.
+
+<Figure src={deck} alt="3D finite element model of the modular CFRP rib-core deck showing the orthogonal rib grid" caption="Modular multi-cellular CFRP rib-core deck — orthogonal rib grid at 250 mm centres." />
+
+<Figure src={umat} alt="Flowchart of the progressive damage UMAT" caption="Progressive damage algorithm in the UMAT: failure check → stiffness degradation → constitutive and tangent stiffness update → load increment." />
+
+The model reproduced the published benchmark deflection within **0.38%** (9.483 mm vs 9.447 mm).
+
+## Eccentric wheel loading (IRC Class B)
+
+Three wheel positions were studied: concentric, longitudinal-edge and transverse-edge.
+
+<Figure src={wheels} alt="Wheel contact patches on the FE deck" caption="IRC Class B wheel patches (200 × 400 mm) applied on the top face sheet." />
+
+<Figure src={edge} alt="Deflection contour under longitudinal-edge loading" caption="Vertical deflection under longitudinal-edge loading — the governing serviceability case." />
+
+- The deck stayed **fully elastic** at service load (136 kN).
+- Peak deflection rose by **26.6%** for longitudinal-edge and **11.7%** for transverse-edge loading, compared with concentric loading.
+- Under amplified loading every case carried **at least 12.8× the service load** — stiffness, not strength, governs the design.
+
+<Figure src={ribs} alt="Matrix tensile damage spreading through the internal ribs" caption="Initiation and spread of matrix tensile damage (Hashin index = 1, in red) through the internal rib-core under amplified loading." wide />
+
+## Parametric database and ML surrogates
+
+A full-factorial database of **81 nonlinear analyses** varied deck depth, face-sheet thickness, web thickness and wheel position. Four regressors — gradient boosting, support vector regression, XGBoost and random forest — were benchmarked with five-fold cross-validation.
+
+<Figure src={params} alt="Hierarchy of the parametric input features" caption="Input feature space: three cross-sectional parameters × three levels, and three load cases." />
+
+<Figure src={parity} alt="Parity plot of ML-predicted versus FE service deflection" caption="Predicted vs FE service deflection for all four surrogates. Gradient boosting: R² = 0.990, RMSE = 0.21 mm, MAPE = 2.49%." />
+
+## What governs the deflection?
+
+**SHAP** attributions and impurity-based importance agree: **deck depth (64.2%)** and **face-sheet thickness (28.5%)** together explain 92.7% of the response — consistent with sandwich-plate mechanics, where flexural rigidity grows with the square of depth. Web thickness contributes only 1.8%.
+
+<Figure src={shap} alt="SHAP beeswarm plot" caption="SHAP summary: each dot is one analysis; colour shows the feature value and position shows its effect on predicted deflection." />
+
+<Figure src={imp} alt="Relative feature importance bar chart" caption="Structural sensitivity ranking from the gradient-boosting surrogate." />
+
+## Why it matters
+
+The surrogates turn an hour-long nonlinear analysis into an instant prediction, so a designer can screen deck geometries against **span/800 and span/500** deflection limits — and check the damage-initiation reserve — without re-running the FE model.
+
+> This paper is under review. Figures and numbers are shared here as a research summary.
