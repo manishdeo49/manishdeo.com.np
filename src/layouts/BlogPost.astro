@@ -1,10 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Layout from './Layout.astro';
-import FormattedDate from '../components/FormattedDate.astro';
+import Quiz from '../components/Quiz.astro';
+import { getCollection } from 'astro:content';
 
-type Props = CollectionEntry<'blog'>['data'];
-const { title, description, pubDate, updatedDate, heroImage, tags } = Astro.props;
+type Props = CollectionEntry<'blog'>['data'] & { id: string };
+const { title, description, heroImage, tags, mcqs = [], order = 99, id } = Astro.props;
+const all = (await getCollection('blog')).sort((a, b) => a.data.order - b.data.order);
+const idx = all.findIndex((p) => p.id === id);
+const prev = idx > 0 ? all[idx - 1] : undefined;
+const next = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : undefined;
 ---
 
 <Layout title={title} description={description} image={heroImage}>
@@ -16,12 +21,16 @@ const { title, description, pubDate, updatedDate, heroImage, tags } = Astro.prop
 				<h1 data-reveal style="--d:.05s">{title}</h1>
 				<p class="lead" data-reveal style="--d:.1s">{description}</p>
 				<p class="date" data-reveal style="--d:.12s">
-					By <strong>Manish Deo</strong> · <FormattedDate date={pubDate} />
-					{updatedDate && <span> · updated <FormattedDate date={updatedDate} /></span>}
+					By <strong>Manish Deo</strong> · M.Tech Structural Engineering, NIT Rourkela
 				</p>
 			</header>
 			<div class="prose body">
 				<slot />
+				<Quiz mcqs={mcqs} pdf={mcqs.length ? `/downloads/mcq/${id}.pdf` : undefined} />
+				<nav class="pn">
+					{prev ? <a href={`/blog/${prev.id}/`} class="card"><span>← Previous</span>{prev.data.title}</a> : <span />}
+					{next ? <a href={`/blog/${next.id}/`} class="card nx"><span>Next →</span>{next.data.title}</a> : <span />}
+				</nav>
 			</div>
 		</div>
 	</article>
@@ -50,6 +59,38 @@ const { title, description, pubDate, updatedDate, heroImage, tags } = Astro.prop
 		font-size: 0.9rem;
 		color: var(--muted);
 		margin: 0;
+	}
+	.pn {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+		margin-top: 2.5rem;
+	}
+	.pn a {
+		display: block;
+		padding: 1.1rem 1.3rem;
+		text-decoration: none;
+		color: var(--ink);
+		font-weight: 600;
+		line-height: 1.35;
+	}
+	.pn a:hover {
+		border-color: var(--accent);
+	}
+	.pn span {
+		display: block;
+		font-size: 0.8rem;
+		color: var(--accent);
+		font-weight: 700;
+		margin-bottom: 0.3rem;
+	}
+	.pn .nx {
+		text-align: right;
+	}
+	@media (max-width: 640px) {
+		.pn {
+			grid-template-columns: 1fr;
+		}
 	}
 	.body {
 		margin-inline: auto;
