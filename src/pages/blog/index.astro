@@ -1,10 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import FormattedDate from '../../components/FormattedDate.astro';
 
-const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const upcoming = ['Deflected shapes of beams and frames', 'Design of a singly reinforced beam (IS 456)', 'WSM vs LSM — explained simply', 'Isolated footing design, step by step'];
+const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data.order);
+const cats = [...new Set(posts.map((p) => p.data.tags[0]).filter(Boolean))];
+const downloads = [
+	{ file: '/downloads/Structural_Design_Procedures_Manish_Deo.pdf', title: 'Structural Design Procedures & Formulas', meta: 'Parts A–F · 33 pages', text: 'Part A fundamentals · Part B RCC design (IS 456, SP 16) · Part C steel (IS 800) · Part D prestressed concrete & bridges · Part E earthquake design · Part F quick design tables.' },
+	{ file: '/downloads/Structural_Engineering_Interview_Master_Notes.pdf', title: 'Structural Engineering Interview Master Notes', meta: '200 Q&A · 28 pages', text: 'The most-asked interview questions with answers, deflected-shape and SFD/BMD practice, and a one-page formula sheet.' },
+	{ file: '/downloads/mcq/All_Article_MCQs_Manish_Deo.pdf', title: 'All article MCQs in one PDF', meta: `${posts.reduce((n, p) => n + p.data.mcqs.length, 0)} MCQs with answers`, text: 'Every “Test yourself” question from these articles, with answer key and explanations — handy for GATE, PSU and licence-exam revision.' },
+];
 ---
 
 <Layout title="Articles" description="Clear, practical articles on structural engineering — SFD and BMD, deflected shapes, IS code design and more, by Manish Deo.">
@@ -16,24 +20,55 @@ const upcoming = ['Deflected shapes of beams and frames', 'Design of a singly re
 				<p class="lead">Short, practical write-ups for students and young engineers — the concepts interviewers and exams love to ask.</p>
 			</div>
 
+			<div class="filters" data-reveal>
+				<button type="button" class="chip on" data-f="all">All ({posts.length})</button>
+				{cats.map((c) => <button type="button" class="chip" data-f={c}>{c}</button>)}
+			</div>
+
 			<div class="posts">
 				{posts.map((p, i) => (
-					<a href={`/blog/${p.id}/`} class="post card" data-reveal style={`--d:${i * 0.06}s`}>
+					<a href={`/blog/${p.id}/`} class="post card" data-cat={p.data.tags[0]} data-reveal style={`--d:${(i % 4) * 0.06}s`}>
 						<div class="chips">{p.data.tags.map((t) => <span class="chip">{t}</span>)}</div>
 						<h2>{p.data.title}</h2>
 						<p>{p.data.description}</p>
-						<span class="date"><FormattedDate date={p.data.pubDate} /> · Read →</span>
+						<span class="date">{p.data.mcqs.length > 0 ? `Includes ${p.data.mcqs.length} MCQs · ` : ''}Read →</span>
 					</a>
 				))}
 			</div>
 
-			<div class="soon" data-reveal>
-				<h3>Coming next</h3>
-				<ul>{upcoming.map((u) => <li>{u}</li>)}</ul>
+			<div class="dl" id="downloads">
+				<div class="section-head" data-reveal>
+					<span class="eyebrow">Free downloads</span>
+					<h2>Notes and MCQs you can keep</h2>
+					<p class="lead">Printable PDFs for revision before exams and interviews.</p>
+				</div>
+				<div class="dl-grid">
+					{downloads.map((d, i) => (
+						<a href={d.file} download class="dl-card card" data-reveal style={`--d:${i * 0.06}s`}>
+							<span class="meta">{d.meta}</span>
+							<h3>{d.title}</h3>
+							<p>{d.text}</p>
+							<span class="go">↓ Download PDF</span>
+						</a>
+					))}
+				</div>
 			</div>
 		</div>
 	</section>
 </Layout>
+
+<script>
+	const btns = document.querySelectorAll<HTMLButtonElement>('.filters .chip');
+	btns.forEach((b) =>
+		b.addEventListener('click', () => {
+			btns.forEach((x) => x.classList.toggle('on', x === b));
+			const f = b.dataset.f;
+			document.querySelectorAll<HTMLElement>('.post').forEach((p) => {
+				p.style.display = f === 'all' || p.dataset.cat === f ? '' : 'none';
+			});
+		}),
+	);
+</script>
 
 <style>
 	.posts {
@@ -66,32 +101,68 @@ const upcoming = ['Deflected shapes of beams and frames', 'Design of a singly re
 		font-weight: 600;
 		color: var(--accent);
 	}
-	.soon {
-		margin-top: 3rem;
-		padding: 1.8rem 2rem;
-		border: 1px dashed #c9d2dc;
-		border-radius: 20px;
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-bottom: 1.6rem;
 	}
-	.soon h3 {
-		font-size: 1rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--muted);
-		font-family: var(--font);
+	.filters .chip {
+		cursor: pointer;
+		font: inherit;
+		font-size: 0.85rem;
+		border: 1px solid var(--line);
 	}
-	.soon ul {
+	.filters .chip.on {
+		background: var(--ink);
+		color: #fff;
+		border-color: var(--ink);
+	}
+	.dl {
+		margin-top: 4.5rem;
+	}
+	.dl-grid {
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 0.4rem 2rem;
-		margin: 0;
-		padding-left: 1.1rem;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.2rem;
 	}
-	.soon li::marker {
+	.dl-card {
+		display: flex;
+		flex-direction: column;
+		padding: 1.7rem;
+		text-decoration: none;
+		color: inherit;
+		transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+	}
+	.dl-card:hover {
+		transform: translateY(-5px);
+		box-shadow: var(--shadow-lg);
+		border-color: var(--accent);
+		color: inherit;
+	}
+	.dl-card h3 {
+		font-size: 1.2rem;
+		margin: 0.6rem 0 0.4rem;
+	}
+	.dl-card p {
+		color: var(--muted);
+		font-size: 0.93rem;
+		flex: 1;
+	}
+	.meta {
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
 		color: var(--accent);
+	}
+	.go {
+		font-weight: 700;
+		color: var(--ink);
 	}
 	@media (max-width: 760px) {
 		.posts,
-		.soon ul {
+		.dl-grid {
 			grid-template-columns: 1fr;
 		}
 	}
