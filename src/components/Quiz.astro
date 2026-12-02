@@ -1,0 +1,162 @@
+---
+interface Q {
+	q: string;
+	options: string[];
+	answer: number;
+	why?: string;
+}
+interface Props {
+	mcqs: Q[];
+	pdf?: string;
+}
+const { mcqs, pdf } = Astro.props;
+const L = ['A', 'B', 'C', 'D', 'E'];
+---
+
+{
+	mcqs.length > 0 && (
+		<section class="quiz" data-reveal>
+			<div class="quiz-head">
+				<div>
+					<span class="eyebrow">Test yourself</span>
+					<h2>{mcqs.length} quick MCQs</h2>
+					<p>Pick an answer — it is marked instantly, with a one-line reason.</p>
+				</div>
+				{pdf && (
+					<a class="btn btn-primary" href={pdf} download>
+						↓ Download MCQs (PDF)
+					</a>
+				)}
+			</div>
+			<ol class="qs">
+				{mcqs.map((m, i) => (
+					<li class="q" data-answer={m.answer}>
+						<p class="qt">{m.q}</p>
+						<div class="opts">
+							{m.options.map((o, j) => (
+								<button type="button" class="opt" data-i={j}>
+									<span class="l">{L[j]}</span>
+									{o}
+								</button>
+							))}
+						</div>
+						<p class="why" hidden>
+							<strong>Answer: {L[m.answer]}.</strong> {m.why}
+						</p>
+					</li>
+				))}
+			</ol>
+		</section>
+	)
+}
+
+<script>
+	document.querySelectorAll<HTMLElement>('.quiz .q').forEach((q) => {
+		const ans = Number(q.dataset.answer);
+		q.querySelectorAll<HTMLButtonElement>('.opt').forEach((b) => {
+			b.addEventListener('click', () => {
+				if (q.classList.contains('done')) return;
+				q.classList.add('done');
+				const i = Number(b.dataset.i);
+				b.classList.add(i === ans ? 'right' : 'wrong');
+				q.querySelectorAll<HTMLButtonElement>('.opt')[ans].classList.add('right');
+				const w = q.querySelector<HTMLElement>('.why');
+				if (w) w.hidden = false;
+			});
+		});
+	});
+</script>
+
+<style>
+	.quiz {
+		margin: 3.5rem 0 1rem;
+		padding: 2rem;
+		border: 1px solid var(--line);
+		border-radius: 22px;
+		background: #fff;
+		box-shadow: var(--shadow);
+	}
+	.quiz-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: 1rem;
+		flex-wrap: wrap;
+		margin-bottom: 1.5rem;
+	}
+	.quiz-head h2 {
+		margin: 0.3rem 0 0.2rem;
+		font-size: 1.6rem;
+	}
+	.quiz-head p {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.95rem;
+	}
+	.qs {
+		margin: 0;
+		padding-left: 1.3rem;
+	}
+	.q {
+		margin-bottom: 1.6rem;
+	}
+	.qt {
+		font-weight: 600;
+		color: var(--ink);
+		margin: 0 0 0.6rem;
+	}
+	.opts {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 0.5rem;
+	}
+	.opt {
+		display: flex;
+		gap: 0.6rem;
+		align-items: flex-start;
+		text-align: left;
+		font: inherit;
+		font-size: 0.95rem;
+		padding: 0.65rem 0.8rem;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		background: var(--bg);
+		color: var(--ink-2);
+		cursor: pointer;
+		transition: border-color 0.2s, background 0.2s;
+	}
+	.opt:hover {
+		border-color: var(--accent);
+	}
+	.l {
+		font-weight: 700;
+		color: var(--accent);
+	}
+	.done .opt {
+		cursor: default;
+	}
+	.opt.right {
+		background: #e8f6ee;
+		border-color: #2e8b57;
+	}
+	.opt.wrong {
+		background: #fdecea;
+		border-color: #c0392b;
+	}
+	.why {
+		margin: 0.6rem 0 0;
+		font-size: 0.92rem;
+		color: var(--ink-2);
+		background: var(--blue-soft);
+		padding: 0.6rem 0.8rem;
+		border-radius: 10px;
+	}
+	@media (max-width: 640px) {
+		.opts {
+			grid-template-columns: 1fr;
+		}
+		.quiz {
+			padding: 1.3rem;
+		}
+	}
+</style>
