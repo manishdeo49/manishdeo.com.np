@@ -20,8 +20,16 @@ const person = {
 	jobTitle: PROFILE.role,
 	url: 'https://manishdeo.com.np',
 	email: `mailto:${PROFILE.email}`,
-	sameAs: [PROFILE.linkedin],
+	image: new URL(Avatar.src, 'https://manishdeo.com.np').href,
+	sameAs: [PROFILE.linkedin, 'https://github.com/manishdeo49'],
 	alumniOf: ['National Institute of Technology Rourkela', 'G.H. Raisoni College of Engineering, Nagpur'],
+};
+const website = {
+	'@context': 'https://schema.org',
+	'@type': 'WebSite',
+	name: 'Manish Deo',
+	alternateName: ['Manish Deo - Structural Engineer', 'manishdeo.com.np'],
+	url: 'https://manishdeo.com.np/',
 };
 ---
 
@@ -37,6 +45,7 @@ const person = {
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <meta name="author" content="Manish Deo" />
+<meta name="google-site-verification" content="JMA_8aIXnY5fTAGshGTgQI562ZezEuM2AU_dcE8T9Lo" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Manish Deo" />
@@ -50,3 +59,4 @@ const person = {
 <meta name="twitter:image" content={new URL(image.src, Astro.url)} />
 
 <script type="application/ld+json" set:html={JSON.stringify(person)} />
+<script type="application/ld+json" set:html={JSON.stringify(website)} />
